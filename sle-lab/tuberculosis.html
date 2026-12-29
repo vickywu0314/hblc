@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>检验 · 结核</title>
+<link rel="stylesheet" href="../css/form.css">
+</head>
+<body data-page="p49">
+<!-- App WebView 页面：不设置 H5 顶部导航，由原生 App 统一提供。
+     对应原型 P49「检验-结核」，字段 ID 见 docs/prototype/screens.json（name 为字段 ID 把 - 换成 _）。 -->
+<main class="page">
+  <section class="progress-block"><div class="progress"><span id="progressBar"></span></div><p id="progressText">已完成0%</p></section>
+  <p class="page-step">第 11 / 13 页</p>
+  <form id="pageForm" autocomplete="off" novalidate>
+    <label class="badge-toggle"><input type="checkbox" id="notChecked">未查</label>
+    <p class="not-checked-tip" id="notCheckedTip" hidden>已标记为未查，本页其余项目无需填写。</p>
+    <section class="form-section">
+      <label class="field" data-label="检查日期"><span class="q">检查日期</span><input class="control" type="date" name="p49_f001"></label>
+    </section>
+    <section class="form-section">
+      <h2 class="sec-title" data-h="结核">结核</h2>
+      <fieldset class="question" data-label="1.PPD"><legend>1.PPD</legend><div class="choices"><label><input type="radio" name="p49_f003" value="阴性">阴性</label><label><input type="radio" name="p49_f003" value="+">+</label><label><input type="radio" name="p49_f003" value="++">++</label><label><input type="radio" name="p49_f003" value="+++">+++</label><label><input type="radio" name="p49_f003" value="++++">++++</label><label><input type="radio" name="p49_f003" value="未查">未查</label></div></fieldset>
+      <fieldset class="question" data-label="2.TB-SPOT"><legend>2.TB-SPOT</legend><div class="choices inline"><label><input type="radio" name="p49_f004" value="阴性">阴性</label><label><input type="radio" name="p49_f004" value="阳性">阳性</label><label><input type="radio" name="p49_f004" value="未查">未查</label></div></fieldset>
+    </section>
+    <div class="bottom-action"><button class="primary" type="button" id="saveBtn" data-next="syphilis.html">下一步</button></div>
+  </form>
+</main>
+<div class="toast" id="toast"></div>
+<script src="../js/sle-store.js"></script><script src="../js/sle-form.js"></script>
+</body>
+</html>

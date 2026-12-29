@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>检验 · 尿常规</title>
+<link rel="stylesheet" href="../css/form.css">
+</head>
+<body data-page="p40">
+<!-- App WebView 页面：不设置 H5 顶部导航，由原生 App 统一提供。
+     对应原型 P40「检验-尿常规」，字段 ID 见 docs/prototype/screens.json（name 为字段 ID 把 - 换成 _）。 -->
+<main class="page">
+  <section class="progress-block"><div class="progress"><span id="progressBar"></span></div><p id="progressText">已完成0%</p></section>
+  <p class="page-step">第 2 / 13 页</p>
+  <form id="pageForm" autocomplete="off" novalidate>
+    <section class="form-section">
+      <label class="field" data-label="检查日期"><span class="q">检查日期</span><input class="control" type="date" name="p40_f001"></label>
+    </section>
+    <section class="form-section">
+      <h2 class="sec-title" data-h="尿常规">尿常规</h2>
+      <div class="item" data-label="尿红细胞（定性）"><h3>尿红细胞（定性）</h3><input class="control" type="text" name="p40_f003" aria-label="尿红细胞（定性）"><div class="choices inline"><label><input type="radio" name="p40_f004" value="正常">正常</label><label><input type="radio" name="p40_f004" value="异常">异常</label><label><input type="radio" name="p40_f004" value="异常但无意义">异常但无意义</label></div></div>
+      <div class="item" data-label="尿红细胞（定量）"><h3>尿红细胞（定量）</h3><div class="value"><input class="control" type="number" step="any" inputmode="decimal" name="p40_f005" aria-label="尿红细胞（定量）" data-unit="个/µl"><span class="unit">个/µl</span></div><div class="choices inline"><label><input type="radio" name="p40_f006" value="正常">正常</label><label><input type="radio" name="p40_f006" value="异常">异常</label><label><input type="radio" name="p40_f006" value="异常但无意义">异常但无意义</label></div></div>
+      <div class="item" data-label="异常形态红细胞"><h3>异常形态红细胞</h3><div class="value"><input class="control" type="number" step="any" inputmode="decimal" name="p40_f007" aria-label="异常形态红细胞" data-unit="个/µl"><span class="unit">个/µl</span></div><div class="choices inline"><label><input type="radio" name="p40_f008" value="正常">正常</label><label><input type="radio" name="p40_f008" value="异常">异常</label><label><input type="radio" name="p40_f008" value="异常但无意义">异常但无意义</label></div></div>
+      <div class="item" data-label="尿蛋白（定性）"><h3>尿蛋白（定性）</h3><input class="control" type="text" name="p40_f009" aria-label="尿蛋白（定性）"><div class="choices inline"><label><input type="radio" name="p40_f010" value="正常">正常</label><label><input type="radio" name="p40_f010" value="异常">异常</label><label><input type="radio" name="p40_f010" value="异常但无意义">异常但无意义</label></div></div>
+      <div class="item" data-label="尿蛋白（定量）"><h3>尿蛋白（定量）</h3><div class="value"><input class="control" type="number" step="any" inputmode="decimal" name="p40_f011" aria-label="尿蛋白（定量）" data-unit="g/L"><span class="unit">g/L</span></div><div class="choices inline"><label><input type="radio" name="p40_f012" value="正常">正常</label><label><input type="radio" name="p40_f012" value="异常">异常</label><label><input type="radio" name="p40_f012" value="异常但无意义">异常但无意义</label></div></div>
+      <div class="item" data-label="尿蛋白肌酐比"><h3>尿蛋白肌酐比</h3><input class="control" type="number" step="any" inputmode="decimal" name="p40_f013" aria-label="尿蛋白肌酐比"><div class="choices inline"><label><input type="radio" name="p40_f014" value="正常">正常</label><label><input type="radio" name="p40_f014" value="异常">异常</label><label><input type="radio" name="p40_f014" value="异常但无意义">异常但无意义</label></div></div>
+    </section>
+    <div class="bottom-action"><button class="primary" type="button" id="saveBtn" data-next="urine-protein-24h.html">下一页</button></div>
+  </form>
+</main>
+<div class="toast" id="toast"></div>
+<script src="../js/sle-store.js"></script><script src="../js/sle-form.js"></script>
+</body>
+</html>

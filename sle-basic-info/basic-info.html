@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>基本信息</title>
+<link rel="stylesheet" href="../css/form.css">
+</head>
+<body data-page="p05">
+<!-- App WebView 页面：不设置 H5 顶部导航，由原生 App 统一提供。
+     对应原型 P05「基本信息-1」，字段 ID 见 docs/prototype/screens.json（name 为字段 ID 把 - 换成 _）。 -->
+<main class="page">
+  <section class="progress-block"><div class="progress"><span id="progressBar"></span></div><p id="progressText">已完成0%</p></section>
+  <p class="page-step">第 1 / 2 页</p>
+  <form id="pageForm" autocomplete="off" novalidate>
+    <section class="form-section">
+      <h2 class="sec-title" data-h="人口统计学资料">人口统计学资料</h2>
+      <label class="field" data-label="出生日期"><span class="q">出生日期</span><input class="control" type="date" name="p05_f003"></label>
+      <fieldset class="question" data-label="性别"><legend>性别</legend><div class="choices inline"><label><input type="radio" name="p05_f004" value="男">男</label><label><input type="radio" name="p05_f004" value="女">女</label></div></fieldset>
+      <fieldset class="question" data-label="民族"><legend>民族</legend><div class="choices inline"><label><input type="radio" name="p05_f005" value="汉族">汉族</label><label><input type="radio" name="p05_f005" value="壮族">壮族</label><label><input type="radio" name="p05_f005" value="回族">回族</label><label><input type="radio" name="p05_f005" value="其他">其他</label></div></fieldset>
+      <label class="field" data-label="其他民族" data-show-when="p05_f005=其他"><span class="q">其他民族</span><input class="control" type="text" name="p05_f006"></label>
+      <fieldset class="question" data-label="职业"><legend>职业</legend><div class="choices"><label><input type="radio" name="p05_f007" value="无业">无业</label><label><input type="radio" name="p05_f007" value="离退休">离退休</label><label><input type="radio" name="p05_f007" value="学生">学生</label><label><input type="radio" name="p05_f007" value="职员">职员</label><label><input type="radio" name="p05_f007" value="农林牧渔业">农林牧渔业</label><label><input type="radio" name="p05_f007" value="管理">管理</label><label><input type="radio" name="p05_f007" value="科研">科研</label><label><input type="radio" name="p05_f007" value="教育">教育</label><label><input type="radio" name="p05_f007" value="艺术">艺术</label><label><input type="radio" name="p05_f007" value="公职人员">公职人员</label><label><input type="radio" name="p05_f007" value="第三产业服务人员">第三产业服务人员</label><label><input type="radio" name="p05_f007" value="个体经营">个体经营</label><label><input type="radio" name="p05_f007" value="其他">其他</label></div></fieldset>
+      <label class="field" data-label="其他职业" data-show-when="p05_f007=其他"><span class="q">其他职业</span><input class="control" type="text" name="p05_f008"></label>
+      <fieldset class="question" data-label="教育程度"><legend>教育程度</legend><div class="choices"><label><input type="radio" name="p05_f009" value="文盲">文盲</label><label><input type="radio" name="p05_f009" value="小学">小学</label><label><input type="radio" name="p05_f009" value="初中">初中</label><label><input type="radio" name="p05_f009" value="中专/高中">中专/高中</label><label><input type="radio" name="p05_f009" value="大专/本科">大专/本科</label><label><input type="radio" name="p05_f009" value="研究生或以上">研究生或以上</label></div></fieldset>
+      <fieldset class="question" data-label="婚姻状况"><legend>婚姻状况</legend><div class="choices inline"><label><input type="radio" name="p05_f010" value="未婚">未婚</label><label><input type="radio" name="p05_f010" value="已婚">已婚</label><label><input type="radio" name="p05_f010" value="离婚">离婚</label><label><input type="radio" name="p05_f010" value="丧偶">丧偶</label></div></fieldset>
+    </section>
+    <section class="form-section">
+      <h2 class="sec-title" data-h="生活习惯">生活习惯</h2>
+      <label class="field" data-label="检查日期"><span class="q">检查日期</span><input class="control" type="date" name="p05_f012"></label>
+      <div class="field" data-label="饮酒"><span class="q">饮酒</span><div class="value"><input class="control" type="number" step="any" inputmode="decimal" name="p05_f013" aria-label="饮酒" data-unit="ml/天"><span class="unit">ml/天</span></div></div>
+      <div class="field" data-label="吸烟"><span class="q">吸烟</span><div class="value"><input class="control" type="number" step="any" inputmode="decimal" name="p05_f014" aria-label="吸烟" data-unit="支/天"><span class="unit">支/天</span></div></div>
+    </section>
+    <section class="form-section">
+      <h2 class="sec-title" data-h="生命体征">生命体征</h2>
+      <label class="field" data-label="检查日期"><span class="q">检查日期</span><input class="control" type="date" name="p05_f016"></label>
+      <div class="field" data-label="体温"><span class="q">体温</span><div class="value"><input class="control" type="number" step="any" inputmode="decimal" name="p05_f017" aria-label="体温" data-unit="℃"><span class="unit">℃</span></div></div>
+      <div class="field" data-label="心率"><span class="q">心率</span><div class="value"><input class="control" type="number" step="any" inputmode="decimal" name="p05_f018" aria-label="心率" data-unit="次/分钟"><span class="unit">次/分钟</span></div></div>
+      <div class="field" data-label="血压（收缩压）"><span class="q">血压（收缩压）</span><div class="value"><input class="control" type="number" step="any" inputmode="decimal" name="p05_f019" aria-label="血压（收缩压）" data-unit="mmHg"><span class="unit">mmHg</span></div></div>
+      <div class="field" data-label="血压（舒张压）"><span class="q">血压（舒张压）</span><div class="value"><input class="control" type="number" step="any" inputmode="decimal" name="p05_f020" aria-label="血压（舒张压）" data-unit="mmHg"><span class="unit">mmHg</span></div></div>
+    </section>
+    <section class="form-section">
+      <h2 class="sec-title" data-h="体格检查">体格检查</h2>
+      <label class="field" data-label="检查日期"><span class="q">检查日期</span><input class="control" type="date" name="p05_f022"></label>
+      <div class="field" data-label="身高"><span class="q">身高</span><div class="value"><input class="control" type="number" step="any" inputmode="decimal" name="p05_f023" aria-label="身高" data-unit="cm" data-role="height"><span class="unit">cm</span></div></div>
+      <div class="field" data-label="体重"><span class="q">体重</span><div class="value"><input class="control" type="number" step="any" inputmode="decimal" name="p05_f024" aria-label="体重" data-unit="kg" data-role="weight"><span class="unit">kg</span></div></div>
+      <div class="readonly" data-label="BMI（自动计算）" data-auto><span class="q">BMI（自动计算）</span><output data-calc="bmi">—</output></div>
+    </section>
+    <section class="form-section" data-hide-when="p05_f004=男">
+      <h2 class="sec-title" data-h="生育情况">生育情况</h2>
+      <div class="field" data-label="怀孕次数（G）"><span class="q">怀孕次数（G）</span><input class="control" type="number" step="any" inputmode="decimal" name="p05_f026" aria-label="怀孕次数（G）"></div>
+      <div class="field" data-label="分娩次数（P）"><span class="q">分娩次数（P）</span><input class="control" type="number" step="any" inputmode="decimal" name="p05_f027" aria-label="分娩次数（P）"></div>
+      <label class="field" data-label="有无生育需求"><span class="q">有无生育需求</span><input class="control" type="text" name="p05_f028"></label>
+      <fieldset class="question" data-label="当前有无妊娠"><legend>当前有无妊娠</legend><div class="choices inline"><label><input type="radio" name="p05_f029" value="有">有</label><label><input type="radio" name="p05_f029" value="无">无</label></div></fieldset>
+      <fieldset class="question" data-label="有无不良妊娠（除人工流产以外）"><legend>有无不良妊娠（除人工流产以外）</legend><div class="choices inline"><label><input type="radio" name="p05_f030" value="有">有</label><label><input type="radio" name="p05_f030" value="无">无</label></div></fieldset>
+    </section>
+    <div class="bottom-action"><button class="primary" type="button" id="saveBtn" data-next="inclusion.html">下一页</button></div>
+  </form>
+</main>
+<div class="toast" id="toast"></div>
+<script src="../js/sle-store.js"></script><script src="../js/sle-form.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>中医证候积分</title>
+<link rel="stylesheet" href="../css/form.css">
+</head>
+<body data-page="p14">
+<!-- App WebView 页面：不设置 H5 顶部导航，由原生 App 统一提供。
+     对应原型 P14「中医证候积分」，字段 ID 见 docs/prototype/screens.json（name 为字段 ID 把 - 换成 _）。 -->
+<main class="page">
+  <section class="progress-block"><div class="progress"><span id="progressBar"></span></div><p id="progressText">已完成0%</p></section>
+  <form id="pageForm" autocomplete="off" novalidate>
+    <section class="form-section">
+      <fieldset class="question" data-label="发热"><legend>发热</legend><div class="choices"><label><input type="radio" name="p14_f001" value="无">无</label><label><input type="radio" name="p14_f001" value="37.5～37.9℃">37.5～37.9℃</label><label><input type="radio" name="p14_f001" value="38～38.9℃">38～38.9℃</label><label><input type="radio" name="p14_f001" value="39℃以上">39℃以上</label></div></fieldset>
+      <fieldset class="question" data-label="畏寒肢冷"><legend>畏寒肢冷</legend><div class="choices"><label><input type="radio" name="p14_f002" value="无">无</label><label><input type="radio" name="p14_f002" value="微有畏寒">微有畏寒</label><label><input type="radio" name="p14_f002" value="畏寒肢冷明显">畏寒肢冷明显</label><label><input type="radio" name="p14_f002" value="畏寒欲加衣被">畏寒欲加衣被</label></div></fieldset>
+      <fieldset class="question" data-label="自汗或盗汗"><legend>自汗或盗汗</legend><div class="choices"><label><input type="radio" name="p14_f003" value="无">无</label><label><input type="radio" name="p14_f003" value="偶有">偶有</label><label><input type="radio" name="p14_f003" value="持续1周以内">持续1周以内</label><label><input type="radio" name="p14_f003" value="持续1周以内或自汗盗汗不止">持续1周以内或自汗盗汗不止</label></div></fieldset>
+      <fieldset class="question" data-label="口干"><legend>口干</legend><div class="choices"><label><input type="radio" name="p14_f004" value="无">无</label><label><input type="radio" name="p14_f004" value="口干可不饮水">口干可不饮水</label><label><input type="radio" name="p14_f004" value="口干饮水可解">口干饮水可解</label><label><input type="radio" name="p14_f004" value="饮水也不解口干">饮水也不解口干</label></div></fieldset>
+      <fieldset class="question" data-label="纳差"><legend>纳差</legend><div class="choices"><label><input type="radio" name="p14_f005" value="无">无</label><label><input type="radio" name="p14_f005" value="近3日内">近3日内</label><label><input type="radio" name="p14_f005" value="＞3日，但不超过1周内">＞3日，但不超过1周内</label><label><input type="radio" name="p14_f005" value="＞1周，或体重明显下降">＞1周，或体重明显下降</label></div></fieldset>
+      <fieldset class="question" data-label="便溏"><legend>便溏</legend><div class="choices inline"><label><input type="radio" name="p14_f006" value="无">无</label><label><input type="radio" name="p14_f006" value="偶有">偶有</label><label><input type="radio" name="p14_f006" value="时有">时有</label><label><input type="radio" name="p14_f006" value="持续1周以上">持续1周以上</label></div></fieldset>
+      <fieldset class="question" data-label="失眠"><legend>失眠</legend><div class="choices"><label><input type="radio" name="p14_f007" value="无">无</label><label><input type="radio" name="p14_f007" value="偶有失眠">偶有失眠</label><label><input type="radio" name="p14_f007" value="每天失眠">每天失眠</label><label><input type="radio" name="p14_f007" value="需服药才能入睡">需服药才能入睡</label></div></fieldset>
+      <fieldset class="question" data-label="乏力"><legend>乏力</legend><div class="choices"><label><input type="radio" name="p14_f008" value="无">无</label><label><input type="radio" name="p14_f008" value="活动时即感乏力">活动时即感乏力</label><label><input type="radio" name="p14_f008" value="稍有活动即有乏力">稍有活动即有乏力</label><label><input type="radio" name="p14_f008" value="不欲活动,喜卧床">不欲活动,喜卧床</label></div></fieldset>
+      <fieldset class="question" data-label="泡沫尿"><legend>泡沫尿</legend><div class="choices inline"><label><input type="radio" name="p14_f009" value="无">无</label><label><input type="radio" name="p14_f009" value="有">有</label></div></fieldset>
+      <fieldset class="question" data-label="小便清长"><legend>小便清长</legend><div class="choices inline"><label><input type="radio" name="p14_f010" value="无">无</label><label><input type="radio" name="p14_f010" value="有">有</label></div></fieldset>
+      <fieldset class="question" data-label="小便黄赤"><legend>小便黄赤</legend><div class="choices inline"><label><input type="radio" name="p14_f011" value="无">无</label><label><input type="radio" name="p14_f011" value="有">有</label></div></fieldset>
+      <fieldset class="question" data-label="脱发"><legend>脱发</legend><div class="choices"><label><input type="radio" name="p14_f012" value="无">无</label><label><input type="radio" name="p14_f012" value="少量脱发，梳头时明显">少量脱发，梳头时明显</label><label><input type="radio" name="p14_f012" value="用手轻掳头发即有脱发">用手轻掳头发即有脱发</label><label><input type="radio" name="p14_f012" value="广泛脱发，伴有头皮炎症">广泛脱发，伴有头皮炎症</label></div></fieldset>
+      <fieldset class="question" data-label="月经不调"><legend>月经不调</legend><div class="choices"><label><input type="radio" name="p14_f013" value="无/不适用">无/不适用</label><label><input type="radio" name="p14_f013" value="偶有">偶有</label><label><input type="radio" name="p14_f013" value="频作">频作</label><label><input type="radio" name="p14_f013" value="连续甚至闭经">连续甚至闭经</label></div></fieldset>
+      <fieldset class="question" data-label="月经情况描述"><legend>月经情况描述</legend><div class="choices"><label><input type="radio" name="p14_f014" value="男性">男性</label><label><input type="radio" name="p14_f014" value="正常">正常</label><label><input type="radio" name="p14_f014" value="停经">停经</label><label><input type="radio" name="p14_f014" value="延期">延期</label><label><input type="radio" name="p14_f014" value="提前">提前</label><label><input type="radio" name="p14_f014" value="血块">血块</label><label><input type="radio" name="p14_f014" value="白带">白带</label><label><input type="radio" name="p14_f014" value="量多">量多</label><label><input type="radio" name="p14_f014" value="量少">量少</label><label><input type="radio" name="p14_f014" value="其他">其他</label></div></fieldset>
+    </section>
+    <div class="bottom-action"><button class="primary" type="button" id="saveBtn" data-next="index.html">保存</button></div>
+  </form>
+</main>
+<div class="toast" id="toast"></div>
+<script src="../js/sle-store.js"></script><script src="../js/sle-form.js"></script>
+</body>
+</html>

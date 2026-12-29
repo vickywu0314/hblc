@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>SF-36量表</title>
+<link rel="stylesheet" href="../css/form.css">
+</head>
+<body data-page="p17">
+<!-- App WebView 页面：不设置 H5 顶部导航，由原生 App 统一提供。
+     对应原型 P17「SF-36量表 1」，字段 ID 见 docs/prototype/screens.json（name 为字段 ID 把 - 换成 _）。 -->
+<main class="page">
+  <section class="progress-block"><div class="progress"><span id="progressBar"></span></div><p id="progressText">已完成0%</p></section>
+  <p class="page-step">第 2 / 9 页</p>
+  <form id="pageForm" autocomplete="off" novalidate>
+    <section class="form-section">
+      <fieldset class="question" data-label="（3）手提日杂用品（如买菜、购物等）"><legend>（3）手提日杂用品（如买菜、购物等）</legend><div class="choices"><label><input type="radio" name="p17_f001" value="是，有受限">是，有受限</label><label><input type="radio" name="p17_f001" value="是，稍受限">是，稍受限</label><label><input type="radio" name="p17_f001" value="不，完全不">不，完全不</label></div></fieldset>
+      <fieldset class="question" data-label="（4）上数层楼梯"><legend>（4）上数层楼梯</legend><div class="choices"><label><input type="radio" name="p17_f002" value="是，有受限">是，有受限</label><label><input type="radio" name="p17_f002" value="是，稍受限">是，稍受限</label><label><input type="radio" name="p17_f002" value="不，完全不">不，完全不</label></div></fieldset>
+      <fieldset class="question" data-label="（5）上一层楼梯"><legend>（5）上一层楼梯</legend><div class="choices"><label><input type="radio" name="p17_f003" value="是，有受限">是，有受限</label><label><input type="radio" name="p17_f003" value="是，稍受限">是，稍受限</label><label><input type="radio" name="p17_f003" value="不，完全不">不，完全不</label></div></fieldset>
+      <fieldset class="question" data-label="（6）弯腰、下蹲或俯身"><legend>（6）弯腰、下蹲或俯身</legend><div class="choices"><label><input type="radio" name="p17_f004" value="是，有受限">是，有受限</label><label><input type="radio" name="p17_f004" value="是，稍受限">是，稍受限</label><label><input type="radio" name="p17_f004" value="不，完全不">不，完全不</label></div></fieldset>
+      <fieldset class="question" data-label="（7）步行一公里以上的路程"><legend>（7）步行一公里以上的路程</legend><div class="choices"><label><input type="radio" name="p17_f005" value="是，有受限">是，有受限</label><label><input type="radio" name="p17_f005" value="是，稍受限">是，稍受限</label><label><input type="radio" name="p17_f005" value="不，完全不">不，完全不</label></div></fieldset>
+      <fieldset class="question" data-label="（8）步行几百米左右的路程"><legend>（8）步行几百米左右的路程</legend><div class="choices"><label><input type="radio" name="p17_f006" value="是，有受限">是，有受限</label><label><input type="radio" name="p17_f006" value="是，稍受限">是，稍受限</label><label><input type="radio" name="p17_f006" value="不，完全不">不，完全不</label></div></fieldset>
+    </section>
+    <div class="bottom-action"><button class="primary" type="button" id="saveBtn" data-next="sf36-3.html">下一页</button></div>
+  </form>
+</main>
+<div class="toast" id="toast"></div>
+<script src="../js/sle-store.js"></script><script src="../js/sle-form.js"></script>
+</body>
+</html>

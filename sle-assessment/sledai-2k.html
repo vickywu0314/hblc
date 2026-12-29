@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>SLE疾病活动性指数2000（SLEDAI-2K）</title>
+<link rel="stylesheet" href="../css/form.css">
+</head>
+<body data-page="p11">
+<!-- App WebView 页面：不设置 H5 顶部导航，由原生 App 统一提供。
+     对应原型 P11「SLE疾病活动性指数2000」，字段 ID 见 docs/prototype/screens.json（name 为字段 ID 把 - 换成 _）。 -->
+<main class="page">
+  <section class="progress-block"><div class="progress"><span id="progressBar"></span></div><p id="progressText">已完成0%</p></section>
+  <form id="pageForm" autocomplete="off" novalidate>
+    <section class="form-section">
+      <label class="field" data-label="评估日期"><span class="q">评估日期</span><input class="control" type="date" name="p11_f001"></label>
+      <fieldset class="question" data-label="新发癫痫"><legend>新发癫痫</legend><p class="hint">最近开始发作的，除外代谢、感染、药物所致</p><div class="choices inline"><label><input type="radio" name="p11_f002" value="无">无</label><label><input type="radio" name="p11_f002" value="有">有</label></div></fieldset>
+      <fieldset class="question" data-label="精神病"><legend>精神病</legend><p class="hint">严重的现实感知障碍，导致正常活动能力改变；包括幻觉、语无伦次、明显的关联不良、思想贫乏、不合逻辑、行为怪僻、混乱或激动。排除尿毒症和药物原因</p><div class="choices inline"><label><input type="radio" name="p11_f003" value="无">无</label><label><input type="radio" name="p11_f003" value="有">有</label></div></fieldset>
+      <fieldset class="question" data-label="器质性脑病"><legend>器质性脑病</legend><p class="hint">心智功能改变伴定向、记忆力或其他智力功能损害，快速发病和波动性特征。包括意识混浊、注意力下降及知觉、语言、睡眠或精神活动改变，排除代谢、感染、药物原因。</p><div class="choices inline"><label><input type="radio" name="p11_f004" value="无">无</label><label><input type="radio" name="p11_f004" value="有">有</label></div></fieldset>
+      <fieldset class="question" data-label="颅神经病变"><legend>颅神经病变</legend><p class="hint">新发的颅神经感觉或运动神经病变，包括狼疮引起的眩晕</p><div class="choices inline"><label><input type="radio" name="p11_f005" value="无">无</label><label><input type="radio" name="p11_f005" value="有">有</label></div></fieldset>
+      <fieldset class="question" data-label="视觉障碍"><legend>视觉障碍</legend><p class="hint">SLE导致的视网膜和眼部变化；排除高血压、感染或药物原因</p><div class="choices inline"><label><input type="radio" name="p11_f006" value="无">无</label><label><input type="radio" name="p11_f006" value="有">有</label></div></fieldset>
+      <fieldset class="question" data-label="狼疮性头痛"><legend>狼疮性头痛</legend><p class="hint">重度持续性头痛，可能为偏头痛性，但麻醉镇痛无效</p><div class="choices inline"><label><input type="radio" name="p11_f007" value="无">无</label><label><input type="radio" name="p11_f007" value="有">有</label></div></fieldset>
+      <fieldset class="question" data-label="脑血管意外"><legend>脑血管意外</legend><p class="hint">新发CVA(s)，排除动脉硬化或高血压原因</p><div class="choices inline"><label><input type="radio" name="p11_f008" value="无">无</label><label><input type="radio" name="p11_f008" value="有">有</label></div></fieldset>
+      <fieldset class="question" data-label="血管炎"><legend>血管炎</legend><p class="hint">溃疡、坏疽、痛性手指结节、甲围梗死、裂片形出血，或活检、血管造影证据</p><div class="choices inline"><label><input type="radio" name="p11_f009" value="无">无</label><label><input type="radio" name="p11_f009" value="有">有</label></div></fieldset>
+      <fieldset class="question" data-label="关节炎"><legend>关节炎</legend><p class="hint">2个以上关节出现疼痛和炎症体征（触痛、肿胀或积液）</p><div class="choices inline"><label><input type="radio" name="p11_f010" value="无">无</label><label><input type="radio" name="p11_f010" value="有">有</label></div></fieldset>
+      <fieldset class="question" data-label="肌炎"><legend>肌炎</legend><p class="hint">近端肌肉疼痛/无力伴CPK/醛缩酶升高或肌电图、活检显示肌炎</p><div class="choices inline"><label><input type="radio" name="p11_f011" value="无">无</label><label><input type="radio" name="p11_f011" value="有">有</label></div></fieldset>
+      <fieldset class="question" data-label="血尿"><legend>血尿</legend><p class="hint">＞5RBC/HP高倍视野，排除结石、感染或其他原因；原型另有蛋白尿及病理限定</p><div class="choices inline"><label><input type="radio" name="p11_f012" value="无">无</label><label><input type="radio" name="p11_f012" value="有">有</label></div></fieldset>
+      <fieldset class="question" data-label="尿蛋白"><legend>尿蛋白</legend><p class="hint">＞0.5g/24h</p><div class="choices inline"><label><input type="radio" name="p11_f013" value="无">无</label><label><input type="radio" name="p11_f013" value="有">有</label></div></fieldset>
+      <fieldset class="question" data-label="脓尿"><legend>脓尿</legend><p class="hint">＞5个WBC/HP高倍视野；排除感染；原型有病理限定</p><div class="choices inline"><label><input type="radio" name="p11_f014" value="无">无</label><label><input type="radio" name="p11_f014" value="有">有</label></div></fieldset>
+      <fieldset class="question" data-label="脱发"><legend>脱发</legend><p class="hint">活动性狼疮导致新发或持续的异常片状或弥散性脱发</p><div class="choices inline"><label><input type="radio" name="p11_f015" value="无">无</label><label><input type="radio" name="p11_f015" value="有">有</label></div></fieldset>
+      <fieldset class="question" data-label="皮疹"><legend>皮疹</legend><p class="hint">炎症型皮疹；原型列举不计分情形</p><div class="choices inline"><label><input type="radio" name="p11_f016" value="无">无</label><label><input type="radio" name="p11_f016" value="有">有</label></div></fieldset>
+      <fieldset class="question" data-label="粘膜溃疡"><legend>粘膜溃疡</legend><p class="hint">口腔或鼻溃疡</p><div class="choices inline"><label><input type="radio" name="p11_f017" value="无">无</label><label><input type="radio" name="p11_f017" value="有">有</label></div></fieldset>
+      <fieldset class="question" data-label="胸膜炎"><legend>胸膜炎</legend><p class="hint">典型重度胸膜炎性胸痛、胸膜摩擦音、积液或新发胸膜增厚</p><div class="choices inline"><label><input type="radio" name="p11_f018" value="无">无</label><label><input type="radio" name="p11_f018" value="有">有</label></div></fieldset>
+      <fieldset class="question" data-label="低补体血症"><legend>低补体血症</legend><p class="hint">CH50、C3或C4低于检测实验室正常值下限</p><div class="choices inline"><label><input type="radio" name="p11_f019" value="无">无</label><label><input type="radio" name="p11_f019" value="有">有</label></div></fieldset>
+      <fieldset class="question" data-label="管型尿"><legend>管型尿</legend><p class="hint">血红蛋白管型或红细胞管型，不包括颗粒、透明、蜡样管型</p><div class="choices inline"><label><input type="radio" name="p11_f020" value="无">无</label><label><input type="radio" name="p11_f020" value="有">有</label></div></fieldset>
+      <fieldset class="question" data-label="抗ds-DNA"><legend>抗ds-DNA</legend><p class="hint">高于检测实验室正常范围</p><div class="choices inline"><label><input type="radio" name="p11_f021" value="无">无</label><label><input type="radio" name="p11_f021" value="有">有</label></div></fieldset>
+      <fieldset class="question" data-label="发热"><legend>发热</legend><p class="hint">&gt;38℃，排除感染原因</p><div class="choices inline"><label><input type="radio" name="p11_f022" value="无">无</label><label><input type="radio" name="p11_f022" value="有">有</label></div></fieldset>
+      <fieldset class="question" data-label="血小板降低"><legend>血小板降低</legend><p class="hint">＜100×10⁹/L，排除药物原因</p><div class="choices inline"><label><input type="radio" name="p11_f023" value="无">无</label><label><input type="radio" name="p11_f023" value="有">有</label></div></fieldset>
+      <fieldset class="question" data-label="白细胞减少"><legend>白细胞减少</legend><p class="hint">＜3×10⁹/L，除外药物因素</p><div class="choices inline"><label><input type="radio" name="p11_f024" value="无">无</label><label><input type="radio" name="p11_f024" value="有">有</label></div></fieldset>
+      <div class="readonly" data-label="总分" data-auto><span class="q">总分</span><output>—</output><p class="hint">计分规则待医学确认后接入，暂不自动计算。</p></div>
+      <div class="readonly" data-label="疾病活动度评价" data-auto><span class="q">疾病活动度评价</span><output>—</output><p class="hint">计分规则待医学确认后接入，暂不自动计算。</p></div>
+    </section>
+    <div class="bottom-action"><button class="primary" type="button" id="saveBtn" data-next="index.html">保存</button></div>
+  </form>
+</main>
+<div class="toast" id="toast"></div>
+<script src="../js/sle-store.js"></script><script src="../js/sle-form.js"></script>
+</body>
+</html>

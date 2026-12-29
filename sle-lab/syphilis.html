@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>检验 · 梅毒螺旋体抗体（抗-TP）</title>
+<link rel="stylesheet" href="../css/form.css">
+</head>
+<body data-page="p50">
+<!-- App WebView 页面：不设置 H5 顶部导航，由原生 App 统一提供。
+     对应原型 P50「梅毒螺旋体抗体（抗-TP）」，字段 ID 见 docs/prototype/screens.json（name 为字段 ID 把 - 换成 _）。 -->
+<main class="page">
+  <section class="progress-block"><div class="progress"><span id="progressBar"></span></div><p id="progressText">已完成0%</p></section>
+  <p class="page-step">第 12 / 13 页</p>
+  <form id="pageForm" autocomplete="off" novalidate>
+    <label class="badge-toggle"><input type="checkbox" id="notChecked">未查</label>
+    <p class="not-checked-tip" id="notCheckedTip" hidden>已标记为未查，本页其余项目无需填写。</p>
+    <section class="form-section">
+      <label class="field" data-label="采集日期"><span class="q">采集日期</span><input class="control" type="date" name="p50_f001"></label>
+      <fieldset class="question" data-label="梅毒螺旋体抗体（抗-TP）"><legend>梅毒螺旋体抗体（抗-TP）</legend><div class="choices inline"><label><input type="radio" name="p50_f002" value="阴性">阴性</label><label><input type="radio" name="p50_f002" value="弱阳性">弱阳性</label><label><input type="radio" name="p50_f002" value="阳性">阳性</label><label><input type="radio" name="p50_f002" value="未查">未查</label></div></fieldset>
+    </section>
+    <div class="bottom-action"><button class="primary" type="button" id="saveBtn" data-next="pregnancy.html">下一步</button></div>
+  </form>
+</main>
+<div class="toast" id="toast"></div>
+<script src="../js/sle-store.js"></script><script src="../js/sle-form.js"></script>
+</body>
+</html>

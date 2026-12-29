@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>检验 · 抗体检查</title>
+<link rel="stylesheet" href="../css/form.css">
+</head>
+<body data-page="p42">
+<!-- App WebView 页面：不设置 H5 顶部导航，由原生 App 统一提供。
+     对应原型 P42「抗体检查」，字段 ID 见 docs/prototype/screens.json（name 为字段 ID 把 - 换成 _）。 -->
+<main class="page">
+  <section class="progress-block"><div class="progress"><span id="progressBar"></span></div><p id="progressText">已完成0%</p></section>
+  <p class="page-step">第 4 / 13 页</p>
+  <form id="pageForm" autocomplete="off" novalidate>
+    <label class="badge-toggle"><input type="checkbox" id="notChecked">未查</label>
+    <p class="not-checked-tip" id="notCheckedTip" hidden>已标记为未查，本页其余项目无需填写。</p>
+    <section class="form-section">
+      <label class="field" data-label="样本采集日期"><span class="q">样本采集日期</span><input class="control" type="date" name="p42_f001"></label>
+    </section>
+    <section class="form-section">
+      <h2 class="sec-title" data-h="1、抗核抗体（ANA）">1、抗核抗体（ANA）</h2>
+      <fieldset class="question" data-label="检查结果"><legend>检查结果</legend><div class="choices inline"><label><input type="radio" name="p42_f004" value="阴性">阴性</label><label><input type="radio" name="p42_f004" value="阳性">阳性</label><label><input type="radio" name="p42_f004" value="未查">未查</label></div></fieldset>
+      <label class="field" data-label="检查结果补充"><span class="q">检查结果补充</span><input class="control" type="text" name="p42_f005"></label>
+    </section>
+    <section class="form-section">
+      <h2 class="sec-title" data-h="2、抗双链DNA(ds-DNA)抗体(荧光法)">2、抗双链DNA(ds-DNA)抗体(荧光法)</h2>
+      <fieldset class="question" data-label="检查结果"><legend>检查结果</legend><div class="choices inline"><label><input type="radio" name="p42_f007" value="阴性">阴性</label><label><input type="radio" name="p42_f007" value="阳性">阳性</label><label><input type="radio" name="p42_f007" value="未查">未查</label></div></fieldset>
+      <label class="field" data-label="检查结果补充"><span class="q">检查结果补充</span><input class="control" type="text" name="p42_f008"></label>
+    </section>
+    <section class="form-section">
+      <h2 class="sec-title" data-h="3、抗双链DNA(ds-DNA)抗体(酶免法)">3、抗双链DNA(ds-DNA)抗体(酶免法)</h2>
+      <div class="field" data-label="检查结果"><span class="q">检查结果</span><div class="value"><input class="control" type="number" step="any" inputmode="decimal" name="p42_f010" aria-label="检查结果" data-unit="IU/ml"><span class="unit">IU/ml</span></div></div>
+    </section>
+    <section class="form-section">
+      <h2 class="sec-title" data-h="4、抗Sm抗体">4、抗Sm抗体</h2>
+      <fieldset class="question" data-label="检查结果"><legend>检查结果</legend><div class="choices inline"><label><input type="radio" name="p42_f012" value="阴性">阴性</label><label><input type="radio" name="p42_f012" value="阳性">阳性</label><label><input type="radio" name="p42_f012" value="未查">未查</label></div></fieldset>
+      <label class="field" data-label="检查结果补充"><span class="q">检查结果补充</span><input class="control" type="text" name="p42_f013"></label>
+    </section>
+    <section class="form-section">
+      <h2 class="sec-title" data-h="5、抗U1小核糖核蛋白抗体蛋白(RNP)抗体">5、抗U1小核糖核蛋白抗体蛋白(RNP)抗体</h2>
+      <fieldset class="question" data-label="检查结果"><legend>检查结果</legend><div class="choices inline"><label><input type="radio" name="p42_f015" value="阴性">阴性</label><label><input type="radio" name="p42_f015" value="阳性">阳性</label><label><input type="radio" name="p42_f015" value="未查">未查</label></div></fieldset>
+      <label class="field" data-label="检查结果补充"><span class="q">检查结果补充</span><input class="control" type="text" name="p42_f016"></label>
+    </section>
+    <section class="form-section">
+      <h2 class="sec-title" data-h="6、抗SSA抗体">6、抗SSA抗体</h2>
+      <fieldset class="question" data-label="检查结果"><legend>检查结果</legend><div class="choices inline"><label><input type="radio" name="p42_f018" value="阴性">阴性</label><label><input type="radio" name="p42_f018" value="阳性">阳性</label><label><input type="radio" name="p42_f018" value="未查">未查</label></div></fieldset>
+      <label class="field" data-label="检查结果补充"><span class="q">检查结果补充</span><input class="control" type="text" name="p42_f019"></label>
+    </section>
+    <section class="form-section">
+      <h2 class="sec-title" data-h="7、抗SSB抗体">7、抗SSB抗体</h2>
+      <fieldset class="question" data-label="检查结果"><legend>检查结果</legend><div class="choices inline"><label><input type="radio" name="p42_f021" value="阴性">阴性</label><label><input type="radio" name="p42_f021" value="阳性">阳性</label><label><input type="radio" name="p42_f021" value="未查">未查</label></div></fieldset>
+      <label class="field" data-label="检查结果补充"><span class="q">检查结果补充</span><input class="control" type="text" name="p42_f022"></label>
+    </section>
+    <section class="form-section">
+      <h2 class="sec-title" data-h="8、抗核糖体P蛋白(rRNP)抗体">8、抗核糖体P蛋白(rRNP)抗体</h2>
+      <fieldset class="question" data-label="检查结果"><legend>检查结果</legend><div class="choices inline"><label><input type="radio" name="p42_f024" value="阴性">阴性</label><label><input type="radio" name="p42_f024" value="阳性">阳性</label><label><input type="radio" name="p42_f024" value="未查">未查</label></div></fieldset>
+      <label class="field" data-label="检查结果补充"><span class="q">检查结果补充</span><input class="control" type="text" name="p42_f025"></label>
+    </section>
+    <section class="form-section">
+      <h2 class="sec-title" data-h="9、抗核小体抗体">9、抗核小体抗体</h2>
+      <fieldset class="question" data-label="检查结果"><legend>检查结果</legend><div class="choices inline"><label><input type="radio" name="p42_f027" value="阴性">阴性</label><label><input type="radio" name="p42_f027" value="阳性">阳性</label><label><input type="radio" name="p42_f027" value="未查">未查</label></div></fieldset>
+      <label class="field" data-label="检查结果补充"><span class="q">检查结果补充</span><input class="control" type="text" name="p42_f028"></label>
+    </section>
+    <section class="form-section">
+      <h2 class="sec-title" data-h="10、抗组蛋白抗体(AHA)">10、抗组蛋白抗体(AHA)</h2>
+      <fieldset class="question" data-label="检查结果"><legend>检查结果</legend><div class="choices inline"><label><input type="radio" name="p42_f030" value="阴性">阴性</label><label><input type="radio" name="p42_f030" value="阳性">阳性</label><label><input type="radio" name="p42_f030" value="未查">未查</label></div></fieldset>
+      <label class="field" data-label="检查结果补充"><span class="q">检查结果补充</span><input class="control" type="text" name="p42_f031"></label>
+    </section>
+    <section class="form-section">
+      <h2 class="sec-title" data-h="11、抗心磷脂抗体(ACL)">11、抗心磷脂抗体(ACL)</h2>
+      <fieldset class="question" data-label="检查结果"><legend>检查结果</legend><div class="choices inline"><label><input type="radio" name="p42_f033" value="阴性">阴性</label><label><input type="radio" name="p42_f033" value="阳性">阳性</label><label><input type="radio" name="p42_f033" value="未查">未查</label></div></fieldset>
+      <label class="field" data-label="检查结果补充"><span class="q">检查结果补充</span><input class="control" type="text" name="p42_f034"></label>
+    </section>
+    <section class="form-section">
+      <h2 class="sec-title" data-h="12、抗β2糖蛋白1(β2-GP1)抗体">12、抗β2糖蛋白1(β2-GP1)抗体</h2>
+      <fieldset class="question" data-label="检查结果"><legend>检查结果</legend><div class="choices inline"><label><input type="radio" name="p42_f036" value="阴性">阴性</label><label><input type="radio" name="p42_f036" value="阳性">阳性</label><label><input type="radio" name="p42_f036" value="未查">未查</label></div></fieldset>
+      <label class="field" data-label="检查结果补充"><span class="q">检查结果补充</span><input class="control" type="text" name="p42_f037"></label>
+    </section>
+    <section class="form-section">
+      <h2 class="sec-title" data-h="13、狼疮抗凝物(LA)">13、狼疮抗凝物(LA)</h2>
+      <fieldset class="question" data-label="检查结果"><legend>检查结果</legend><div class="choices inline"><label><input type="radio" name="p42_f039" value="阴性">阴性</label><label><input type="radio" name="p42_f039" value="阳性">阳性</label><label><input type="radio" name="p42_f039" value="未查">未查</label></div></fieldset>
+      <label class="field" data-label="检查结果补充"><span class="q">检查结果补充</span><input class="control" type="text" name="p42_f040"></label>
+    </section>
+    <section class="form-section">
+      <h2 class="sec-title" data-h="14、抗人球蛋白(Coombs)试验">14、抗人球蛋白(Coombs)试验</h2>
+      <fieldset class="question" data-label="检查结果"><legend>检查结果</legend><div class="choices inline"><label><input type="radio" name="p42_f042" value="阴性">阴性</label><label><input type="radio" name="p42_f042" value="阳性">阳性</label><label><input type="radio" name="p42_f042" value="未查">未查</label></div></fieldset>
+      <label class="field" data-label="检查结果补充"><span class="q">检查结果补充</span><input class="control" type="text" name="p42_f043"></label>
+    </section>
+    <section class="form-section">
+      <h2 class="sec-title" data-h="15、抗中性粒细胞胞浆抗体(ANCA)">15、抗中性粒细胞胞浆抗体(ANCA)</h2>
+      <fieldset class="question" data-label="检查结果"><legend>检查结果</legend><div class="choices inline"><label><input type="radio" name="p42_f045" value="阴性">阴性</label><label><input type="radio" name="p42_f045" value="阳性">阳性</label><label><input type="radio" name="p42_f045" value="未查">未查</label></div></fieldset>
+      <label class="field" data-label="检查结果补充"><span class="q">检查结果补充</span><input class="control" type="text" name="p42_f046"></label>
+    </section>
+    <section class="form-section">
+      <h2 class="sec-title" data-h="16、抗环瓜氨酸多肽(CCP)抗体">16、抗环瓜氨酸多肽(CCP)抗体</h2>
+      <fieldset class="question" data-label="检查结果"><legend>检查结果</legend><div class="choices inline"><label><input type="radio" name="p42_f048" value="阴性">阴性</label><label><input type="radio" name="p42_f048" value="阳性">阳性</label><label><input type="radio" name="p42_f048" value="未查">未查</label></div></fieldset>
+      <label class="field" data-label="检查结果补充"><span class="q">检查结果补充</span><input class="control" type="text" name="p42_f049"></label>
+    </section>
+    <section class="form-section">
+      <h2 class="sec-title" data-h="17、其余阳性抗体">17、其余阳性抗体</h2>
+      <fieldset class="question" data-label="检查结果"><legend>检查结果</legend><div class="choices inline"><label><input type="radio" name="p42_f051" value="无">无</label><label><input type="radio" name="p42_f051" value="有">有</label></div></fieldset>
+      <label class="field" data-label="检查结果补充"><span class="q">检查结果补充</span><input class="control" type="text" name="p42_f052"></label>
+    </section>
+    <div class="bottom-action"><button class="primary" type="button" id="saveBtn" data-next="lymphocyte.html">下一步</button></div>
+  </form>
+</main>
+<div class="toast" id="toast"></div>
+<script src="../js/sle-store.js"></script><script src="../js/sle-form.js"></script>
+</body>
+</html>

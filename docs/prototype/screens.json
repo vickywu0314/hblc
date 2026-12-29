@@ -1,0 +1,6100 @@
+{
+  "metadata": {
+    "project": "系统性红斑狼疮 V2.4",
+    "source": "用户提供的墨刀共享原型（2026-12-29读到的55个页面）",
+    "capture": "读取所有55个导航页面的可读文本控件，重建语义化组件；非墨刀原生导出，未复刻每个像素或完整交互。",
+    "limitations": [
+      "页面标题、分组、可见字段与选项来源于原型；部分长问题、描述及选项做了整理/缩写；控件类型、字段归属与导航为工程重建。",
+      "原型疾病量表、诊断阈值、计分算法、单位和选项可能存在错误或历史版本差异，不能用于真实病患或临床判断。",
+      "未获取后端、真实数据、角色权限、导出逻辑、上传存储和完整交互；未验证所有原型热点。",
+      "案例姓名替换为示例患者，所有输入仅保留在当前浏览器内存，关闭或刷新清除；无网络及后端。"
+    ]
+  },
+  "pages": [
+    {
+      "id": "p01",
+      "name": "登录",
+      "sourceId": "skzz6k6ba2omsypfql1i0oi4i",
+      "title": "系统性红斑狼疮",
+      "depth": 1,
+      "canvas": {
+        "width": 414,
+        "height": 740
+      },
+      "group": "患者管理",
+      "primaryAction": "新增患者资料",
+      "next": "p02",
+      "fields": [
+        {
+          "label": "请输入患者姓名进行搜索...",
+          "type": "search",
+          "id": "p01-f001"
+        },
+        {
+          "label": "示例患者 A",
+          "type": "patient",
+          "note": "上次新增记录时间：2020-11-04 · 已随访5次 · 录入医生：示例医生",
+          "target": "p04",
+          "id": "p01-f002"
+        },
+        {
+          "label": "示例患者 B",
+          "type": "patient",
+          "note": "上次新增记录时间：2020-11-04 · 已随访5次 · 科室患者",
+          "target": "p04",
+          "id": "p01-f003"
+        },
+        {
+          "label": "示例患者 C",
+          "type": "patient",
+          "note": "上次新增记录时间：2020-11-04 · 已随访5次 · 录入医生：示例医生",
+          "target": "p04",
+          "id": "p01-f004"
+        },
+        {
+          "label": "示例患者 D",
+          "type": "patient",
+          "note": "上次新增记录时间：2020-11-04 · 已随访5次 · 录入医生：示例医生",
+          "target": "p04",
+          "id": "p01-f005"
+        }
+      ]
+    },
+    {
+      "id": "p02",
+      "name": "新增患者界面",
+      "sourceId": "skzz6k6ba40msypfql1ichd5s",
+      "title": "录入患者",
+      "depth": 1,
+      "canvas": {
+        "width": 414,
+        "height": 794
+      },
+      "group": "患者管理",
+      "primaryAction": "提交",
+      "next": "p04",
+      "fields": [
+        {
+          "label": "请输入患者姓名",
+          "type": "text",
+          "id": "p02-f001"
+        },
+        {
+          "label": "请输入患者身份证号码",
+          "type": "text",
+          "id": "p02-f002"
+        }
+      ]
+    },
+    {
+      "id": "p03",
+      "name": "查看随诊病例",
+      "sourceId": "slxk5q7dyuomsypfql14ifl3r",
+      "title": "查看随诊病例",
+      "depth": 1,
+      "canvas": {
+        "width": 375,
+        "height": 812
+      },
+      "group": "患者管理",
+      "primaryAction": "导出病历",
+      "next": null,
+      "fields": [
+        {
+          "label": "原预览页面主体未提取到可见文本；保留空白病例区域及导出入口。",
+          "type": "note",
+          "id": "p03-f001"
+        }
+      ]
+    },
+    {
+      "id": "p04",
+      "name": "主页",
+      "sourceId": "smel0whd68vmsypfql1jai1hh",
+      "title": "录入开始",
+      "depth": 1,
+      "canvas": {
+        "width": 375,
+        "height": 812
+      },
+      "group": "患者管理",
+      "primaryAction": "查看随诊病例",
+      "next": "p03",
+      "fields": [
+        {
+          "label": "基本信息",
+          "type": "link",
+          "target": "p05",
+          "id": "p04-f001"
+        },
+        {
+          "label": "既往病史及合并症",
+          "type": "link",
+          "target": "p07",
+          "id": "p04-f002"
+        },
+        {
+          "label": "SLE治疗史",
+          "type": "link",
+          "target": "p09",
+          "id": "p04-f003"
+        },
+        {
+          "label": "SLE疾病综合评估",
+          "type": "link",
+          "target": "p10",
+          "id": "p04-f004"
+        },
+        {
+          "label": "中医舌脉",
+          "type": "link",
+          "target": "p26",
+          "id": "p04-f005"
+        },
+        {
+          "label": "中医辨证施治",
+          "type": "link",
+          "target": "p27",
+          "id": "p04-f006"
+        },
+        {
+          "label": "中成药用药记录",
+          "type": "link",
+          "target": "p37",
+          "id": "p04-f007"
+        },
+        {
+          "label": "西药",
+          "type": "link",
+          "target": "p38",
+          "id": "p04-f008"
+        },
+        {
+          "label": "检验",
+          "type": "link",
+          "target": "p39",
+          "id": "p04-f009"
+        },
+        {
+          "label": "辅助检查",
+          "type": "link",
+          "target": "p52",
+          "id": "p04-f010"
+        },
+        {
+          "label": "不良事件",
+          "type": "link",
+          "target": "p55",
+          "id": "p04-f011"
+        }
+      ]
+    },
+    {
+      "id": "p05",
+      "name": "基本信息-1",
+      "sourceId": "sme84j3oao6msypfqkz2r8yvy",
+      "title": "基本信息",
+      "depth": 1,
+      "canvas": {
+        "width": 375,
+        "height": 812
+      },
+      "group": "基本信息",
+      "primaryAction": "下一页",
+      "next": "p06",
+      "fields": [
+        {
+          "label": "原型注释：基本信息和纳入标准页仅初次录入显示。",
+          "type": "note",
+          "id": "p05-f001"
+        },
+        {
+          "label": "人口统计学资料",
+          "type": "heading",
+          "id": "p05-f002"
+        },
+        {
+          "label": "出生日期",
+          "type": "date",
+          "id": "p05-f003"
+        },
+        {
+          "label": "性别",
+          "type": "radio",
+          "options": [
+            "男",
+            "女"
+          ],
+          "id": "p05-f004"
+        },
+        {
+          "label": "民族",
+          "type": "radio",
+          "options": [
+            "汉族",
+            "壮族",
+            "回族",
+            "其他"
+          ],
+          "id": "p05-f005"
+        },
+        {
+          "label": "其他民族",
+          "type": "text",
+          "id": "p05-f006"
+        },
+        {
+          "label": "职业",
+          "type": "radio",
+          "options": [
+            "无业",
+            "离退休",
+            "学生",
+            "职员",
+            "农林牧渔业",
+            "管理",
+            "科研",
+            "教育",
+            "艺术",
+            "公职人员",
+            "第三产业服务人员",
+            "个体经营",
+            "其他"
+          ],
+          "id": "p05-f007"
+        },
+        {
+          "label": "其他职业",
+          "type": "text",
+          "id": "p05-f008"
+        },
+        {
+          "label": "教育程度",
+          "type": "radio",
+          "options": [
+            "文盲",
+            "小学",
+            "初中",
+            "中专/高中",
+            "大专/本科",
+            "研究生或以上"
+          ],
+          "id": "p05-f009"
+        },
+        {
+          "label": "婚姻状况",
+          "type": "radio",
+          "options": [
+            "未婚",
+            "已婚",
+            "离婚",
+            "丧偶"
+          ],
+          "id": "p05-f010"
+        },
+        {
+          "label": "生活习惯",
+          "type": "heading",
+          "id": "p05-f011"
+        },
+        {
+          "label": "检查日期",
+          "type": "date",
+          "id": "p05-f012"
+        },
+        {
+          "label": "饮酒",
+          "type": "number",
+          "unit": "ml/天",
+          "id": "p05-f013"
+        },
+        {
+          "label": "吸烟",
+          "type": "number",
+          "unit": "支/天",
+          "id": "p05-f014"
+        },
+        {
+          "label": "生命体征",
+          "type": "heading",
+          "id": "p05-f015"
+        },
+        {
+          "label": "检查日期",
+          "type": "date",
+          "id": "p05-f016"
+        },
+        {
+          "label": "体温",
+          "type": "number",
+          "unit": "℃",
+          "id": "p05-f017"
+        },
+        {
+          "label": "心率",
+          "type": "number",
+          "unit": "次/分钟",
+          "id": "p05-f018"
+        },
+        {
+          "label": "血压（收缩压）",
+          "type": "number",
+          "unit": "mmHg",
+          "id": "p05-f019"
+        },
+        {
+          "label": "血压（舒张压）",
+          "type": "number",
+          "unit": "mmHg",
+          "id": "p05-f020"
+        },
+        {
+          "label": "体格检查",
+          "type": "heading",
+          "id": "p05-f021"
+        },
+        {
+          "label": "检查日期",
+          "type": "date",
+          "id": "p05-f022"
+        },
+        {
+          "label": "身高",
+          "type": "number",
+          "unit": "cm",
+          "id": "p05-f023"
+        },
+        {
+          "label": "体重",
+          "type": "number",
+          "unit": "kg",
+          "id": "p05-f024"
+        },
+        {
+          "label": "BMI（自动计算）",
+          "type": "readonly",
+          "note": "原型提示自动计算；未实现临床计算。",
+          "id": "p05-f025"
+        },
+        {
+          "label": "怀孕次数（G）",
+          "type": "number",
+          "id": "p05-f026"
+        },
+        {
+          "label": "分娩次数（P）",
+          "type": "number",
+          "id": "p05-f027"
+        },
+        {
+          "label": "有无生育需求",
+          "type": "text",
+          "id": "p05-f028"
+        },
+        {
+          "label": "当前有无妊娠",
+          "type": "radio",
+          "options": [
+            "有",
+            "无"
+          ],
+          "id": "p05-f029"
+        },
+        {
+          "label": "有无不良妊娠（除人工流产以外）",
+          "type": "radio",
+          "options": [
+            "有",
+            "无"
+          ],
+          "id": "p05-f030"
+        }
+      ]
+    },
+    {
+      "id": "p06",
+      "name": "纳入标准",
+      "sourceId": "smeqppcrz5gmsypfql1oeicvk",
+      "title": "基线期访视",
+      "depth": 2,
+      "canvas": {
+        "width": 414,
+        "height": 833
+      },
+      "group": "基本信息",
+      "primaryAction": "保存",
+      "next": "p04",
+      "fields": [
+        {
+          "label": "纳入标准",
+          "type": "heading",
+          "id": "p06-f001"
+        },
+        {
+          "label": "1、西医诊断标准：符合2012年国际狼疮研究临床协作组（SLICC）或2019年EULAR/ACR制定的SLE分类标准",
+          "type": "radio",
+          "options": [
+            "是",
+            "否"
+          ],
+          "id": "p06-f002"
+        },
+        {
+          "label": "2、中医诊断符合SLE标准（参照《系统性红斑狼疮中西医结合诊疗指南（2023版）》）",
+          "type": "radio",
+          "options": [
+            "是",
+            "否"
+          ],
+          "id": "p06-f003"
+        },
+        {
+          "label": "3、自愿参与本项研究，并签署知情同意书",
+          "type": "radio",
+          "options": [
+            "是",
+            "否"
+          ],
+          "id": "p06-f004"
+        },
+        {
+          "label": "患者知情同意书",
+          "type": "checkbox",
+          "options": [
+            "患者知情同意书"
+          ],
+          "id": "p06-f005"
+        },
+        {
+          "label": "知情同意书签署日期",
+          "type": "date",
+          "id": "p06-f006"
+        },
+        {
+          "label": "访视日期",
+          "type": "date",
+          "id": "p06-f007"
+        }
+      ]
+    },
+    {
+      "id": "p07",
+      "name": "既往病史及合并症",
+      "sourceId": "sme87t0mz9imsypfqkzlc4ytp",
+      "title": "既往病史及合并症",
+      "depth": 1,
+      "canvas": {
+        "width": 375,
+        "height": 812
+      },
+      "group": "病史",
+      "primaryAction": "下一页",
+      "next": "p08",
+      "fields": [
+        {
+          "label": "既往病史及合并症",
+          "type": "heading",
+          "id": "p07-f001"
+        },
+        {
+          "label": "有无明确的高血压病病史",
+          "type": "radio",
+          "options": [
+            "无",
+            "未知",
+            "有"
+          ],
+          "id": "p07-f002"
+        },
+        {
+          "label": "最初诊断日期",
+          "type": "date",
+          "id": "p07-f003"
+        },
+        {
+          "label": "有无明确的糖尿病病史",
+          "type": "radio",
+          "options": [
+            "无",
+            "未知",
+            "有"
+          ],
+          "id": "p07-f004"
+        },
+        {
+          "label": "最初诊断日期",
+          "type": "date",
+          "id": "p07-f005"
+        },
+        {
+          "label": "有无明确的高血脂病史",
+          "type": "radio",
+          "options": [
+            "无",
+            "未知",
+            "有"
+          ],
+          "id": "p07-f006"
+        },
+        {
+          "label": "最初诊断日期",
+          "type": "date",
+          "id": "p07-f007"
+        },
+        {
+          "label": "有无明确的肾脏活检",
+          "type": "radio",
+          "options": [
+            "无",
+            "未知",
+            "有"
+          ],
+          "id": "p07-f008"
+        },
+        {
+          "label": "最初诊断日期",
+          "type": "date",
+          "id": "p07-f009"
+        },
+        {
+          "label": "疾病诊断名称",
+          "type": "text",
+          "id": "p07-f010"
+        },
+        {
+          "label": "有无明确的其他慢性疾病病史",
+          "type": "radio",
+          "options": [
+            "无",
+            "未知",
+            "有"
+          ],
+          "id": "p07-f011"
+        },
+        {
+          "label": "最初诊断日期",
+          "type": "date",
+          "id": "p07-f012"
+        },
+        {
+          "label": "疾病诊断名称",
+          "type": "text",
+          "id": "p07-f013"
+        },
+        {
+          "label": "有无明确的恶性肿瘤病史",
+          "type": "radio",
+          "options": [
+            "无",
+            "未知",
+            "有"
+          ],
+          "id": "p07-f014"
+        },
+        {
+          "label": "最初诊断日期",
+          "type": "date",
+          "id": "p07-f015"
+        },
+        {
+          "label": "疾病诊断名称",
+          "type": "text",
+          "id": "p07-f016"
+        },
+        {
+          "label": "有无明确的脆性骨折",
+          "type": "radio",
+          "options": [
+            "无",
+            "未知",
+            "有"
+          ],
+          "id": "p07-f017"
+        },
+        {
+          "label": "最初诊断日期",
+          "type": "date",
+          "id": "p07-f018"
+        },
+        {
+          "label": "疾病诊断名称",
+          "type": "text",
+          "id": "p07-f019"
+        },
+        {
+          "label": "有无明确的手术史",
+          "type": "radio",
+          "options": [
+            "无",
+            "未知",
+            "有"
+          ],
+          "id": "p07-f020"
+        },
+        {
+          "label": "最初诊断日期",
+          "type": "date",
+          "id": "p07-f021"
+        },
+        {
+          "label": "疾病诊断名称",
+          "type": "text",
+          "id": "p07-f022"
+        }
+      ]
+    },
+    {
+      "id": "p08",
+      "name": "既往病史及合并症1",
+      "sourceId": "sme88xfrrh9msypfqkz43tk0u",
+      "title": "既往系统受累表现",
+      "depth": 2,
+      "canvas": {
+        "width": 375,
+        "height": 812
+      },
+      "group": "病史",
+      "primaryAction": "保存",
+      "next": "p04",
+      "fields": [
+        {
+          "label": "皮肤黏膜",
+          "type": "heading",
+          "id": "p08-f001"
+        },
+        {
+          "label": "1. 急性或亚急性皮肤型狼疮（蝶形红斑、狼疮性丘疹样皮疹、光过敏等）",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "id": "p08-f002"
+        },
+        {
+          "label": "2. 慢性皮肤型狼疮（经典型盘状红斑、增殖性疣状狼疮、狼疮脂膜炎等）",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "id": "p08-f003"
+        },
+        {
+          "label": "肌肉骨骼",
+          "type": "heading",
+          "id": "p08-f004"
+        },
+        {
+          "label": "1. 关节炎",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "id": "p08-f005"
+        },
+        {
+          "label": "2. 肌炎",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "id": "p08-f006"
+        },
+        {
+          "label": "血液",
+          "type": "heading",
+          "id": "p08-f007"
+        },
+        {
+          "label": "1. 溶血性贫血",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "id": "p08-f008"
+        },
+        {
+          "label": "2. 至少一次白细胞减少（＜4×10⁹/L）或淋巴细胞减少（＜1×10⁹/L）",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "id": "p08-f009"
+        },
+        {
+          "label": "3. 至少一次血小板减少（＜100×10⁹/L）",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "id": "p08-f010"
+        },
+        {
+          "label": "4. 血栓性血小板减少性紫癜(TTP)",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "id": "p08-f011"
+        },
+        {
+          "label": "5. 神经病变：癫痫、精神障碍、多发性单神经炎，或脊髓炎、外周及颅神经病变，或急性精神混乱状态（除外中毒、代谢、尿毒症、药物）",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "id": "p08-f012"
+        },
+        {
+          "label": "浆膜炎",
+          "type": "heading",
+          "id": "p08-f013"
+        },
+        {
+          "label": "1. 浆膜炎：胸膜炎和心包炎",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "id": "p08-f014"
+        },
+        {
+          "label": "肾脏病变",
+          "type": "heading",
+          "id": "p08-f015"
+        },
+        {
+          "label": "1. 24h尿蛋白＞0.5g或红细胞管型",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "id": "p08-f016"
+        },
+        {
+          "label": "神经病变",
+          "type": "heading",
+          "id": "p08-f017"
+        },
+        {
+          "label": "1. 无菌性脑膜炎",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "id": "p08-f018"
+        },
+        {
+          "label": "2. 脑血管炎",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "id": "p08-f019"
+        },
+        {
+          "label": "3. 脱髓鞘综合征",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "id": "p08-f020"
+        },
+        {
+          "label": "4. 脊髓病变",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "id": "p08-f021"
+        },
+        {
+          "label": "5. 谵妄/急性精神错乱状态",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "id": "p08-f022"
+        },
+        {
+          "label": "6. 急性脱髓鞘性多发神经根病",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "id": "p08-f023"
+        },
+        {
+          "label": "7. 单神经病(单发/多发)",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "id": "p08-f024"
+        },
+        {
+          "label": "8. 颅神经病",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "id": "p08-f025"
+        },
+        {
+          "label": "9. 神经丛病",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "id": "p08-f026"
+        },
+        {
+          "label": "10. 多神经病",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "id": "p08-f027"
+        },
+        {
+          "label": "11. 癫痫",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "id": "p08-f028"
+        },
+        {
+          "label": "12. 癫痫持续状态",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "id": "p08-f029"
+        },
+        {
+          "label": "13. 脑血管病",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "id": "p08-f030"
+        },
+        {
+          "label": "14. 认知障碍",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "id": "p08-f031"
+        },
+        {
+          "label": "15. 运动障碍",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "id": "p08-f032"
+        },
+        {
+          "label": "16. 自主神经失调",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "id": "p08-f033"
+        },
+        {
+          "label": "17. 小脑共济失调",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "id": "p08-f034"
+        },
+        {
+          "label": "18. 头痛——严重，不间断",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "id": "p08-f035"
+        },
+        {
+          "label": "19. 偏头痛/丛集性头痛/紧张性头痛",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "id": "p08-f036"
+        },
+        {
+          "label": "20. 高血压性头痛",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "id": "p08-f037"
+        },
+        {
+          "label": "21. 情感障碍(抑郁/躁狂)",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "id": "p08-f038"
+        },
+        {
+          "label": "22. 焦虑障碍",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "id": "p08-f039"
+        },
+        {
+          "label": "胃肠道",
+          "type": "heading",
+          "id": "p08-f040"
+        },
+        {
+          "label": "1. 腹膜炎",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "id": "p08-f041"
+        },
+        {
+          "label": "2. 狼疮性肠炎/结肠炎",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "id": "p08-f042"
+        },
+        {
+          "label": "3. 吸收不良",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "id": "p08-f043"
+        },
+        {
+          "label": "4. 蛋白丢失性肠病",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "id": "p08-f044"
+        },
+        {
+          "label": "5. 假性肠梗阻",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "id": "p08-f045"
+        },
+        {
+          "label": "6. 肝炎",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "id": "p08-f046"
+        },
+        {
+          "label": "7. 急性胆囊炎",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "id": "p08-f047"
+        },
+        {
+          "label": "8. 急性胰腺炎",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "id": "p08-f048"
+        },
+        {
+          "label": "眼科",
+          "type": "heading",
+          "id": "p08-f049"
+        },
+        {
+          "label": "1. 眼眶炎症伴肌炎和/或眼外肌肿胀和/或眼球突出",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "id": "p08-f050"
+        },
+        {
+          "label": "2. 角膜炎",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "id": "p08-f051"
+        },
+        {
+          "label": "3. 前色素膜炎",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "id": "p08-f052"
+        },
+        {
+          "label": "4. 后色素膜炎/视网膜炎",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "id": "p08-f053"
+        },
+        {
+          "label": "5. 巩膜炎",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "id": "p08-f054"
+        },
+        {
+          "label": "6. 视网膜/脉络膜血管阻塞性病变",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "id": "p08-f055"
+        },
+        {
+          "label": "7. 孤立性棉絮状斑(细胞样体)",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "id": "p08-f056"
+        },
+        {
+          "label": "8. 视神经炎",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "id": "p08-f057"
+        },
+        {
+          "label": "9. 前部缺血性视神经病",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "id": "p08-f058"
+        },
+        {
+          "label": "心脏呼吸",
+          "type": "heading",
+          "id": "p08-f059"
+        },
+        {
+          "label": "1. 肺动脉高压",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "id": "p08-f060"
+        },
+        {
+          "label": "2. 心肌炎",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "id": "p08-f061"
+        },
+        {
+          "label": "3. 心律失常",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "id": "p08-f062"
+        },
+        {
+          "label": "4. 瓣膜功能障碍",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "id": "p08-f063"
+        },
+        {
+          "label": "5. 肺出血/肺血管炎",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "id": "p08-f064"
+        },
+        {
+          "label": "6. 间接性肺泡炎/间接性肺炎",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "id": "p08-f065"
+        },
+        {
+          "label": "7. 肺皱缩综合征",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "id": "p08-f066"
+        },
+        {
+          "label": "8. 主动脉炎",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "id": "p08-f067"
+        },
+        {
+          "label": "9. 冠状动脉炎",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "id": "p08-f068"
+        },
+        {
+          "label": "血栓",
+          "type": "heading",
+          "id": "p08-f069"
+        },
+        {
+          "label": "1. 静脉血栓",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "id": "p08-f070"
+        },
+        {
+          "label": "其他",
+          "type": "heading",
+          "id": "p08-f071"
+        },
+        {
+          "label": "1. 其他内容",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "id": "p08-f072"
+        }
+      ]
+    },
+    {
+      "id": "p09",
+      "name": "SLE治疗史",
+      "sourceId": "sme88cqe0qwmsypfqkzmjme2k",
+      "title": "SLE治疗史",
+      "depth": 1,
+      "canvas": {
+        "width": 375,
+        "height": 812
+      },
+      "group": "病史",
+      "primaryAction": "保存",
+      "next": "p04",
+      "fields": [
+        {
+          "label": "SLE治疗史",
+          "type": "heading",
+          "id": "p09-f001"
+        },
+        {
+          "label": "病史情况",
+          "type": "radio",
+          "options": [
+            "无",
+            "未知",
+            "有"
+          ],
+          "id": "p09-f002"
+        },
+        {
+          "label": "首发时间",
+          "type": "date",
+          "id": "p09-f003"
+        },
+        {
+          "label": "首次诊断日期",
+          "type": "date",
+          "id": "p09-f004"
+        },
+        {
+          "label": "主诉",
+          "type": "textarea",
+          "id": "p09-f005"
+        },
+        {
+          "label": "既往药物治疗",
+          "type": "heading",
+          "id": "p09-f006"
+        },
+        {
+          "label": "既往药物治疗",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "id": "p09-f007"
+        },
+        {
+          "label": "药物记录 1",
+          "type": "heading",
+          "id": "p09-f008"
+        },
+        {
+          "label": "药物名称",
+          "type": "text",
+          "id": "p09-f009"
+        },
+        {
+          "label": "单次剂量",
+          "type": "text",
+          "id": "p09-f010"
+        },
+        {
+          "label": "给药频率",
+          "type": "text",
+          "id": "p09-f011"
+        },
+        {
+          "label": "用药日期",
+          "type": "date",
+          "id": "p09-f012"
+        },
+        {
+          "label": "用药是否持续",
+          "type": "radio",
+          "options": [
+            "是",
+            "否"
+          ],
+          "id": "p09-f013"
+        },
+        {
+          "label": "备注/治疗效果评价",
+          "type": "textarea",
+          "id": "p09-f014"
+        },
+        {
+          "label": "药物记录 2",
+          "type": "heading",
+          "id": "p09-f015"
+        },
+        {
+          "label": "药物名称",
+          "type": "text",
+          "id": "p09-f016"
+        },
+        {
+          "label": "单次剂量",
+          "type": "text",
+          "id": "p09-f017"
+        },
+        {
+          "label": "给药频率",
+          "type": "text",
+          "id": "p09-f018"
+        },
+        {
+          "label": "用药日期",
+          "type": "date",
+          "id": "p09-f019"
+        },
+        {
+          "label": "用药是否持续",
+          "type": "radio",
+          "options": [
+            "是",
+            "否"
+          ],
+          "id": "p09-f020"
+        },
+        {
+          "label": "备注/治疗效果评价",
+          "type": "textarea",
+          "id": "p09-f021"
+        },
+        {
+          "label": "药物记录 3",
+          "type": "heading",
+          "id": "p09-f022"
+        },
+        {
+          "label": "药物名称",
+          "type": "text",
+          "id": "p09-f023"
+        },
+        {
+          "label": "单次剂量",
+          "type": "text",
+          "id": "p09-f024"
+        },
+        {
+          "label": "给药频率",
+          "type": "text",
+          "id": "p09-f025"
+        },
+        {
+          "label": "用药日期",
+          "type": "date",
+          "id": "p09-f026"
+        },
+        {
+          "label": "用药是否持续",
+          "type": "radio",
+          "options": [
+            "是",
+            "否"
+          ],
+          "id": "p09-f027"
+        },
+        {
+          "label": "备注/治疗效果评价",
+          "type": "textarea",
+          "id": "p09-f028"
+        },
+        {
+          "label": "SLE家族史",
+          "type": "heading",
+          "id": "p09-f029"
+        },
+        {
+          "label": "与患者关系",
+          "type": "text",
+          "id": "p09-f030"
+        },
+        {
+          "label": "现状",
+          "type": "text",
+          "id": "p09-f031"
+        },
+        {
+          "label": "确诊时间",
+          "type": "date",
+          "id": "p09-f032"
+        }
+      ]
+    },
+    {
+      "id": "p10",
+      "name": "SLE疾病综合评估",
+      "sourceId": "smt9ryb2mh124wk",
+      "title": "SLE疾病综合评估",
+      "depth": 1,
+      "canvas": {
+        "width": 375,
+        "height": 584
+      },
+      "group": "疾病评估",
+      "primaryAction": "保存",
+      "next": "p04",
+      "fields": [
+        {
+          "label": "SLE疾病活动性指数2000（SLEDAI-2K）",
+          "type": "link",
+          "target": "p11",
+          "id": "p10-f001"
+        },
+        {
+          "label": "SLE-DAS",
+          "type": "link",
+          "target": "p12",
+          "id": "p10-f002"
+        },
+        {
+          "label": "医生对疾病的综合评估(PGA)",
+          "type": "link",
+          "target": "p13",
+          "id": "p10-f003"
+        },
+        {
+          "label": "中医证候积分",
+          "type": "link",
+          "target": "p14",
+          "id": "p10-f004"
+        },
+        {
+          "label": "SLE患者损伤指（SDI）",
+          "type": "link",
+          "target": "p15",
+          "id": "p10-f005"
+        },
+        {
+          "label": "SF-36量表",
+          "type": "link",
+          "target": "p16",
+          "id": "p10-f006"
+        },
+        {
+          "label": "红斑狼疮病人生活质量问卷（LupusQoL）",
+          "type": "link",
+          "target": "p25",
+          "id": "p10-f007"
+        }
+      ]
+    },
+    {
+      "id": "p11",
+      "name": "SLE疾病活动性指数2000",
+      "sourceId": "sme9izgiv42msypfqkz5zqj72",
+      "title": "SLE疾病活动性指数2000",
+      "depth": 2,
+      "canvas": {
+        "width": 375,
+        "height": 812
+      },
+      "group": "疾病评估",
+      "primaryAction": "保存",
+      "next": "p10",
+      "fields": [
+        {
+          "label": "评估日期",
+          "type": "date",
+          "id": "p11-f001"
+        },
+        {
+          "label": "新发癫痫",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "note": "最近开始发作的，除外代谢、感染、药物所致",
+          "id": "p11-f002"
+        },
+        {
+          "label": "精神病",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "note": "严重的现实感知障碍，导致正常活动能力改变；包括幻觉、语无伦次、明显的关联不良、思想贫乏、不合逻辑、行为怪僻、混乱或激动。排除尿毒症和药物原因",
+          "id": "p11-f003"
+        },
+        {
+          "label": "器质性脑病",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "note": "心智功能改变伴定向、记忆力或其他智力功能损害，快速发病和波动性特征。包括意识混浊、注意力下降及知觉、语言、睡眠或精神活动改变，排除代谢、感染、药物原因。",
+          "id": "p11-f004"
+        },
+        {
+          "label": "颅神经病变",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "note": "新发的颅神经感觉或运动神经病变，包括狼疮引起的眩晕",
+          "id": "p11-f005"
+        },
+        {
+          "label": "视觉障碍",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "note": "SLE导致的视网膜和眼部变化；排除高血压、感染或药物原因",
+          "id": "p11-f006"
+        },
+        {
+          "label": "狼疮性头痛",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "note": "重度持续性头痛，可能为偏头痛性，但麻醉镇痛无效",
+          "id": "p11-f007"
+        },
+        {
+          "label": "脑血管意外",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "note": "新发CVA(s)，排除动脉硬化或高血压原因",
+          "id": "p11-f008"
+        },
+        {
+          "label": "血管炎",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "note": "溃疡、坏疽、痛性手指结节、甲围梗死、裂片形出血，或活检、血管造影证据",
+          "id": "p11-f009"
+        },
+        {
+          "label": "关节炎",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "note": "2个以上关节出现疼痛和炎症体征（触痛、肿胀或积液）",
+          "id": "p11-f010"
+        },
+        {
+          "label": "肌炎",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "note": "近端肌肉疼痛/无力伴CPK/醛缩酶升高或肌电图、活检显示肌炎",
+          "id": "p11-f011"
+        },
+        {
+          "label": "血尿",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "note": "＞5RBC/HP高倍视野，排除结石、感染或其他原因；原型另有蛋白尿及病理限定",
+          "id": "p11-f012"
+        },
+        {
+          "label": "尿蛋白",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "note": "＞0.5g/24h",
+          "id": "p11-f013"
+        },
+        {
+          "label": "脓尿",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "note": "＞5个WBC/HP高倍视野；排除感染；原型有病理限定",
+          "id": "p11-f014"
+        },
+        {
+          "label": "脱发",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "note": "活动性狼疮导致新发或持续的异常片状或弥散性脱发",
+          "id": "p11-f015"
+        },
+        {
+          "label": "皮疹",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "note": "炎症型皮疹；原型列举不计分情形",
+          "id": "p11-f016"
+        },
+        {
+          "label": "粘膜溃疡",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "note": "口腔或鼻溃疡",
+          "id": "p11-f017"
+        },
+        {
+          "label": "胸膜炎",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "note": "典型重度胸膜炎性胸痛、胸膜摩擦音、积液或新发胸膜增厚",
+          "id": "p11-f018"
+        },
+        {
+          "label": "低补体血症",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "note": "CH50、C3或C4低于检测实验室正常值下限",
+          "id": "p11-f019"
+        },
+        {
+          "label": "管型尿",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "note": "血红蛋白管型或红细胞管型，不包括颗粒、透明、蜡样管型",
+          "id": "p11-f020"
+        },
+        {
+          "label": "抗ds-DNA",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "note": "高于检测实验室正常范围",
+          "id": "p11-f021"
+        },
+        {
+          "label": "发热",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "note": ">38℃，排除感染原因",
+          "id": "p11-f022"
+        },
+        {
+          "label": "血小板降低",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "note": "＜100×10⁹/L，排除药物原因",
+          "id": "p11-f023"
+        },
+        {
+          "label": "白细胞减少",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "note": "＜3×10⁹/L，除外药物因素",
+          "id": "p11-f024"
+        },
+        {
+          "label": "总分",
+          "type": "readonly",
+          "id": "p11-f025"
+        },
+        {
+          "label": "疾病活动度评价",
+          "type": "readonly",
+          "id": "p11-f026"
+        }
+      ]
+    },
+    {
+      "id": "p12",
+      "name": "SLE-DAS",
+      "sourceId": "sme9lqgx3momsypfqkz4lilbi",
+      "title": "SLE-DAS",
+      "depth": 2,
+      "canvas": {
+        "width": 375,
+        "height": 812
+      },
+      "group": "疾病评估",
+      "primaryAction": "保存",
+      "next": "p10",
+      "fields": [
+        {
+          "label": "1. 28个关节中肿胀关节数量 SJC，范围0–28",
+          "type": "number",
+          "unit": "个",
+          "id": "p12-f001"
+        },
+        {
+          "label": "2. 皮肤黏膜血管炎",
+          "type": "radio",
+          "options": [
+            "是",
+            "否"
+          ],
+          "id": "p12-f002"
+        },
+        {
+          "label": "3. 皮肤黏膜血管炎或冻疮样狼疮",
+          "type": "radio",
+          "options": [
+            "是",
+            "否"
+          ],
+          "id": "p12-f003"
+        },
+        {
+          "label": "4. 局限性皮疹",
+          "type": "radio",
+          "options": [
+            "是",
+            "否"
+          ],
+          "id": "p12-f004"
+        },
+        {
+          "label": "5. 全身性皮疹",
+          "type": "radio",
+          "options": [
+            "是",
+            "否"
+          ],
+          "id": "p12-f005"
+        },
+        {
+          "label": "6. 脱发",
+          "type": "radio",
+          "options": [
+            "是",
+            "否"
+          ],
+          "id": "p12-f006"
+        },
+        {
+          "label": "7. 黏膜溃疡",
+          "type": "radio",
+          "options": [
+            "是",
+            "否"
+          ],
+          "id": "p12-f007"
+        },
+        {
+          "label": "8. 低补体血症",
+          "type": "radio",
+          "options": [
+            "是",
+            "否"
+          ],
+          "id": "p12-f008"
+        },
+        {
+          "label": "9. 抗 dsDNA 抗体升高",
+          "type": "radio",
+          "options": [
+            "是",
+            "否"
+          ],
+          "id": "p12-f009"
+        },
+        {
+          "label": "10. 脱发(重度，活动性)",
+          "type": "radio",
+          "options": [
+            "是",
+            "否"
+          ],
+          "id": "p12-f010"
+        },
+        {
+          "label": "11. 24小时尿蛋白定量",
+          "type": "number",
+          "unit": "mg/24h",
+          "note": "原型标注超过500 mg/24h为蛋白尿阳性",
+          "id": "p12-f011"
+        },
+        {
+          "label": "12. 血小板数量",
+          "type": "number",
+          "unit": "×10⁹/L",
+          "note": "原型标注低于100×10⁹/L为血小板减少",
+          "id": "p12-f012"
+        },
+        {
+          "label": "13. 白细胞数量",
+          "type": "number",
+          "unit": "×10⁹/L",
+          "note": "原型标注低于3×10⁹/L为白细胞减少",
+          "id": "p12-f013"
+        },
+        {
+          "label": "14. 神经精神系统受累",
+          "type": "radio",
+          "options": [
+            "是",
+            "否"
+          ],
+          "id": "p12-f014"
+        },
+        {
+          "label": "15. 系统性血管炎（包括狼疮性肠炎）",
+          "type": "radio",
+          "options": [
+            "是",
+            "否"
+          ],
+          "id": "p12-f015"
+        },
+        {
+          "label": "16. 心肺系统受累",
+          "type": "radio",
+          "options": [
+            "是",
+            "否"
+          ],
+          "id": "p12-f016"
+        },
+        {
+          "label": "17. 肌炎",
+          "type": "radio",
+          "options": [
+            "是",
+            "否"
+          ],
+          "id": "p12-f017"
+        },
+        {
+          "label": "18. 浆膜炎（胸膜炎、心包炎或无菌性腹膜炎）",
+          "type": "radio",
+          "options": [
+            "是",
+            "否"
+          ],
+          "id": "p12-f018"
+        },
+        {
+          "label": "19. 溶血性贫血",
+          "type": "radio",
+          "options": [
+            "是",
+            "否"
+          ],
+          "id": "p12-f019"
+        },
+        {
+          "label": "SLE-DAS",
+          "type": "readonly",
+          "id": "p12-f020"
+        }
+      ]
+    },
+    {
+      "id": "p13",
+      "name": "医生对疾病的综合评估(PGA)",
+      "sourceId": "smeb5gi0p7xmsypfql0srq9fl",
+      "title": "医生对疾病的综合评估(PGA)",
+      "depth": 2,
+      "canvas": {
+        "width": 375,
+        "height": 769
+      },
+      "group": "疾病评估",
+      "primaryAction": "保存",
+      "next": "p10",
+      "fields": [
+        {
+          "label": "是否需要再次评估",
+          "type": "radio",
+          "options": [
+            "是",
+            "否"
+          ],
+          "id": "p13-f001"
+        },
+        {
+          "label": "评估日期",
+          "type": "date",
+          "id": "p13-f002"
+        },
+        {
+          "label": "你对你的病人目前的疾病活动如何评价？",
+          "type": "range",
+          "note": "0 无 · 1 轻度 · 2 中度 · 3 重度",
+          "id": "p13-f003"
+        }
+      ]
+    },
+    {
+      "id": "p14",
+      "name": "中医证候积分",
+      "sourceId": "smeb5nyg5mnmsypfql0rn6x20",
+      "title": "中医证候积分",
+      "depth": 2,
+      "canvas": {
+        "width": 375,
+        "height": 812
+      },
+      "group": "疾病评估",
+      "primaryAction": "保存",
+      "next": "p10",
+      "fields": [
+        {
+          "label": "发热",
+          "type": "radio",
+          "options": [
+            "无",
+            "37.5～37.9℃",
+            "38～38.9℃",
+            "39℃以上"
+          ],
+          "id": "p14-f001"
+        },
+        {
+          "label": "畏寒肢冷",
+          "type": "radio",
+          "options": [
+            "无",
+            "微有畏寒",
+            "畏寒肢冷明显",
+            "畏寒欲加衣被"
+          ],
+          "id": "p14-f002"
+        },
+        {
+          "label": "自汗或盗汗",
+          "type": "radio",
+          "options": [
+            "无",
+            "偶有",
+            "持续1周以内",
+            "持续1周以内或自汗盗汗不止"
+          ],
+          "id": "p14-f003"
+        },
+        {
+          "label": "口干",
+          "type": "radio",
+          "options": [
+            "无",
+            "口干可不饮水",
+            "口干饮水可解",
+            "饮水也不解口干"
+          ],
+          "id": "p14-f004"
+        },
+        {
+          "label": "纳差",
+          "type": "radio",
+          "options": [
+            "无",
+            "近3日内",
+            "＞3日，但不超过1周内",
+            "＞1周，或体重明显下降"
+          ],
+          "id": "p14-f005"
+        },
+        {
+          "label": "便溏",
+          "type": "radio",
+          "options": [
+            "无",
+            "偶有",
+            "时有",
+            "持续1周以上"
+          ],
+          "id": "p14-f006"
+        },
+        {
+          "label": "失眠",
+          "type": "radio",
+          "options": [
+            "无",
+            "偶有失眠",
+            "每天失眠",
+            "需服药才能入睡"
+          ],
+          "id": "p14-f007"
+        },
+        {
+          "label": "乏力",
+          "type": "radio",
+          "options": [
+            "无",
+            "活动时即感乏力",
+            "稍有活动即有乏力",
+            "不欲活动,喜卧床"
+          ],
+          "id": "p14-f008"
+        },
+        {
+          "label": "泡沫尿",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "id": "p14-f009"
+        },
+        {
+          "label": "小便清长",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "id": "p14-f010"
+        },
+        {
+          "label": "小便黄赤",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "id": "p14-f011"
+        },
+        {
+          "label": "脱发",
+          "type": "radio",
+          "options": [
+            "无",
+            "少量脱发，梳头时明显",
+            "用手轻掳头发即有脱发",
+            "广泛脱发，伴有头皮炎症"
+          ],
+          "id": "p14-f012"
+        },
+        {
+          "label": "月经不调",
+          "type": "radio",
+          "options": [
+            "无/不适用",
+            "偶有",
+            "频作",
+            "连续甚至闭经"
+          ],
+          "id": "p14-f013"
+        },
+        {
+          "label": "月经情况描述",
+          "type": "radio",
+          "options": [
+            "男性",
+            "正常",
+            "停经",
+            "延期",
+            "提前",
+            "血块",
+            "白带",
+            "量多",
+            "量少",
+            "其他"
+          ],
+          "id": "p14-f014"
+        }
+      ]
+    },
+    {
+      "id": "p15",
+      "name": "SLE患者损伤指（SDI）",
+      "sourceId": "sme9jr0pndzmsypfqkzy5p626",
+      "title": "SLE患者损伤指（SDI）",
+      "depth": 2,
+      "canvas": {
+        "width": 375,
+        "height": 812
+      },
+      "group": "疾病评估",
+      "primaryAction": "保存",
+      "next": "p10",
+      "fields": [
+        {
+          "label": "评估日期",
+          "type": "date",
+          "id": "p15-f001"
+        },
+        {
+          "label": "受损的脏器",
+          "type": "heading",
+          "id": "p15-f002"
+        },
+        {
+          "label": "眼",
+          "type": "checkbox",
+          "options": [
+            "任何白内障病史",
+            "视网膜病变或视神经萎缩"
+          ],
+          "id": "p15-f003"
+        },
+        {
+          "label": "神经精神系统",
+          "type": "checkbox",
+          "options": [
+            "认知损害或严重精神病",
+            "癫痫样症状需要治疗6个月以上",
+            "颅神经或外周神经病（除外视神经）",
+            "横贯性脊髓炎",
+            "脑血管意外病史"
+          ],
+          "id": "p15-f004"
+        },
+        {
+          "label": "外周血管",
+          "type": "checkbox",
+          "options": [
+            "跛行持续6个月",
+            "较小组织丧失",
+            "明显组织丧失（如手指或肢体）",
+            "静脉血栓伴肿胀、溃疡或静脉瘀滞"
+          ],
+          "id": "p15-f005"
+        },
+        {
+          "label": "消化系统",
+          "type": "checkbox",
+          "options": [
+            "十二指肠以下肠、脾、肝或胆囊梗死",
+            "肠系膜功能不全",
+            "慢性腹膜炎",
+            "上消化道狭窄或手术病史",
+            "胆囊梗死或切除病史"
+          ],
+          "id": "p15-f006"
+        },
+        {
+          "label": "肾脏",
+          "type": "checkbox",
+          "options": [
+            "肾小球滤过率<50%",
+            "尿蛋白≥3.5g/24hr",
+            "终末期肾脏病"
+          ],
+          "id": "p15-f007"
+        },
+        {
+          "label": "肺部",
+          "type": "checkbox",
+          "options": [
+            "肺动脉高压",
+            "肺纤维化",
+            "缩减肺",
+            "胸膜纤维化",
+            "肺梗死"
+          ],
+          "id": "p15-f008"
+        },
+        {
+          "label": "骨骼肌肉系统",
+          "type": "checkbox",
+          "options": [
+            "肌肉萎缩或无力",
+            "致畸性或浸蚀性关节炎",
+            "骨质疏松伴有骨折或椎骨压缩",
+            "无血管性坏死",
+            "骨髓炎"
+          ],
+          "id": "p15-f009"
+        },
+        {
+          "label": "皮肤",
+          "type": "checkbox",
+          "options": [
+            "慢性瘢痕样脱发",
+            "广泛粘膜瘢痕形成",
+            "皮肤溃疡持续6个月"
+          ],
+          "id": "p15-f010"
+        },
+        {
+          "label": "心血管系统",
+          "type": "checkbox",
+          "options": [
+            "心绞痛或冠状动脉搭桥术后",
+            "心肌梗死病史",
+            "心肌病",
+            "胸膜病变",
+            "心包炎持续6个月或心包切除术后"
+          ],
+          "id": "p15-f011"
+        },
+        {
+          "label": "其他",
+          "type": "checkbox",
+          "options": [
+            "性腺早衰",
+            "糖尿病",
+            "恶性肿瘤"
+          ],
+          "id": "p15-f012"
+        },
+        {
+          "label": "总分",
+          "type": "readonly",
+          "note": "原量表的分值与临床限定需医学专家及授权量表原件核对。",
+          "id": "p15-f013"
+        }
+      ]
+    },
+    {
+      "id": "p16",
+      "name": "SF-36量表",
+      "sourceId": "sl02as08o4amtin44o74cgd2l",
+      "title": "SF-36量表",
+      "depth": 2,
+      "canvas": {
+        "width": 375,
+        "height": 812
+      },
+      "group": "疾病评估",
+      "primaryAction": "下一页",
+      "next": "p17",
+      "fields": [
+        {
+          "label": "1、总体来讲，您的健康状况是：",
+          "type": "radio",
+          "options": [
+            "非常好",
+            "很好",
+            "好",
+            "一般",
+            "差"
+          ],
+          "id": "p16-f001"
+        },
+        {
+          "label": "2、跟1年以前比您觉得自己的健康状况是：",
+          "type": "radio",
+          "options": [
+            "比1周前好多了",
+            "比1周前好一些",
+            "和1周前差不多",
+            "比1周前差多了"
+          ],
+          "id": "p16-f002"
+        },
+        {
+          "label": "3、以下日常活动是否受健康状况限制？程度如何？",
+          "type": "heading",
+          "id": "p16-f003"
+        },
+        {
+          "label": "（1）重体力活动（如跑步、搬重物、激烈运动等）",
+          "type": "radio",
+          "options": [
+            "是，有受限",
+            "是，稍受限",
+            "不，完全不"
+          ],
+          "id": "p16-f004"
+        },
+        {
+          "label": "（2）适度活动（如移桌子、扫地、做操等）",
+          "type": "radio",
+          "options": [
+            "是，有受限",
+            "是，稍受限",
+            "不，完全不"
+          ],
+          "id": "p16-f005"
+        }
+      ]
+    },
+    {
+      "id": "p17",
+      "name": "SF-36量表 1",
+      "sourceId": "sl02baq3ae1mtin44o7s0s1oq",
+      "title": "病情评估",
+      "depth": 3,
+      "canvas": {
+        "width": 375,
+        "height": 812
+      },
+      "group": "疾病评估",
+      "primaryAction": "下一页",
+      "next": "p18",
+      "fields": [
+        {
+          "label": "（3）手提日杂用品（如买菜、购物等）",
+          "type": "radio",
+          "options": [
+            "是，有受限",
+            "是，稍受限",
+            "不，完全不"
+          ],
+          "id": "p17-f001"
+        },
+        {
+          "label": "（4）上数层楼梯",
+          "type": "radio",
+          "options": [
+            "是，有受限",
+            "是，稍受限",
+            "不，完全不"
+          ],
+          "id": "p17-f002"
+        },
+        {
+          "label": "（5）上一层楼梯",
+          "type": "radio",
+          "options": [
+            "是，有受限",
+            "是，稍受限",
+            "不，完全不"
+          ],
+          "id": "p17-f003"
+        },
+        {
+          "label": "（6）弯腰、下蹲或俯身",
+          "type": "radio",
+          "options": [
+            "是，有受限",
+            "是，稍受限",
+            "不，完全不"
+          ],
+          "id": "p17-f004"
+        },
+        {
+          "label": "（7）步行一公里以上的路程",
+          "type": "radio",
+          "options": [
+            "是，有受限",
+            "是，稍受限",
+            "不，完全不"
+          ],
+          "id": "p17-f005"
+        },
+        {
+          "label": "（8）步行几百米左右的路程",
+          "type": "radio",
+          "options": [
+            "是，有受限",
+            "是，稍受限",
+            "不，完全不"
+          ],
+          "id": "p17-f006"
+        }
+      ]
+    },
+    {
+      "id": "p18",
+      "name": "SF-36量表2",
+      "sourceId": "sl02bcwe2rtmtin44o7i6dh1w",
+      "title": "病情评估",
+      "depth": 3,
+      "canvas": {
+        "width": 375,
+        "height": 812
+      },
+      "group": "疾病评估",
+      "primaryAction": "下一页",
+      "next": "p19",
+      "fields": [
+        {
+          "label": "（9）步行约一百米的路程",
+          "type": "radio",
+          "options": [
+            "是，有受限",
+            "是，稍受限",
+            "不，完全不"
+          ],
+          "id": "p18-f001"
+        },
+        {
+          "label": "（10）自己洗澡或穿衣",
+          "type": "radio",
+          "options": [
+            "是，有受限",
+            "是，稍受限",
+            "不，完全不"
+          ],
+          "id": "p18-f002"
+        },
+        {
+          "label": "4、过去1周，因身体健康导致工作或日常活动出现以下问题的时间",
+          "type": "heading",
+          "id": "p18-f003"
+        },
+        {
+          "label": "减少了工作或其他活动的时间",
+          "type": "radio",
+          "options": [
+            "常常如此",
+            "大部分时间",
+            "有时",
+            "偶尔",
+            "没有此问题"
+          ],
+          "id": "p18-f004"
+        },
+        {
+          "label": "本来想做的事情只能完成一部分",
+          "type": "radio",
+          "options": [
+            "常常如此",
+            "大部分时间",
+            "有时",
+            "偶尔",
+            "没有此问题"
+          ],
+          "id": "p18-f005"
+        },
+        {
+          "label": "想要干的工作或活动种类受到限制",
+          "type": "radio",
+          "options": [
+            "常常如此",
+            "大部分时间",
+            "有时",
+            "偶尔",
+            "没有此问题"
+          ],
+          "id": "p18-f006"
+        },
+        {
+          "label": "完成工作或其他活动有困难（如需额外努力）",
+          "type": "radio",
+          "options": [
+            "常常如此",
+            "大部分时间",
+            "有时",
+            "偶尔",
+            "没有此问题"
+          ],
+          "id": "p18-f007"
+        }
+      ]
+    },
+    {
+      "id": "p19",
+      "name": "SF-36量表3",
+      "sourceId": "sl02bijgb6wmtin44o7twil3f",
+      "title": "病情评估",
+      "depth": 3,
+      "canvas": {
+        "width": 375,
+        "height": 812
+      },
+      "group": "疾病评估",
+      "primaryAction": "下一页",
+      "next": "p20",
+      "fields": [
+        {
+          "label": "5、过去1周因情绪（如消沉或焦虑）出现的问题",
+          "type": "heading",
+          "id": "p19-f001"
+        },
+        {
+          "label": "减少了工作或其他活动的时间",
+          "type": "radio",
+          "options": [
+            "常常如此",
+            "大部分时间",
+            "有时",
+            "偶尔",
+            "没有此问题"
+          ],
+          "id": "p19-f002"
+        },
+        {
+          "label": "本来想做的事情只能完成一部分",
+          "type": "radio",
+          "options": [
+            "常常如此",
+            "大部分时间",
+            "有时",
+            "偶尔",
+            "没有此问题"
+          ],
+          "id": "p19-f003"
+        },
+        {
+          "label": "做工作或其他活动不如平时仔细",
+          "type": "radio",
+          "options": [
+            "常常如此",
+            "大部分时间",
+            "有时",
+            "偶尔",
+            "没有此问题"
+          ],
+          "id": "p19-f004"
+        },
+        {
+          "label": "6、身体健康或情绪不好在多大程度上影响与家人、朋友、邻居或集体的正常社交活动？",
+          "type": "radio",
+          "options": [
+            "根本没有影响",
+            "很少有影响",
+            "有中度影响",
+            "有较大影响",
+            "有极大影响"
+          ],
+          "id": "p19-f005"
+        },
+        {
+          "label": "7、过去1周有身体上的疼痛吗？",
+          "type": "radio",
+          "options": [
+            "根本没有疼痛",
+            "有很轻微疼痛",
+            "有轻微疼痛",
+            "有中度疼痛",
+            "有严重疼痛",
+            "有很严重疼痛"
+          ],
+          "id": "p19-f006"
+        }
+      ]
+    },
+    {
+      "id": "p20",
+      "name": "SF-36量表4",
+      "sourceId": "sl02bn7hz0gmtin44o7qv9vhn",
+      "title": "病情评估",
+      "depth": 3,
+      "canvas": {
+        "width": 375,
+        "height": 812
+      },
+      "group": "疾病评估",
+      "primaryAction": "下一页",
+      "next": "p21",
+      "fields": [
+        {
+          "label": "8、过去1周，身体上的疼痛影响您的正常工作吗？",
+          "type": "radio",
+          "options": [
+            "完全没有影响",
+            "有一点影响",
+            "中等影响",
+            "影响很大",
+            "影响非常大"
+          ],
+          "id": "p20-f001"
+        },
+        {
+          "label": "9、过去1周的感受",
+          "type": "heading",
+          "id": "p20-f002"
+        },
+        {
+          "label": "（1）您觉得生活充实",
+          "type": "radio",
+          "options": [
+            "常常如此",
+            "大部分时间",
+            "有时",
+            "偶尔",
+            "没有此问题"
+          ],
+          "id": "p20-f003"
+        },
+        {
+          "label": "（2）您觉得精神非常紧张？",
+          "type": "radio",
+          "options": [
+            "常常如此",
+            "大部分时间",
+            "有时",
+            "偶尔",
+            "没有此问题"
+          ],
+          "id": "p20-f004"
+        }
+      ]
+    },
+    {
+      "id": "p21",
+      "name": "SF-36量表5",
+      "sourceId": "sl02bq6zlo2mtin44o7w7lknu",
+      "title": "病情评估",
+      "depth": 3,
+      "canvas": {
+        "width": 375,
+        "height": 812
+      },
+      "group": "疾病评估",
+      "primaryAction": "下一页",
+      "next": "p22",
+      "fields": [
+        {
+          "label": "（3）您感到垂头丧气，什么事都不能使您高兴起来？",
+          "type": "radio",
+          "options": [
+            "常常如此",
+            "大部分时间",
+            "有时",
+            "偶尔",
+            "没有此问题"
+          ],
+          "id": "p21-f001"
+        },
+        {
+          "label": "（4）您觉得心情宁静？",
+          "type": "radio",
+          "options": [
+            "常常如此",
+            "大部分时间",
+            "有时",
+            "偶尔",
+            "没有此问题"
+          ],
+          "id": "p21-f002"
+        },
+        {
+          "label": "（5）您精力充沛？",
+          "type": "radio",
+          "options": [
+            "常常如此",
+            "大部分时间",
+            "有时",
+            "偶尔",
+            "没有此问题"
+          ],
+          "id": "p21-f003"
+        },
+        {
+          "label": "（6）您的情绪低落，闷闷不乐？",
+          "type": "radio",
+          "options": [
+            "常常如此",
+            "大部分时间",
+            "有时",
+            "偶尔",
+            "没有此问题"
+          ],
+          "id": "p21-f004"
+        }
+      ]
+    },
+    {
+      "id": "p22",
+      "name": "SF-36量表6",
+      "sourceId": "sl02brqf63mmtin44o7ld7rxq",
+      "title": "病情评估",
+      "depth": 3,
+      "canvas": {
+        "width": 375,
+        "height": 812
+      },
+      "group": "疾病评估",
+      "primaryAction": "下一页",
+      "next": "p23",
+      "fields": [
+        {
+          "label": "（7）您觉得筋疲力尽？",
+          "type": "radio",
+          "options": [
+            "常常如此",
+            "大部分时间",
+            "有时",
+            "偶尔",
+            "没有此问题"
+          ],
+          "id": "p22-f001"
+        },
+        {
+          "label": "（8）您感到快乐？",
+          "type": "radio",
+          "options": [
+            "常常如此",
+            "大部分时间",
+            "有时",
+            "偶尔",
+            "没有此问题"
+          ],
+          "id": "p22-f002"
+        },
+        {
+          "label": "（9）您感觉疲劳？",
+          "type": "radio",
+          "options": [
+            "常常如此",
+            "大部分时间",
+            "有时",
+            "偶尔",
+            "没有此问题"
+          ],
+          "id": "p22-f003"
+        }
+      ]
+    },
+    {
+      "id": "p23",
+      "name": "SF-36量表7",
+      "sourceId": "sl02bsl880fmtin44o76w3rid",
+      "title": "病情评估",
+      "depth": 3,
+      "canvas": {
+        "width": 375,
+        "height": 812
+      },
+      "group": "疾病评估",
+      "primaryAction": "下一页",
+      "next": "p24",
+      "fields": [
+        {
+          "label": "10、过去1周有多少时间因生理健康或情感问题限制社会活动（如走访亲友）？",
+          "type": "radio",
+          "options": [
+            "所有的时间",
+            "大部分时间",
+            "一部分时间",
+            "小部分时间",
+            "没有此问题"
+          ],
+          "id": "p23-f001"
+        },
+        {
+          "label": "11、哪一种答案最符合您的情况？",
+          "type": "heading",
+          "id": "p23-f002"
+        },
+        {
+          "label": "（1）我好像比别人容易生病",
+          "type": "radio",
+          "options": [
+            "绝对正确",
+            "大部分正确",
+            "不能肯定",
+            "大部分错误",
+            "绝对错误"
+          ],
+          "id": "p23-f003"
+        },
+        {
+          "label": "（2）我跟我认识的人一样健康",
+          "type": "radio",
+          "options": [
+            "绝对正确",
+            "大部分正确",
+            "不能肯定",
+            "大部分错误",
+            "绝对错误"
+          ],
+          "id": "p23-f004"
+        }
+      ]
+    },
+    {
+      "id": "p24",
+      "name": "SF-36量表8",
+      "sourceId": "sl02bz8phvemtin44o71vni9j",
+      "title": "病情评估",
+      "depth": 3,
+      "canvas": {
+        "width": 375,
+        "height": 812
+      },
+      "group": "疾病评估",
+      "primaryAction": "保存",
+      "next": "p10",
+      "fields": [
+        {
+          "label": "（3）我认为我的健康情况在变坏",
+          "type": "radio",
+          "options": [
+            "绝对正确",
+            "大部分正确",
+            "不能肯定",
+            "大部分错误",
+            "绝对错误"
+          ],
+          "id": "p24-f001"
+        },
+        {
+          "label": "（4）我的健康情况非常好",
+          "type": "radio",
+          "options": [
+            "绝对正确",
+            "大部分正确",
+            "不能肯定",
+            "大部分错误",
+            "绝对错误"
+          ],
+          "id": "p24-f002"
+        },
+        {
+          "label": "评分",
+          "type": "readonly",
+          "id": "p24-f003"
+        }
+      ]
+    },
+    {
+      "id": "p25",
+      "name": "红斑狼疮病人生活质量问卷（LupusQoL）",
+      "sourceId": "smekreabv53mtin44o7fo93do",
+      "title": "红斑狼疮病人生活质量问卷",
+      "depth": 2,
+      "canvas": {
+        "width": 375,
+        "height": 812
+      },
+      "group": "疾病评估",
+      "primaryAction": "保存",
+      "next": "p10",
+      "fields": [
+        {
+          "label": "评分日期",
+          "type": "date",
+          "id": "p25-f001"
+        },
+        {
+          "label": "1. 我做重体力活需要帮忙，比如家具布置、抹窗和/或装饰、移动家具",
+          "type": "radio",
+          "options": [
+            "一直如此",
+            "大多数时间",
+            "很多时间",
+            "偶尔",
+            "从不"
+          ],
+          "id": "p25-f002"
+        },
+        {
+          "label": "2. 我做中等体力活需要帮忙，比如吸尘、熨烫衣服、购物、清理浴室和厨房",
+          "type": "radio",
+          "options": [
+            "一直如此",
+            "大多数时间",
+            "很多时间",
+            "偶尔",
+            "从不"
+          ],
+          "id": "p25-f003"
+        },
+        {
+          "label": "3. 我做轻体力活需要帮忙，比如烹饪/准备饭菜、开罐头、打扫灰尘、梳头或维持个人清洁",
+          "type": "radio",
+          "options": [
+            "一直如此",
+            "大多数时间",
+            "很多时间",
+            "偶尔",
+            "从不"
+          ],
+          "id": "p25-f004"
+        },
+        {
+          "label": "4. 我无法如我所愿地处理日常事务，比如我的工作、照顾孩子以及家务",
+          "type": "radio",
+          "options": [
+            "一直如此",
+            "大多数时间",
+            "很多时间",
+            "偶尔",
+            "从不"
+          ],
+          "id": "p25-f005"
+        },
+        {
+          "label": "5. 我上楼梯有困难",
+          "type": "radio",
+          "options": [
+            "一直如此",
+            "大多数时间",
+            "很多时间",
+            "偶尔",
+            "从不"
+          ],
+          "id": "p25-f006"
+        },
+        {
+          "label": "6. 我失去了一些独立性",
+          "type": "radio",
+          "options": [
+            "一直如此",
+            "大多数时间",
+            "很多时间",
+            "偶尔",
+            "从不"
+          ],
+          "id": "p25-f007"
+        },
+        {
+          "label": "7. 我做事必须放慢速度",
+          "type": "radio",
+          "options": [
+            "一直如此",
+            "大多数时间",
+            "很多时间",
+            "偶尔",
+            "从不"
+          ],
+          "id": "p25-f008"
+        },
+        {
+          "label": "8. 我的睡眠规律被打乱",
+          "type": "radio",
+          "options": [
+            "一直如此",
+            "大多数时间",
+            "很多时间",
+            "偶尔",
+            "从不"
+          ],
+          "id": "p25-f009"
+        },
+        {
+          "label": "9. 狼疮引起的疼痛让我无法以我希望的方式进行活动",
+          "type": "radio",
+          "options": [
+            "一直如此",
+            "大多数时间",
+            "很多时间",
+            "偶尔",
+            "从不"
+          ],
+          "id": "p25-f010"
+        },
+        {
+          "label": "10. 受到的疼痛影响我的睡眠质量",
+          "type": "radio",
+          "options": [
+            "一直如此",
+            "大多数时间",
+            "很多时间",
+            "偶尔",
+            "从不"
+          ],
+          "id": "p25-f011"
+        },
+        {
+          "label": "11. 疼痛非常严重，限制了我的活动能力",
+          "type": "radio",
+          "options": [
+            "一直如此",
+            "大多数时间",
+            "很多时间",
+            "偶尔",
+            "从不"
+          ],
+          "id": "p25-f012"
+        },
+        {
+          "label": "12. 我会避免安排参加活动",
+          "type": "radio",
+          "options": [
+            "一直如此",
+            "大多数时间",
+            "很多时间",
+            "偶尔",
+            "从不"
+          ],
+          "id": "p25-f013"
+        },
+        {
+          "label": "13. 狼疮的不可预测性让我无法有效地安排生活",
+          "type": "radio",
+          "options": [
+            "一直如此",
+            "大多数时间",
+            "很多时间",
+            "偶尔",
+            "从不"
+          ],
+          "id": "p25-f014"
+        },
+        {
+          "label": "14. 狼疮状况每天都不同，因此很难承诺参与社交活动",
+          "type": "radio",
+          "options": [
+            "一直如此",
+            "大多数时间",
+            "很多时间",
+            "偶尔",
+            "从不"
+          ],
+          "id": "p25-f015"
+        },
+        {
+          "label": "15. 疼痛使我的性关系兴趣减低",
+          "type": "radio",
+          "options": [
+            "一直如此",
+            "大多数时间",
+            "很多时间",
+            "偶尔",
+            "从不"
+          ],
+          "id": "p25-f016"
+        },
+        {
+          "label": "16. 我对性没有兴趣",
+          "type": "radio",
+          "options": [
+            "一直如此",
+            "大多数时间",
+            "很多时间",
+            "偶尔",
+            "从不"
+          ],
+          "id": "p25-f017"
+        },
+        {
+          "label": "17. 我担心我的狼疮对密切关系的人有压力",
+          "type": "radio",
+          "options": [
+            "一直如此",
+            "大多数时间",
+            "很多时间",
+            "偶尔",
+            "从不"
+          ],
+          "id": "p25-f018"
+        },
+        {
+          "label": "18. 我担心会使密切关系的人担忧",
+          "type": "radio",
+          "options": [
+            "一直如此",
+            "大多数时间",
+            "很多时间",
+            "偶尔",
+            "从不"
+          ],
+          "id": "p25-f019"
+        },
+        {
+          "label": "19. 我觉得我是家人及朋友的负担",
+          "type": "radio",
+          "options": [
+            "一直如此",
+            "大多数时间",
+            "很多时间",
+            "偶尔",
+            "从不"
+          ],
+          "id": "p25-f020"
+        },
+        {
+          "label": "20. 过去四个星期我发现狼疮使我心怀怨恨",
+          "type": "radio",
+          "options": [
+            "一直如此",
+            "大多数时间",
+            "很多时间",
+            "偶尔",
+            "从不"
+          ],
+          "id": "p25-f021"
+        },
+        {
+          "label": "21. 非常厌烦，没什么能使我心情好转",
+          "type": "radio",
+          "options": [
+            "一直如此",
+            "大多数时间",
+            "很多时间",
+            "偶尔",
+            "从不"
+          ],
+          "id": "p25-f022"
+        },
+        {
+          "label": "22. 悲哀",
+          "type": "radio",
+          "options": [
+            "一直如此",
+            "大多数时间",
+            "很多时间",
+            "偶尔",
+            "从不"
+          ],
+          "id": "p25-f023"
+        },
+        {
+          "label": "23. 焦虑",
+          "type": "radio",
+          "options": [
+            "一直如此",
+            "大多数时间",
+            "很多时间",
+            "偶尔",
+            "从不"
+          ],
+          "id": "p25-f024"
+        },
+        {
+          "label": "24. 担忧",
+          "type": "radio",
+          "options": [
+            "一直如此",
+            "大多数时间",
+            "很多时间",
+            "偶尔",
+            "从不"
+          ],
+          "id": "p25-f025"
+        },
+        {
+          "label": "25. 缺乏自信",
+          "type": "radio",
+          "options": [
+            "一直如此",
+            "大多数时间",
+            "很多时间",
+            "偶尔",
+            "从不"
+          ],
+          "id": "p25-f026"
+        },
+        {
+          "label": "26. 狼疮对我外表的影响妨碍我享受生活",
+          "type": "radio",
+          "options": [
+            "一直如此",
+            "大多数时间",
+            "很多时间",
+            "偶尔",
+            "从不"
+          ],
+          "id": "p25-f027"
+        },
+        {
+          "label": "27. 外表改变（比如皮疹、消瘦/发胖）使我回避社交场合",
+          "type": "radio",
+          "options": [
+            "一直如此",
+            "大多数时间",
+            "很多时间",
+            "偶尔",
+            "从不"
+          ],
+          "id": "p25-f028"
+        },
+        {
+          "label": "28. 皮肤出疹让我觉得自己吸引力降低",
+          "type": "radio",
+          "options": [
+            "一直如此",
+            "大多数时间",
+            "很多时间",
+            "偶尔",
+            "从不"
+          ],
+          "id": "p25-f029"
+        },
+        {
+          "label": "29. 脱发让我觉得自己吸引力降低",
+          "type": "radio",
+          "options": [
+            "一直如此",
+            "大多数时间",
+            "很多时间",
+            "偶尔",
+            "从不"
+          ],
+          "id": "p25-f030"
+        },
+        {
+          "label": "30. 因治疗狼疮引起的发胖让我觉得自己吸引力降低",
+          "type": "radio",
+          "options": [
+            "一直如此",
+            "大多数时间",
+            "很多时间",
+            "偶尔",
+            "从不"
+          ],
+          "id": "p25-f031"
+        },
+        {
+          "label": "31. 我无法长时间集中注意力",
+          "type": "radio",
+          "options": [
+            "一直如此",
+            "大多数时间",
+            "很多时间",
+            "偶尔",
+            "从不"
+          ],
+          "id": "p25-f032"
+        },
+        {
+          "label": "32. 我觉得精疲力竭、懒散",
+          "type": "radio",
+          "options": [
+            "一直如此",
+            "大多数时间",
+            "很多时间",
+            "偶尔",
+            "从不"
+          ],
+          "id": "p25-f033"
+        },
+        {
+          "label": "33. 我不得不早睡",
+          "type": "radio",
+          "options": [
+            "一直如此",
+            "大多数时间",
+            "很多时间",
+            "偶尔",
+            "从不"
+          ],
+          "id": "p25-f034"
+        },
+        {
+          "label": "34. 我经常在早上觉得疲惫不堪",
+          "type": "radio",
+          "options": [
+            "一直如此",
+            "大多数时间",
+            "很多时间",
+            "偶尔",
+            "从不"
+          ],
+          "id": "p25-f035"
+        },
+        {
+          "label": "评分",
+          "type": "readonly",
+          "id": "p25-f036"
+        }
+      ]
+    },
+    {
+      "id": "p26",
+      "name": "中医舌脉",
+      "sourceId": "smeb5xs58tfmsypfql0fnge76",
+      "title": "中医舌脉",
+      "depth": 1,
+      "canvas": {
+        "width": 375,
+        "height": 812
+      },
+      "group": "中医",
+      "primaryAction": "保存",
+      "next": "p04",
+      "fields": [
+        {
+          "label": "舌象",
+          "type": "heading",
+          "id": "p26-f001"
+        },
+        {
+          "label": "舌质",
+          "type": "checkbox",
+          "options": [
+            "淡红",
+            "淡白",
+            "红",
+            "绛",
+            "青紫",
+            "暗红",
+            "有瘀斑"
+          ],
+          "id": "p26-f002"
+        },
+        {
+          "label": "舌体",
+          "type": "checkbox",
+          "options": [
+            "正常",
+            "苍老",
+            "娇嫩",
+            "胖",
+            "瘦",
+            "点刺",
+            "裂纹",
+            "齿痕"
+          ],
+          "id": "p26-f003"
+        },
+        {
+          "label": "舌态",
+          "type": "checkbox",
+          "options": [
+            "正常",
+            "痿软",
+            "强硬",
+            "歪斜",
+            "颤动",
+            "吐弄",
+            "短缩"
+          ],
+          "id": "p26-f004"
+        },
+        {
+          "label": "苔质",
+          "type": "checkbox",
+          "options": [
+            "薄",
+            "厚",
+            "润",
+            "燥",
+            "腻",
+            "腐苔",
+            "剥（落）",
+            "偏苔",
+            "全苔",
+            "真苔",
+            "假苔"
+          ],
+          "id": "p26-f005"
+        },
+        {
+          "label": "苔色",
+          "type": "checkbox",
+          "options": [
+            "薄白",
+            "厚白",
+            "淡黄",
+            "深黄",
+            "焦黄",
+            "灰黑"
+          ],
+          "id": "p26-f006"
+        },
+        {
+          "label": "上传舌图",
+          "type": "file",
+          "note": "图片格式 jpg、png、gif；大小不超过5M（原型标示，未作服务器校验）",
+          "id": "p26-f007"
+        },
+        {
+          "label": "脉象",
+          "type": "heading",
+          "id": "p26-f008"
+        },
+        {
+          "label": "浮脉",
+          "type": "checkbox",
+          "options": [
+            "浮",
+            "散",
+            "洪",
+            "濡",
+            "芤",
+            "革"
+          ],
+          "id": "p26-f009"
+        },
+        {
+          "label": "沉脉",
+          "type": "checkbox",
+          "options": [
+            "沉",
+            "伏",
+            "牢",
+            "弱"
+          ],
+          "id": "p26-f010"
+        },
+        {
+          "label": "迟脉",
+          "type": "checkbox",
+          "options": [
+            "迟",
+            "缓",
+            "涩",
+            "结"
+          ],
+          "id": "p26-f011"
+        },
+        {
+          "label": "数脉",
+          "type": "checkbox",
+          "options": [
+            "数",
+            "疾",
+            "促",
+            "动"
+          ],
+          "id": "p26-f012"
+        },
+        {
+          "label": "虚脉",
+          "type": "checkbox",
+          "options": [
+            "虚",
+            "细",
+            "微",
+            "短",
+            "代"
+          ],
+          "id": "p26-f013"
+        },
+        {
+          "label": "实脉",
+          "type": "checkbox",
+          "options": [
+            "实",
+            "滑",
+            "紧",
+            "长",
+            "弦"
+          ],
+          "id": "p26-f014"
+        }
+      ]
+    },
+    {
+      "id": "p27",
+      "name": "中医辨证施治",
+      "sourceId": "smei6hnhsizmsypfql0n2fbjj",
+      "title": "中医辨证施治",
+      "depth": 1,
+      "canvas": {
+        "width": 375,
+        "height": 784
+      },
+      "group": "中医",
+      "primaryAction": null,
+      "next": null,
+      "fields": [
+        {
+          "label": "风湿热痹证",
+          "type": "link",
+          "target": "p28",
+          "id": "p27-f001"
+        },
+        {
+          "label": "阴虚内热证",
+          "type": "link",
+          "target": "p29",
+          "id": "p27-f002"
+        },
+        {
+          "label": "气血亏虚证",
+          "type": "link",
+          "target": "p30",
+          "id": "p27-f003"
+        },
+        {
+          "label": "热毒炽盛证",
+          "type": "link",
+          "target": "p31",
+          "id": "p27-f004"
+        },
+        {
+          "label": "饮邪凌心证",
+          "type": "link",
+          "target": "p32",
+          "id": "p27-f005"
+        },
+        {
+          "label": "痰热郁肺证",
+          "type": "link",
+          "target": "p33",
+          "id": "p27-f006"
+        },
+        {
+          "label": "肝郁血瘀证",
+          "type": "link",
+          "target": "p34",
+          "id": "p27-f007"
+        },
+        {
+          "label": "脾肾阳虚证",
+          "type": "link",
+          "target": "p35",
+          "id": "p27-f008"
+        },
+        {
+          "label": "风痰内动证",
+          "type": "link",
+          "target": "p36",
+          "id": "p27-f009"
+        }
+      ]
+    },
+    {
+      "id": "p28",
+      "name": "风湿热痹证",
+      "sourceId": "smei6lmei3dmsypfql0i43bom",
+      "title": "中医治疗方案",
+      "depth": 2,
+      "canvas": {
+        "width": 375,
+        "height": 784
+      },
+      "group": "中医",
+      "primaryAction": "保存",
+      "next": "p27",
+      "fields": [
+        {
+          "label": "风湿热痹证",
+          "type": "heading",
+          "id": "p28-f001"
+        },
+        {
+          "label": "处方选择",
+          "type": "checkbox",
+          "options": [
+            "白虎桂枝汤",
+            "宣痹汤",
+            "大秦艽汤"
+          ],
+          "id": "p28-f002"
+        },
+        {
+          "label": "上传处方",
+          "type": "file",
+          "note": "图片格式 jpg、png、gif；大小不超过5M（原型标示，未作服务器校验）",
+          "id": "p28-f003"
+        }
+      ]
+    },
+    {
+      "id": "p29",
+      "name": "阴虚内热证",
+      "sourceId": "smei6naxicsmsypfql0qt4qq9",
+      "title": "中医治疗方案",
+      "depth": 2,
+      "canvas": {
+        "width": 375,
+        "height": 812
+      },
+      "group": "中医",
+      "primaryAction": "保存",
+      "next": "p27",
+      "fields": [
+        {
+          "label": "阴虚内热证",
+          "type": "heading",
+          "id": "p29-f001"
+        },
+        {
+          "label": "处方选择",
+          "type": "checkbox",
+          "options": [
+            "青蒿鳖甲汤",
+            "六味地黄丸",
+            "知柏地黄丸",
+            "玉女煎",
+            "养阴清热凉血汤",
+            "青白赤丹汤"
+          ],
+          "id": "p29-f002"
+        },
+        {
+          "label": "上传处方",
+          "type": "file",
+          "note": "图片格式 jpg、png、gif；大小不超过5M（原型标示，未作服务器校验）",
+          "id": "p29-f003"
+        }
+      ]
+    },
+    {
+      "id": "p30",
+      "name": "气血亏虚证",
+      "sourceId": "smei6nfwhsdmsypfql06z02fv",
+      "title": "中医治疗方案",
+      "depth": 2,
+      "canvas": {
+        "width": 375,
+        "height": 784
+      },
+      "group": "中医",
+      "primaryAction": "保存",
+      "next": "p27",
+      "fields": [
+        {
+          "label": "气血亏虚证",
+          "type": "heading",
+          "id": "p30-f001"
+        },
+        {
+          "label": "处方选择",
+          "type": "checkbox",
+          "options": [
+            "当归补血汤",
+            "八珍汤",
+            "归脾汤"
+          ],
+          "id": "p30-f002"
+        },
+        {
+          "label": "上传处方",
+          "type": "file",
+          "note": "图片格式 jpg、png、gif；大小不超过5M（原型标示，未作服务器校验）",
+          "id": "p30-f003"
+        }
+      ]
+    },
+    {
+      "id": "p31",
+      "name": "热毒炽盛证",
+      "sourceId": "smei6nemk5pmsypfql031wywt",
+      "title": "中医治疗方案",
+      "depth": 2,
+      "canvas": {
+        "width": 375,
+        "height": 784
+      },
+      "group": "中医",
+      "primaryAction": "保存",
+      "next": "p27",
+      "fields": [
+        {
+          "label": "热毒炽盛证",
+          "type": "heading",
+          "id": "p31-f001"
+        },
+        {
+          "label": "处方选择",
+          "type": "checkbox",
+          "options": [
+            "犀角地黄汤",
+            "清瘟败毒饮",
+            "普济消毒饮",
+            "四妙勇安汤"
+          ],
+          "id": "p31-f002"
+        },
+        {
+          "label": "上传处方",
+          "type": "file",
+          "note": "图片格式 jpg、png、gif；大小不超过5M（原型标示，未作服务器校验）",
+          "id": "p31-f003"
+        }
+      ]
+    },
+    {
+      "id": "p32",
+      "name": "饮邪凌心证",
+      "sourceId": "smei6nd6jqxmsypfql0ibk7s0",
+      "title": "中医治疗方案",
+      "depth": 2,
+      "canvas": {
+        "width": 375,
+        "height": 784
+      },
+      "group": "中医",
+      "primaryAction": "保存",
+      "next": "p27",
+      "fields": [
+        {
+          "label": "饮邪凌心证",
+          "type": "heading",
+          "id": "p32-f001"
+        },
+        {
+          "label": "处方选择",
+          "type": "checkbox",
+          "options": [
+            "苓桂术甘汤"
+          ],
+          "id": "p32-f002"
+        },
+        {
+          "label": "上传处方",
+          "type": "file",
+          "note": "图片格式 jpg、png、gif；大小不超过5M（原型标示，未作服务器校验）",
+          "id": "p32-f003"
+        }
+      ]
+    },
+    {
+      "id": "p33",
+      "name": "痰热郁肺证",
+      "sourceId": "smei6oae6idmsypfql0zetl3s",
+      "title": "中医治疗方案",
+      "depth": 2,
+      "canvas": {
+        "width": 375,
+        "height": 784
+      },
+      "group": "中医",
+      "primaryAction": "保存",
+      "next": "p27",
+      "fields": [
+        {
+          "label": "痰热郁肺证",
+          "type": "heading",
+          "id": "p33-f001"
+        },
+        {
+          "label": "处方选择",
+          "type": "checkbox",
+          "options": [
+            "麻杏石甘汤"
+          ],
+          "id": "p33-f002"
+        },
+        {
+          "label": "上传处方",
+          "type": "file",
+          "note": "图片格式 jpg、png、gif；大小不超过5M（原型标示，未作服务器校验）",
+          "id": "p33-f003"
+        }
+      ]
+    },
+    {
+      "id": "p34",
+      "name": "肝郁血瘀证",
+      "sourceId": "smei6ocsrtemsypfql0cn2xg5",
+      "title": "中医治疗方案",
+      "depth": 2,
+      "canvas": {
+        "width": 375,
+        "height": 784
+      },
+      "group": "中医",
+      "primaryAction": "保存",
+      "next": "p27",
+      "fields": [
+        {
+          "label": "肝郁血瘀证",
+          "type": "heading",
+          "id": "p34-f001"
+        },
+        {
+          "label": "处方选择",
+          "type": "checkbox",
+          "options": [
+            "四逆散"
+          ],
+          "id": "p34-f002"
+        },
+        {
+          "label": "上传处方",
+          "type": "file",
+          "note": "图片格式 jpg、png、gif；大小不超过5M（原型标示，未作服务器校验）",
+          "id": "p34-f003"
+        }
+      ]
+    },
+    {
+      "id": "p35",
+      "name": "脾肾阳虚证",
+      "sourceId": "smei6o7hwxnmsypfql0jzs7n2",
+      "title": "中医治疗方案",
+      "depth": 2,
+      "canvas": {
+        "width": 375,
+        "height": 784
+      },
+      "group": "中医",
+      "primaryAction": "保存",
+      "next": "p27",
+      "fields": [
+        {
+          "label": "脾肾阳虚证",
+          "type": "heading",
+          "id": "p35-f001"
+        },
+        {
+          "label": "处方选择",
+          "type": "checkbox",
+          "options": [
+            "真武汤",
+            "济生肾气丸"
+          ],
+          "id": "p35-f002"
+        },
+        {
+          "label": "上传处方",
+          "type": "file",
+          "note": "图片格式 jpg、png、gif；大小不超过5M（原型标示，未作服务器校验）",
+          "id": "p35-f003"
+        }
+      ]
+    },
+    {
+      "id": "p36",
+      "name": "风痰内动证",
+      "sourceId": "smei6o5opsrmsypfql0nrsiye",
+      "title": "中医治疗方案",
+      "depth": 2,
+      "canvas": {
+        "width": 375,
+        "height": 784
+      },
+      "group": "中医",
+      "primaryAction": "保存",
+      "next": "p27",
+      "fields": [
+        {
+          "label": "风痰内动证",
+          "type": "heading",
+          "id": "p36-f001"
+        },
+        {
+          "label": "处方选择",
+          "type": "checkbox",
+          "options": [
+            "羚角钩藤汤",
+            "天麻钩藤饮",
+            "半夏白术天麻汤"
+          ],
+          "id": "p36-f002"
+        },
+        {
+          "label": "上传处方",
+          "type": "file",
+          "note": "图片格式 jpg、png、gif；大小不超过5M（原型标示，未作服务器校验）",
+          "id": "p36-f003"
+        }
+      ]
+    },
+    {
+      "id": "p37",
+      "name": "中药用药记录",
+      "sourceId": "smei6uajm3qmsypfql0zbxshp",
+      "title": "中成药用药记录",
+      "depth": 1,
+      "canvas": {
+        "width": 375,
+        "height": 812
+      },
+      "group": "用药",
+      "primaryAction": "保存",
+      "next": "p04",
+      "fields": [
+        {
+          "label": "添加记录",
+          "type": "add",
+          "id": "p37-f001"
+        },
+        {
+          "label": "药物名称",
+          "type": "text",
+          "id": "p37-f002"
+        },
+        {
+          "label": "用药开始日期（年/月/日）",
+          "type": "date",
+          "id": "p37-f003"
+        },
+        {
+          "label": "用药结束日期（年/月/日）",
+          "type": "date",
+          "id": "p37-f004"
+        },
+        {
+          "label": "单次剂量",
+          "type": "text",
+          "id": "p37-f005"
+        },
+        {
+          "label": "给药频率",
+          "type": "text",
+          "id": "p37-f006"
+        },
+        {
+          "label": "备注/治疗效果评价",
+          "type": "textarea",
+          "id": "p37-f007"
+        },
+        {
+          "label": "用药是否持续",
+          "type": "radio",
+          "options": [
+            "是",
+            "否"
+          ],
+          "id": "p37-f008"
+        },
+        {
+          "label": "上传处方图",
+          "type": "file",
+          "note": "图片格式 jpg、png、gif；大小不超过5M（原型标示，未作服务器校验）",
+          "id": "p37-f009"
+        }
+      ]
+    },
+    {
+      "id": "p38",
+      "name": "西药用药",
+      "sourceId": "smei6xv7ragmsypfql0zi4e2m",
+      "title": "西药记录",
+      "depth": 1,
+      "canvas": {
+        "width": 375,
+        "height": 812
+      },
+      "group": "用药",
+      "primaryAction": "保存",
+      "next": "p04",
+      "fields": [
+        {
+          "label": "添加记录",
+          "type": "add",
+          "id": "p38-f001"
+        },
+        {
+          "label": "西药记录（记录通用名，复方制剂记录商品名）",
+          "type": "text",
+          "id": "p38-f002"
+        },
+        {
+          "label": "用药开始日期（年/月/日）",
+          "type": "date",
+          "id": "p38-f003"
+        },
+        {
+          "label": "用药结束日期（年/月/日）",
+          "type": "date",
+          "id": "p38-f004"
+        },
+        {
+          "label": "单次剂量",
+          "type": "text",
+          "id": "p38-f005"
+        },
+        {
+          "label": "给药频率",
+          "type": "text",
+          "id": "p38-f006"
+        },
+        {
+          "label": "备注/治疗效果评价",
+          "type": "textarea",
+          "id": "p38-f007"
+        },
+        {
+          "label": "用药是否持续",
+          "type": "radio",
+          "options": [
+            "是",
+            "否"
+          ],
+          "id": "p38-f008"
+        },
+        {
+          "label": "上传处方图",
+          "type": "file",
+          "note": "图片格式 jpg、png、gif；大小不超过5M（原型标示，未作服务器校验）",
+          "id": "p38-f009"
+        }
+      ]
+    },
+    {
+      "id": "p39",
+      "name": "检验 -血常规",
+      "sourceId": "smeks9m43gjmsypfql1gs84bd",
+      "title": "检验",
+      "depth": 1,
+      "canvas": {
+        "width": 375,
+        "height": 812
+      },
+      "group": "检验",
+      "primaryAction": "下一页",
+      "next": "p40",
+      "fields": [
+        {
+          "label": "检查日期",
+          "type": "date",
+          "id": "p39-f001"
+        },
+        {
+          "label": "血常规",
+          "type": "heading",
+          "id": "p39-f002"
+        },
+        {
+          "label": "白细胞",
+          "type": "number",
+          "unit": "10^9/L",
+          "id": "p39-f003"
+        },
+        {
+          "label": "白细胞 — 结果性质",
+          "type": "radio",
+          "options": [
+            "正常",
+            "异常",
+            "异常但无意义"
+          ],
+          "id": "p39-f004"
+        },
+        {
+          "label": "中性粒细胞",
+          "type": "number",
+          "unit": "10^9/L",
+          "id": "p39-f005"
+        },
+        {
+          "label": "中性粒细胞 — 结果性质",
+          "type": "radio",
+          "options": [
+            "正常",
+            "异常",
+            "异常但无意义"
+          ],
+          "id": "p39-f006"
+        },
+        {
+          "label": "淋巴细胞",
+          "type": "number",
+          "unit": "10^9/L",
+          "id": "p39-f007"
+        },
+        {
+          "label": "淋巴细胞 — 结果性质",
+          "type": "radio",
+          "options": [
+            "正常",
+            "异常",
+            "异常但无意义"
+          ],
+          "id": "p39-f008"
+        },
+        {
+          "label": "红细胞数",
+          "type": "number",
+          "unit": "10^12/L",
+          "id": "p39-f009"
+        },
+        {
+          "label": "红细胞数 — 结果性质",
+          "type": "radio",
+          "options": [
+            "正常",
+            "异常",
+            "异常但无意义"
+          ],
+          "id": "p39-f010"
+        },
+        {
+          "label": "血红蛋白",
+          "type": "number",
+          "unit": "g/L",
+          "id": "p39-f011"
+        },
+        {
+          "label": "血红蛋白 — 结果性质",
+          "type": "radio",
+          "options": [
+            "正常",
+            "异常",
+            "异常但无意义"
+          ],
+          "id": "p39-f012"
+        },
+        {
+          "label": "血小板",
+          "type": "number",
+          "unit": "10^9/L",
+          "id": "p39-f013"
+        },
+        {
+          "label": "血小板 — 结果性质",
+          "type": "radio",
+          "options": [
+            "正常",
+            "异常",
+            "异常但无意义"
+          ],
+          "id": "p39-f014"
+        },
+        {
+          "label": "红细胞比容",
+          "type": "number",
+          "id": "p39-f015"
+        },
+        {
+          "label": "红细胞比容 — 结果性质",
+          "type": "radio",
+          "options": [
+            "正常",
+            "异常",
+            "异常但无意义"
+          ],
+          "id": "p39-f016"
+        }
+      ]
+    },
+    {
+      "id": "p40",
+      "name": "检验-尿常规",
+      "sourceId": "smekrtryoftmsypfql1w6zmj5",
+      "title": "检验",
+      "depth": 2,
+      "canvas": {
+        "width": 375,
+        "height": 812
+      },
+      "group": "检验",
+      "primaryAction": "下一页",
+      "next": "p41",
+      "fields": [
+        {
+          "label": "检查日期",
+          "type": "date",
+          "id": "p40-f001"
+        },
+        {
+          "label": "尿常规",
+          "type": "heading",
+          "id": "p40-f002"
+        },
+        {
+          "label": "尿红细胞（定性）",
+          "type": "number",
+          "unit": "定性＊",
+          "id": "p40-f003"
+        },
+        {
+          "label": "尿红细胞（定性） — 结果性质",
+          "type": "radio",
+          "options": [
+            "正常",
+            "异常",
+            "异常但无意义"
+          ],
+          "id": "p40-f004"
+        },
+        {
+          "label": "尿红细胞（定量）",
+          "type": "number",
+          "unit": "个/µl",
+          "id": "p40-f005"
+        },
+        {
+          "label": "尿红细胞（定量） — 结果性质",
+          "type": "radio",
+          "options": [
+            "正常",
+            "异常",
+            "异常但无意义"
+          ],
+          "id": "p40-f006"
+        },
+        {
+          "label": "异常形态红细胞",
+          "type": "number",
+          "unit": "个/µl",
+          "id": "p40-f007"
+        },
+        {
+          "label": "异常形态红细胞 — 结果性质",
+          "type": "radio",
+          "options": [
+            "正常",
+            "异常",
+            "异常但无意义"
+          ],
+          "id": "p40-f008"
+        },
+        {
+          "label": "尿蛋白（定性）",
+          "type": "number",
+          "unit": "定性＊",
+          "id": "p40-f009"
+        },
+        {
+          "label": "尿蛋白（定性） — 结果性质",
+          "type": "radio",
+          "options": [
+            "正常",
+            "异常",
+            "异常但无意义"
+          ],
+          "id": "p40-f010"
+        },
+        {
+          "label": "尿蛋白（定量）",
+          "type": "number",
+          "unit": "g/L",
+          "id": "p40-f011"
+        },
+        {
+          "label": "尿蛋白（定量） — 结果性质",
+          "type": "radio",
+          "options": [
+            "正常",
+            "异常",
+            "异常但无意义"
+          ],
+          "id": "p40-f012"
+        },
+        {
+          "label": "尿蛋白肌酐比",
+          "type": "number",
+          "id": "p40-f013"
+        },
+        {
+          "label": "尿蛋白肌酐比 — 结果性质",
+          "type": "radio",
+          "options": [
+            "正常",
+            "异常",
+            "异常但无意义"
+          ],
+          "id": "p40-f014"
+        }
+      ]
+    },
+    {
+      "id": "p41",
+      "name": "检验-24小时尿蛋白定量",
+      "sourceId": "smekse3neilmsypfql11aw1xb",
+      "title": "检验",
+      "depth": 2,
+      "canvas": {
+        "width": 375,
+        "height": 804
+      },
+      "group": "检验",
+      "primaryAction": "下一页",
+      "next": "p42",
+      "fields": [
+        {
+          "label": "检查日期",
+          "type": "date",
+          "id": "p41-f001"
+        },
+        {
+          "label": "24小时尿蛋白定量",
+          "type": "heading",
+          "id": "p41-f002"
+        },
+        {
+          "label": "24h尿蛋白定量",
+          "type": "number",
+          "unit": "mg/24h",
+          "id": "p41-f003"
+        },
+        {
+          "label": "24h尿蛋白定量 — 结果性质",
+          "type": "radio",
+          "options": [
+            "正常",
+            "异常",
+            "异常但无意义"
+          ],
+          "id": "p41-f004"
+        }
+      ]
+    },
+    {
+      "id": "p42",
+      "name": "抗体检查",
+      "sourceId": "smel0352gkvmsypfql1bahofo",
+      "title": "抗体检查",
+      "depth": 2,
+      "canvas": {
+        "width": 375,
+        "height": 812
+      },
+      "group": "检验",
+      "primaryAction": "下一步",
+      "next": "p43",
+      "fields": [
+        {
+          "label": "样本采集日期",
+          "type": "date",
+          "id": "p42-f001"
+        },
+        {
+          "label": "未查",
+          "type": "not_checked",
+          "id": "p42-f002"
+        },
+        {
+          "label": "1、抗核抗体（ANA）",
+          "type": "heading",
+          "id": "p42-f003"
+        },
+        {
+          "label": "检查结果",
+          "type": "radio",
+          "options": [
+            "阴性",
+            "阳性",
+            "未查"
+          ],
+          "id": "p42-f004"
+        },
+        {
+          "label": "检查结果补充",
+          "type": "text",
+          "id": "p42-f005"
+        },
+        {
+          "label": "2、抗双链DNA(ds-DNA)抗体(荧光法)",
+          "type": "heading",
+          "id": "p42-f006"
+        },
+        {
+          "label": "检查结果",
+          "type": "radio",
+          "options": [
+            "阴性",
+            "阳性",
+            "未查"
+          ],
+          "id": "p42-f007"
+        },
+        {
+          "label": "检查结果补充",
+          "type": "text",
+          "id": "p42-f008"
+        },
+        {
+          "label": "3、抗双链DNA(ds-DNA)抗体(酶免法)",
+          "type": "heading",
+          "id": "p42-f009"
+        },
+        {
+          "label": "检查结果",
+          "type": "number",
+          "unit": "IU/ml",
+          "id": "p42-f010"
+        },
+        {
+          "label": "4、抗Sm抗体",
+          "type": "heading",
+          "id": "p42-f011"
+        },
+        {
+          "label": "检查结果",
+          "type": "radio",
+          "options": [
+            "阴性",
+            "阳性",
+            "未查"
+          ],
+          "id": "p42-f012"
+        },
+        {
+          "label": "检查结果补充",
+          "type": "text",
+          "id": "p42-f013"
+        },
+        {
+          "label": "5、抗U1小核糖核蛋白抗体蛋白(RNP)抗体",
+          "type": "heading",
+          "id": "p42-f014"
+        },
+        {
+          "label": "检查结果",
+          "type": "radio",
+          "options": [
+            "阴性",
+            "阳性",
+            "未查"
+          ],
+          "id": "p42-f015"
+        },
+        {
+          "label": "检查结果补充",
+          "type": "text",
+          "id": "p42-f016"
+        },
+        {
+          "label": "6、抗SSA抗体",
+          "type": "heading",
+          "id": "p42-f017"
+        },
+        {
+          "label": "检查结果",
+          "type": "radio",
+          "options": [
+            "阴性",
+            "阳性",
+            "未查"
+          ],
+          "id": "p42-f018"
+        },
+        {
+          "label": "检查结果补充",
+          "type": "text",
+          "id": "p42-f019"
+        },
+        {
+          "label": "7、抗SSB抗体",
+          "type": "heading",
+          "id": "p42-f020"
+        },
+        {
+          "label": "检查结果",
+          "type": "radio",
+          "options": [
+            "阴性",
+            "阳性",
+            "未查"
+          ],
+          "id": "p42-f021"
+        },
+        {
+          "label": "检查结果补充",
+          "type": "text",
+          "id": "p42-f022"
+        },
+        {
+          "label": "8、抗核糖体P蛋白(rRNP)抗体",
+          "type": "heading",
+          "id": "p42-f023"
+        },
+        {
+          "label": "检查结果",
+          "type": "radio",
+          "options": [
+            "阴性",
+            "阳性",
+            "未查"
+          ],
+          "id": "p42-f024"
+        },
+        {
+          "label": "检查结果补充",
+          "type": "text",
+          "id": "p42-f025"
+        },
+        {
+          "label": "9、抗核小体抗体",
+          "type": "heading",
+          "id": "p42-f026"
+        },
+        {
+          "label": "检查结果",
+          "type": "radio",
+          "options": [
+            "阴性",
+            "阳性",
+            "未查"
+          ],
+          "id": "p42-f027"
+        },
+        {
+          "label": "检查结果补充",
+          "type": "text",
+          "id": "p42-f028"
+        },
+        {
+          "label": "10、抗组蛋白抗体(AHA)",
+          "type": "heading",
+          "id": "p42-f029"
+        },
+        {
+          "label": "检查结果",
+          "type": "radio",
+          "options": [
+            "阴性",
+            "阳性",
+            "未查"
+          ],
+          "id": "p42-f030"
+        },
+        {
+          "label": "检查结果补充",
+          "type": "text",
+          "id": "p42-f031"
+        },
+        {
+          "label": "11、抗心磷脂抗体(ACL)",
+          "type": "heading",
+          "id": "p42-f032"
+        },
+        {
+          "label": "检查结果",
+          "type": "radio",
+          "options": [
+            "阴性",
+            "阳性",
+            "未查"
+          ],
+          "id": "p42-f033"
+        },
+        {
+          "label": "检查结果补充",
+          "type": "text",
+          "id": "p42-f034"
+        },
+        {
+          "label": "12、抗β2糖蛋白1(β2-GP1)抗体",
+          "type": "heading",
+          "id": "p42-f035"
+        },
+        {
+          "label": "检查结果",
+          "type": "radio",
+          "options": [
+            "阴性",
+            "阳性",
+            "未查"
+          ],
+          "id": "p42-f036"
+        },
+        {
+          "label": "检查结果补充",
+          "type": "text",
+          "id": "p42-f037"
+        },
+        {
+          "label": "13、狼疮抗凝物(LA)",
+          "type": "heading",
+          "id": "p42-f038"
+        },
+        {
+          "label": "检查结果",
+          "type": "radio",
+          "options": [
+            "阴性",
+            "阳性",
+            "未查"
+          ],
+          "id": "p42-f039"
+        },
+        {
+          "label": "检查结果补充",
+          "type": "text",
+          "id": "p42-f040"
+        },
+        {
+          "label": "14、抗人球蛋白(Coombs)试验",
+          "type": "heading",
+          "id": "p42-f041"
+        },
+        {
+          "label": "检查结果",
+          "type": "radio",
+          "options": [
+            "阴性",
+            "阳性",
+            "未查"
+          ],
+          "id": "p42-f042"
+        },
+        {
+          "label": "检查结果补充",
+          "type": "text",
+          "id": "p42-f043"
+        },
+        {
+          "label": "15、抗中性粒细胞胞浆抗体(ANCA)",
+          "type": "heading",
+          "id": "p42-f044"
+        },
+        {
+          "label": "检查结果",
+          "type": "radio",
+          "options": [
+            "阴性",
+            "阳性",
+            "未查"
+          ],
+          "id": "p42-f045"
+        },
+        {
+          "label": "检查结果补充",
+          "type": "text",
+          "id": "p42-f046"
+        },
+        {
+          "label": "16、抗环瓜氨酸多肽(CCP)抗体",
+          "type": "heading",
+          "id": "p42-f047"
+        },
+        {
+          "label": "检查结果",
+          "type": "radio",
+          "options": [
+            "阴性",
+            "阳性",
+            "未查"
+          ],
+          "id": "p42-f048"
+        },
+        {
+          "label": "检查结果补充",
+          "type": "text",
+          "id": "p42-f049"
+        },
+        {
+          "label": "17、其余阳性抗体",
+          "type": "heading",
+          "id": "p42-f050"
+        },
+        {
+          "label": "检查结果",
+          "type": "radio",
+          "options": [
+            "无",
+            "有"
+          ],
+          "id": "p42-f051"
+        },
+        {
+          "label": "检查结果补充",
+          "type": "text",
+          "id": "p42-f052"
+        }
+      ]
+    },
+    {
+      "id": "p43",
+      "name": "淋巴细胞检查",
+      "sourceId": "smekzyekilcmsypfql183mwcx",
+      "title": "淋巴细胞检查",
+      "depth": 2,
+      "canvas": {
+        "width": 375,
+        "height": 812
+      },
+      "group": "检验",
+      "primaryAction": "下一页",
+      "next": "p44",
+      "fields": [
+        {
+          "label": "样本采集日期",
+          "type": "date",
+          "id": "p43-f001"
+        },
+        {
+          "label": "未查",
+          "type": "not_checked",
+          "id": "p43-f002"
+        },
+        {
+          "label": "B细胞百分比（CD19+）",
+          "type": "heading",
+          "id": "p43-f003"
+        },
+        {
+          "label": "检测结果",
+          "type": "number",
+          "unit": "%",
+          "id": "p43-f004"
+        },
+        {
+          "label": "单位",
+          "type": "text",
+          "id": "p43-f005"
+        },
+        {
+          "label": "临床意义判定",
+          "type": "radio",
+          "options": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "id": "p43-f006"
+        },
+        {
+          "label": "备注（判定结果为“3”时，请详细描述）",
+          "type": "textarea",
+          "id": "p43-f007"
+        },
+        {
+          "label": "B细胞计数（CD19+）",
+          "type": "heading",
+          "id": "p43-f008"
+        },
+        {
+          "label": "检测结果",
+          "type": "number",
+          "id": "p43-f009"
+        },
+        {
+          "label": "单位",
+          "type": "text",
+          "id": "p43-f010"
+        },
+        {
+          "label": "临床意义判定",
+          "type": "radio",
+          "options": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "id": "p43-f011"
+        },
+        {
+          "label": "备注（判定结果为“3”时，请详细描述）",
+          "type": "textarea",
+          "id": "p43-f012"
+        },
+        {
+          "label": "T细胞计数（CD3）",
+          "type": "heading",
+          "id": "p43-f013"
+        },
+        {
+          "label": "检测结果",
+          "type": "number",
+          "id": "p43-f014"
+        },
+        {
+          "label": "单位",
+          "type": "text",
+          "id": "p43-f015"
+        },
+        {
+          "label": "临床意义判定",
+          "type": "radio",
+          "options": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "id": "p43-f016"
+        },
+        {
+          "label": "备注（判定结果为“3”时，请详细描述）",
+          "type": "textarea",
+          "id": "p43-f017"
+        },
+        {
+          "label": "T细胞百分比（CD4）",
+          "type": "heading",
+          "id": "p43-f018"
+        },
+        {
+          "label": "检测结果",
+          "type": "number",
+          "unit": "%",
+          "id": "p43-f019"
+        },
+        {
+          "label": "单位",
+          "type": "text",
+          "id": "p43-f020"
+        },
+        {
+          "label": "临床意义判定",
+          "type": "radio",
+          "options": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "id": "p43-f021"
+        },
+        {
+          "label": "备注（判定结果为“3”时，请详细描述）",
+          "type": "textarea",
+          "id": "p43-f022"
+        },
+        {
+          "label": "T细胞百分比（CD8）",
+          "type": "heading",
+          "id": "p43-f023"
+        },
+        {
+          "label": "检测结果",
+          "type": "number",
+          "unit": "%",
+          "id": "p43-f024"
+        },
+        {
+          "label": "单位",
+          "type": "text",
+          "id": "p43-f025"
+        },
+        {
+          "label": "临床意义判定",
+          "type": "radio",
+          "options": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "id": "p43-f026"
+        },
+        {
+          "label": "备注（判定结果为“3”时，请详细描述）",
+          "type": "textarea",
+          "id": "p43-f027"
+        }
+      ]
+    },
+    {
+      "id": "p44",
+      "name": "检验-补体",
+      "sourceId": "smeksltkyclmsypfql1zq1787",
+      "title": "检验",
+      "depth": 2,
+      "canvas": {
+        "width": 375,
+        "height": 810
+      },
+      "group": "检验",
+      "primaryAction": "下一页",
+      "next": "p45",
+      "fields": [
+        {
+          "label": "检查日期",
+          "type": "date",
+          "id": "p44-f001"
+        },
+        {
+          "label": "补体",
+          "type": "heading",
+          "id": "p44-f002"
+        },
+        {
+          "label": "补体C3",
+          "type": "number",
+          "unit": "g/L",
+          "id": "p44-f003"
+        },
+        {
+          "label": "补体C3 — 结果性质",
+          "type": "radio",
+          "options": [
+            "正常",
+            "异常",
+            "异常但无意义"
+          ],
+          "id": "p44-f004"
+        },
+        {
+          "label": "补体C4",
+          "type": "number",
+          "unit": "g/L",
+          "id": "p44-f005"
+        },
+        {
+          "label": "补体C4 — 结果性质",
+          "type": "radio",
+          "options": [
+            "正常",
+            "异常",
+            "异常但无意义"
+          ],
+          "id": "p44-f006"
+        }
+      ]
+    },
+    {
+      "id": "p45",
+      "name": "检验-炎症指标",
+      "sourceId": "smeksmbw96ymsypfql1cqgh9t",
+      "title": "检验",
+      "depth": 2,
+      "canvas": {
+        "width": 375,
+        "height": 812
+      },
+      "group": "检验",
+      "primaryAction": "下一页",
+      "next": "p46",
+      "fields": [
+        {
+          "label": "检查日期",
+          "type": "date",
+          "id": "p45-f001"
+        },
+        {
+          "label": "炎症指标",
+          "type": "heading",
+          "id": "p45-f002"
+        },
+        {
+          "label": "ESR",
+          "type": "number",
+          "unit": "mm/h",
+          "id": "p45-f003"
+        },
+        {
+          "label": "ESR — 结果性质",
+          "type": "radio",
+          "options": [
+            "正常",
+            "异常",
+            "异常但无意义"
+          ],
+          "id": "p45-f004"
+        },
+        {
+          "label": "CRP",
+          "type": "number",
+          "unit": "mg/L",
+          "id": "p45-f005"
+        },
+        {
+          "label": "CRP — 结果性质",
+          "type": "radio",
+          "options": [
+            "正常",
+            "异常",
+            "异常但无意义"
+          ],
+          "id": "p45-f006"
+        },
+        {
+          "label": "IgG",
+          "type": "number",
+          "unit": "g/L",
+          "id": "p45-f007"
+        },
+        {
+          "label": "IgG — 结果性质",
+          "type": "radio",
+          "options": [
+            "正常",
+            "异常",
+            "异常但无意义"
+          ],
+          "id": "p45-f008"
+        },
+        {
+          "label": "IgA",
+          "type": "number",
+          "unit": "g/L",
+          "id": "p45-f009"
+        },
+        {
+          "label": "IgA — 结果性质",
+          "type": "radio",
+          "options": [
+            "正常",
+            "异常",
+            "异常但无意义"
+          ],
+          "id": "p45-f010"
+        },
+        {
+          "label": "IgM",
+          "type": "number",
+          "unit": "g/L",
+          "id": "p45-f011"
+        },
+        {
+          "label": "IgM — 结果性质",
+          "type": "radio",
+          "options": [
+            "正常",
+            "异常",
+            "异常但无意义"
+          ],
+          "id": "p45-f012"
+        }
+      ]
+    },
+    {
+      "id": "p46",
+      "name": "检验-血生化",
+      "sourceId": "smekses5anfmsypfql1x1ln06",
+      "title": "检验",
+      "depth": 2,
+      "canvas": {
+        "width": 375,
+        "height": 812
+      },
+      "group": "检验",
+      "primaryAction": "下一页",
+      "next": "p47",
+      "fields": [
+        {
+          "label": "检查日期",
+          "type": "date",
+          "id": "p46-f001"
+        },
+        {
+          "label": "血生化",
+          "type": "heading",
+          "id": "p46-f002"
+        },
+        {
+          "label": "ALT",
+          "type": "number",
+          "unit": "u/L",
+          "id": "p46-f003"
+        },
+        {
+          "label": "ALT — 结果性质",
+          "type": "radio",
+          "options": [
+            "正常",
+            "异常",
+            "异常但无意义"
+          ],
+          "id": "p46-f004"
+        },
+        {
+          "label": "AST",
+          "type": "number",
+          "unit": "u/L",
+          "id": "p46-f005"
+        },
+        {
+          "label": "AST — 结果性质",
+          "type": "radio",
+          "options": [
+            "正常",
+            "异常",
+            "异常但无意义"
+          ],
+          "id": "p46-f006"
+        },
+        {
+          "label": "ALP",
+          "type": "number",
+          "unit": "u/L",
+          "id": "p46-f007"
+        },
+        {
+          "label": "ALP — 结果性质",
+          "type": "radio",
+          "options": [
+            "正常",
+            "异常",
+            "异常但无意义"
+          ],
+          "id": "p46-f008"
+        },
+        {
+          "label": "GGT",
+          "type": "number",
+          "unit": "u/L",
+          "id": "p46-f009"
+        },
+        {
+          "label": "GGT — 结果性质",
+          "type": "radio",
+          "options": [
+            "正常",
+            "异常",
+            "异常但无意义"
+          ],
+          "id": "p46-f010"
+        },
+        {
+          "label": "ALB",
+          "type": "number",
+          "unit": "g/L",
+          "id": "p46-f011"
+        },
+        {
+          "label": "ALB — 结果性质",
+          "type": "radio",
+          "options": [
+            "正常",
+            "异常",
+            "异常但无意义"
+          ],
+          "id": "p46-f012"
+        },
+        {
+          "label": "总胆红素",
+          "type": "number",
+          "unit": "umol/L",
+          "id": "p46-f013"
+        },
+        {
+          "label": "总胆红素 — 结果性质",
+          "type": "radio",
+          "options": [
+            "正常",
+            "异常",
+            "异常但无意义"
+          ],
+          "id": "p46-f014"
+        },
+        {
+          "label": "直接胆红素",
+          "type": "number",
+          "unit": "umol/L",
+          "id": "p46-f015"
+        },
+        {
+          "label": "直接胆红素 — 结果性质",
+          "type": "radio",
+          "options": [
+            "正常",
+            "异常",
+            "异常但无意义"
+          ],
+          "id": "p46-f016"
+        },
+        {
+          "label": "Cr",
+          "type": "number",
+          "unit": "umol/L",
+          "id": "p46-f017"
+        },
+        {
+          "label": "Cr — 结果性质",
+          "type": "radio",
+          "options": [
+            "正常",
+            "异常",
+            "异常但无意义"
+          ],
+          "id": "p46-f018"
+        },
+        {
+          "label": "BUN",
+          "type": "number",
+          "unit": "umol/L",
+          "id": "p46-f019"
+        },
+        {
+          "label": "BUN — 结果性质",
+          "type": "radio",
+          "options": [
+            "正常",
+            "异常",
+            "异常但无意义"
+          ],
+          "id": "p46-f020"
+        },
+        {
+          "label": "Urea",
+          "type": "number",
+          "unit": "umol/L",
+          "id": "p46-f021"
+        },
+        {
+          "label": "Urea — 结果性质",
+          "type": "radio",
+          "options": [
+            "正常",
+            "异常",
+            "异常但无意义"
+          ],
+          "id": "p46-f022"
+        },
+        {
+          "label": "总蛋白",
+          "type": "number",
+          "unit": "g/L",
+          "id": "p46-f023"
+        },
+        {
+          "label": "总蛋白 — 结果性质",
+          "type": "radio",
+          "options": [
+            "正常",
+            "异常",
+            "异常但无意义"
+          ],
+          "id": "p46-f024"
+        },
+        {
+          "label": "白球比",
+          "type": "number",
+          "id": "p46-f025"
+        },
+        {
+          "label": "白球比 — 结果性质",
+          "type": "radio",
+          "options": [
+            "正常",
+            "异常",
+            "异常但无意义"
+          ],
+          "id": "p46-f026"
+        },
+        {
+          "label": "前白蛋白",
+          "type": "number",
+          "unit": "g/L",
+          "id": "p46-f027"
+        },
+        {
+          "label": "前白蛋白 — 结果性质",
+          "type": "radio",
+          "options": [
+            "正常",
+            "异常",
+            "异常但无意义"
+          ],
+          "id": "p46-f028"
+        },
+        {
+          "label": "UA",
+          "type": "number",
+          "id": "p46-f029"
+        },
+        {
+          "label": "UA — 结果性质",
+          "type": "radio",
+          "options": [
+            "正常",
+            "异常",
+            "异常但无意义"
+          ],
+          "id": "p46-f030"
+        },
+        {
+          "label": "钙",
+          "type": "number",
+          "unit": "mmol/L",
+          "id": "p46-f031"
+        },
+        {
+          "label": "钙 — 结果性质",
+          "type": "radio",
+          "options": [
+            "正常",
+            "异常",
+            "异常但无意义"
+          ],
+          "id": "p46-f032"
+        },
+        {
+          "label": "磷",
+          "type": "number",
+          "unit": "mmol/L",
+          "id": "p46-f033"
+        },
+        {
+          "label": "磷 — 结果性质",
+          "type": "radio",
+          "options": [
+            "正常",
+            "异常",
+            "异常但无意义"
+          ],
+          "id": "p46-f034"
+        },
+        {
+          "label": "总胆固醇",
+          "type": "number",
+          "unit": "mmol/L",
+          "id": "p46-f035"
+        },
+        {
+          "label": "总胆固醇 — 结果性质",
+          "type": "radio",
+          "options": [
+            "正常",
+            "异常",
+            "异常但无意义"
+          ],
+          "id": "p46-f036"
+        },
+        {
+          "label": "甘油三酯",
+          "type": "number",
+          "unit": "mmol/L",
+          "id": "p46-f037"
+        },
+        {
+          "label": "甘油三酯 — 结果性质",
+          "type": "radio",
+          "options": [
+            "正常",
+            "异常",
+            "异常但无意义"
+          ],
+          "id": "p46-f038"
+        },
+        {
+          "label": "HDL-C",
+          "type": "number",
+          "unit": "mmol/L",
+          "id": "p46-f039"
+        },
+        {
+          "label": "HDL-C — 结果性质",
+          "type": "radio",
+          "options": [
+            "正常",
+            "异常",
+            "异常但无意义"
+          ],
+          "id": "p46-f040"
+        },
+        {
+          "label": "LDL-C",
+          "type": "number",
+          "unit": "mmol/L",
+          "id": "p46-f041"
+        },
+        {
+          "label": "LDL-C — 结果性质",
+          "type": "radio",
+          "options": [
+            "正常",
+            "异常",
+            "异常但无意义"
+          ],
+          "id": "p46-f042"
+        }
+      ]
+    },
+    {
+      "id": "p47",
+      "name": "检验-心肌酶",
+      "sourceId": "smeksjndu5rmsypfql1qr68px",
+      "title": "检验",
+      "depth": 2,
+      "canvas": {
+        "width": 375,
+        "height": 810
+      },
+      "group": "检验",
+      "primaryAction": "下一页",
+      "next": "p48",
+      "fields": [
+        {
+          "label": "检查日期",
+          "type": "date",
+          "id": "p47-f001"
+        },
+        {
+          "label": "心肌酶",
+          "type": "heading",
+          "id": "p47-f002"
+        },
+        {
+          "label": "LDH",
+          "type": "number",
+          "unit": "u/L",
+          "id": "p47-f003"
+        },
+        {
+          "label": "LDH — 结果性质",
+          "type": "radio",
+          "options": [
+            "正常",
+            "异常",
+            "异常但无意义"
+          ],
+          "id": "p47-f004"
+        },
+        {
+          "label": "CK",
+          "type": "number",
+          "unit": "u/L",
+          "id": "p47-f005"
+        },
+        {
+          "label": "CK — 结果性质",
+          "type": "radio",
+          "options": [
+            "正常",
+            "异常",
+            "异常但无意义"
+          ],
+          "id": "p47-f006"
+        },
+        {
+          "label": "CK-MB",
+          "type": "number",
+          "unit": "u/L",
+          "id": "p47-f007"
+        },
+        {
+          "label": "CK-MB — 结果性质",
+          "type": "radio",
+          "options": [
+            "正常",
+            "异常",
+            "异常但无意义"
+          ],
+          "id": "p47-f008"
+        }
+      ]
+    },
+    {
+      "id": "p48",
+      "name": "检验-凝血功能",
+      "sourceId": "smekskwqo65msypfql1atsouu",
+      "title": "检验",
+      "depth": 2,
+      "canvas": {
+        "width": 375,
+        "height": 810
+      },
+      "group": "检验",
+      "primaryAction": "下一页",
+      "next": "p49",
+      "fields": [
+        {
+          "label": "检查日期",
+          "type": "date",
+          "id": "p48-f001"
+        },
+        {
+          "label": "凝血功能",
+          "type": "heading",
+          "id": "p48-f002"
+        },
+        {
+          "label": "D-Dimer",
+          "type": "number",
+          "unit": "mg/L FEU",
+          "id": "p48-f003"
+        },
+        {
+          "label": "D-Dimer — 结果性质",
+          "type": "radio",
+          "options": [
+            "正常",
+            "异常",
+            "异常但无意义"
+          ],
+          "id": "p48-f004"
+        },
+        {
+          "label": "PT",
+          "type": "number",
+          "unit": "s",
+          "id": "p48-f005"
+        },
+        {
+          "label": "PT — 结果性质",
+          "type": "radio",
+          "options": [
+            "正常",
+            "异常",
+            "异常但无意义"
+          ],
+          "id": "p48-f006"
+        },
+        {
+          "label": "APTT",
+          "type": "number",
+          "unit": "s",
+          "id": "p48-f007"
+        },
+        {
+          "label": "APTT — 结果性质",
+          "type": "radio",
+          "options": [
+            "正常",
+            "异常",
+            "异常但无意义"
+          ],
+          "id": "p48-f008"
+        },
+        {
+          "label": "PTINR",
+          "type": "number",
+          "id": "p48-f009"
+        },
+        {
+          "label": "PTINR — 结果性质",
+          "type": "radio",
+          "options": [
+            "正常",
+            "异常",
+            "异常但无意义"
+          ],
+          "id": "p48-f010"
+        }
+      ]
+    },
+    {
+      "id": "p49",
+      "name": "检验-结核",
+      "sourceId": "smeksr8aj2nmsypfql188lk0f",
+      "title": "检验-传染病",
+      "depth": 2,
+      "canvas": {
+        "width": 375,
+        "height": 804
+      },
+      "group": "检验",
+      "primaryAction": "下一步",
+      "next": "p50",
+      "fields": [
+        {
+          "label": "检查日期",
+          "type": "date",
+          "id": "p49-f001"
+        },
+        {
+          "label": "结核",
+          "type": "heading",
+          "id": "p49-f002"
+        },
+        {
+          "label": "1.PPD",
+          "type": "radio",
+          "options": [
+            "阴性",
+            "+",
+            "++",
+            "+++",
+            "++++",
+            "未查"
+          ],
+          "id": "p49-f003"
+        },
+        {
+          "label": "2.TB-SPOT",
+          "type": "radio",
+          "options": [
+            "阴性",
+            "阳性",
+            "未查"
+          ],
+          "id": "p49-f004"
+        },
+        {
+          "label": "未查",
+          "type": "not_checked",
+          "id": "p49-f005"
+        }
+      ]
+    },
+    {
+      "id": "p50",
+      "name": "梅毒螺旋体抗体（抗-TP）",
+      "sourceId": "smekrscunjrmsypfql1brdhx7",
+      "title": "梅毒螺旋体抗体（抗-TP）",
+      "depth": 2,
+      "canvas": {
+        "width": 375,
+        "height": 701
+      },
+      "group": "检验",
+      "primaryAction": "下一步",
+      "next": "p51",
+      "fields": [
+        {
+          "label": "采集日期",
+          "type": "date",
+          "id": "p50-f001"
+        },
+        {
+          "label": "梅毒螺旋体抗体（抗-TP）",
+          "type": "radio",
+          "options": [
+            "阴性",
+            "弱阳性",
+            "阳性",
+            "未查"
+          ],
+          "id": "p50-f002"
+        },
+        {
+          "label": "未查",
+          "type": "not_checked",
+          "id": "p50-f003"
+        }
+      ]
+    },
+    {
+      "id": "p51",
+      "name": "妊娠试验",
+      "sourceId": "smel05h5osvmsypfql1apxssl",
+      "title": "抗体检查",
+      "depth": 2,
+      "canvas": {
+        "width": 375,
+        "height": 797
+      },
+      "group": "检验",
+      "primaryAction": "保存",
+      "next": "p04",
+      "fields": [
+        {
+          "label": "样本采集日期",
+          "type": "date",
+          "id": "p51-f001"
+        },
+        {
+          "label": "试验类型",
+          "type": "checkbox",
+          "options": [
+            "尿妊娠，妊娠试验结果",
+            "血妊娠（人绒毛膜促性腺激素，HCG）",
+            "不适用"
+          ],
+          "id": "p51-f002"
+        },
+        {
+          "label": "尿妊娠试验结果",
+          "type": "radio",
+          "options": [
+            "阴性",
+            "阳性"
+          ],
+          "id": "p51-f003"
+        },
+        {
+          "label": "血妊娠检查值",
+          "type": "number",
+          "unit": "mIU/mL",
+          "id": "p51-f004"
+        },
+        {
+          "label": "血妊娠试验结果",
+          "type": "radio",
+          "options": [
+            "阴性",
+            "阳性"
+          ],
+          "id": "p51-f005"
+        },
+        {
+          "label": "未查",
+          "type": "not_checked",
+          "id": "p51-f006"
+        }
+      ]
+    },
+    {
+      "id": "p52",
+      "name": "辅助检查-胸部CT",
+      "sourceId": "smekt14c90gmsypfql1crmfiv",
+      "title": "辅助检查",
+      "depth": 1,
+      "canvas": {
+        "width": 375,
+        "height": 812
+      },
+      "group": "辅助检查",
+      "primaryAction": "下一页",
+      "next": "p53",
+      "fields": [
+        {
+          "label": "检查时间",
+          "type": "date",
+          "id": "p52-f001"
+        },
+        {
+          "label": "胸部CT",
+          "type": "heading",
+          "id": "p52-f002"
+        },
+        {
+          "label": "正常",
+          "type": "radio",
+          "options": [
+            "是",
+            "否"
+          ],
+          "id": "p52-f003"
+        },
+        {
+          "label": "提示心包积液",
+          "type": "radio",
+          "options": [
+            "是",
+            "否"
+          ],
+          "id": "p52-f004"
+        },
+        {
+          "label": "提示瓣膜病变",
+          "type": "radio",
+          "options": [
+            "是",
+            "否"
+          ],
+          "id": "p52-f005"
+        },
+        {
+          "label": "提示心肌病变",
+          "type": "radio",
+          "options": [
+            "是",
+            "否"
+          ],
+          "id": "p52-f006"
+        },
+        {
+          "label": "提示肺动脉高压",
+          "type": "radio",
+          "options": [
+            "是",
+            "否"
+          ],
+          "id": "p52-f007"
+        },
+        {
+          "label": "EF",
+          "type": "number",
+          "unit": "%",
+          "id": "p52-f008"
+        },
+        {
+          "label": "TRV",
+          "type": "number",
+          "unit": "m/s",
+          "id": "p52-f009"
+        },
+        {
+          "label": "SPAP",
+          "type": "number",
+          "unit": "mmHg",
+          "id": "p52-f010"
+        },
+        {
+          "label": "其他（注明）",
+          "type": "radio",
+          "options": [
+            "是，具体描述",
+            "否"
+          ],
+          "id": "p52-f011"
+        },
+        {
+          "label": "其他具体描述",
+          "type": "textarea",
+          "id": "p52-f012"
+        },
+        {
+          "label": "未查",
+          "type": "not_checked",
+          "id": "p52-f013"
+        }
+      ]
+    },
+    {
+      "id": "p53",
+      "name": "辅助检查-胸部X线",
+      "sourceId": "smektrsxtn1msypfql1nv6sey",
+      "title": "辅助检查",
+      "depth": 2,
+      "canvas": {
+        "width": 375,
+        "height": 812
+      },
+      "group": "辅助检查",
+      "primaryAction": "下一页",
+      "next": "p54",
+      "fields": [
+        {
+          "label": "检查时间",
+          "type": "date",
+          "id": "p53-f001"
+        },
+        {
+          "label": "胸部X线",
+          "type": "heading",
+          "id": "p53-f002"
+        },
+        {
+          "label": "正常",
+          "type": "radio",
+          "options": [
+            "是",
+            "否"
+          ],
+          "id": "p53-f003"
+        },
+        {
+          "label": "提示肺间质病变",
+          "type": "radio",
+          "options": [
+            "是",
+            "否"
+          ],
+          "id": "p53-f004"
+        },
+        {
+          "label": "提示肺动脉高压",
+          "type": "radio",
+          "options": [
+            "是",
+            "否"
+          ],
+          "id": "p53-f005"
+        },
+        {
+          "label": "提示肺部浸润影",
+          "type": "radio",
+          "options": [
+            "是",
+            "否"
+          ],
+          "id": "p53-f006"
+        },
+        {
+          "label": "提示胸膜炎",
+          "type": "radio",
+          "options": [
+            "是",
+            "否"
+          ],
+          "id": "p53-f007"
+        },
+        {
+          "label": "其他（注明）",
+          "type": "radio",
+          "options": [
+            "是，具体描述",
+            "否"
+          ],
+          "id": "p53-f008"
+        },
+        {
+          "label": "其他具体描述",
+          "type": "textarea",
+          "id": "p53-f009"
+        },
+        {
+          "label": "未查",
+          "type": "not_checked",
+          "id": "p53-f010"
+        }
+      ]
+    },
+    {
+      "id": "p54",
+      "name": "辅助检查-其他特殊检查",
+      "sourceId": "smekzwcuxfxmsypfql1wtqiqu",
+      "title": "辅助检查",
+      "depth": 2,
+      "canvas": {
+        "width": 375,
+        "height": 796
+      },
+      "group": "辅助检查",
+      "primaryAction": "保存",
+      "next": "p04",
+      "fields": [
+        {
+          "label": "检查时间",
+          "type": "date",
+          "id": "p54-f001"
+        },
+        {
+          "label": "其他特殊检查",
+          "type": "heading",
+          "id": "p54-f002"
+        },
+        {
+          "label": "检查号",
+          "type": "text",
+          "id": "p54-f003"
+        },
+        {
+          "label": "正常",
+          "type": "radio",
+          "options": [
+            "是",
+            "否，具体描述"
+          ],
+          "id": "p54-f004"
+        },
+        {
+          "label": "具体描述",
+          "type": "textarea",
+          "id": "p54-f005"
+        },
+        {
+          "label": "上传检查图",
+          "type": "file",
+          "note": "图片格式 jpg、png、gif；大小不超过5M（原型标示，未作服务器校验）",
+          "id": "p54-f006"
+        },
+        {
+          "label": "未查",
+          "type": "not_checked",
+          "id": "p54-f007"
+        }
+      ]
+    },
+    {
+      "id": "p55",
+      "name": "不良事件",
+      "sourceId": "smel0iyqu76msypfql1kiq6kz",
+      "title": "抗体检查",
+      "depth": 1,
+      "canvas": {
+        "width": 375,
+        "height": 812
+      },
+      "group": "不良事件",
+      "primaryAction": "保存",
+      "next": "p04",
+      "fields": [
+        {
+          "label": "不良事件名称",
+          "type": "text",
+          "id": "p55-f001"
+        },
+        {
+          "label": "发生时间",
+          "type": "date",
+          "id": "p55-f002"
+        },
+        {
+          "label": "严重程度",
+          "type": "radio",
+          "options": [
+            "1级",
+            "2级",
+            "3级",
+            "4级"
+          ],
+          "id": "p55-f003"
+        },
+        {
+          "label": "不良事件的特点",
+          "type": "radio",
+          "options": [
+            "1.阵发性",
+            "2.持续性",
+            "3.其它"
+          ],
+          "id": "p55-f004"
+        },
+        {
+          "label": "发作次数",
+          "type": "number",
+          "id": "p55-f005"
+        },
+        {
+          "label": "持续时间",
+          "type": "text",
+          "id": "p55-f006"
+        },
+        {
+          "label": "其他特点",
+          "type": "text",
+          "id": "p55-f007"
+        },
+        {
+          "label": "对研究用药采取的措施",
+          "type": "radio",
+          "options": [
+            "1未采取措施",
+            "2研究药物减量",
+            "3研究药物暂停",
+            "4研究药物停用",
+            "5研究药物增量",
+            "6试验已结束"
+          ],
+          "id": "p55-f008"
+        },
+        {
+          "label": "不良事件的转归",
+          "type": "radio",
+          "options": [
+            "1.痊愈",
+            "2.恢复伴有后遗症",
+            "3.缓解",
+            "4.未痊愈",
+            "5.加重",
+            "6.死亡"
+          ],
+          "id": "p55-f009"
+        },
+        {
+          "label": "其他药物治疗",
+          "type": "radio",
+          "options": [
+            "否",
+            "是，请填写西药"
+          ],
+          "id": "p55-f010"
+        },
+        {
+          "label": "后遗症",
+          "type": "textarea",
+          "id": "p55-f011"
+        },
+        {
+          "label": "不良事件转归时间",
+          "type": "date",
+          "id": "p55-f012"
+        },
+        {
+          "label": "与研究药物的相关性",
+          "type": "radio",
+          "options": [
+            "1肯定有关",
+            "2很可能有关",
+            "3可能有关",
+            "4可能无关",
+            "5肯定无关"
+          ],
+          "id": "p55-f013"
+        },
+        {
+          "label": "是否符合严重不良事件定义？",
+          "type": "radio",
+          "options": [
+            "否",
+            "是"
+          ],
+          "id": "p55-f014"
+        },
+        {
+          "label": "是否符合非预期不良事件的定义？",
+          "type": "radio",
+          "options": [
+            "否",
+            "是"
+          ],
+          "id": "p55-f015"
+        },
+        {
+          "label": "不良事件描述",
+          "type": "textarea",
+          "id": "p55-f016"
+        }
+      ]
+    }
+  ]
+}

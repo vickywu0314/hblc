@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>不良事件</title>
+<link rel="stylesheet" href="../css/form.css">
+</head>
+<body data-page="p55">
+<!-- App WebView 页面：不设置 H5 顶部导航，由原生 App 统一提供。
+     对应原型 P55「不良事件」，字段 ID 见 docs/prototype/screens.json（name 为字段 ID 把 - 换成 _）。 -->
+<main class="page">
+  <section class="progress-block"><div class="progress"><span id="progressBar"></span></div><p id="progressText">已完成0%</p></section>
+  <form id="pageForm" autocomplete="off" novalidate>
+    <section class="form-section">
+      <label class="field" data-label="不良事件名称"><span class="q">不良事件名称</span><input class="control" type="text" name="p55_f001"></label>
+      <label class="field" data-label="发生时间"><span class="q">发生时间</span><input class="control" type="date" name="p55_f002"></label>
+      <fieldset class="question" data-label="严重程度"><legend>严重程度</legend><div class="choices inline"><label><input type="radio" name="p55_f003" value="1级">1级</label><label><input type="radio" name="p55_f003" value="2级">2级</label><label><input type="radio" name="p55_f003" value="3级">3级</label><label><input type="radio" name="p55_f003" value="4级">4级</label></div></fieldset>
+      <fieldset class="question" data-label="不良事件的特点"><legend>不良事件的特点</legend><div class="choices"><label><input type="radio" name="p55_f004" value="1.阵发性">1.阵发性</label><label><input type="radio" name="p55_f004" value="2.持续性">2.持续性</label><label><input type="radio" name="p55_f004" value="3.其它">3.其它</label></div></fieldset>
+      <div class="field" data-label="发作次数"><span class="q">发作次数</span><input class="control" type="number" step="any" inputmode="decimal" name="p55_f005" aria-label="发作次数"></div>
+      <label class="field" data-label="持续时间"><span class="q">持续时间</span><input class="control" type="text" name="p55_f006"></label>
+      <label class="field" data-label="其他特点" data-show-when="p55_f004=3.其它"><span class="q">其他特点</span><input class="control" type="text" name="p55_f007"></label>
+      <fieldset class="question" data-label="对研究用药采取的措施"><legend>对研究用药采取的措施</legend><div class="choices"><label><input type="radio" name="p55_f008" value="1未采取措施">1未采取措施</label><label><input type="radio" name="p55_f008" value="2研究药物减量">2研究药物减量</label><label><input type="radio" name="p55_f008" value="3研究药物暂停">3研究药物暂停</label><label><input type="radio" name="p55_f008" value="4研究药物停用">4研究药物停用</label><label><input type="radio" name="p55_f008" value="5研究药物增量">5研究药物增量</label><label><input type="radio" name="p55_f008" value="6试验已结束">6试验已结束</label></div></fieldset>
+      <fieldset class="question" data-label="不良事件的转归"><legend>不良事件的转归</legend><div class="choices"><label><input type="radio" name="p55_f009" value="1.痊愈">1.痊愈</label><label><input type="radio" name="p55_f009" value="2.恢复伴有后遗症">2.恢复伴有后遗症</label><label><input type="radio" name="p55_f009" value="3.缓解">3.缓解</label><label><input type="radio" name="p55_f009" value="4.未痊愈">4.未痊愈</label><label><input type="radio" name="p55_f009" value="5.加重">5.加重</label><label><input type="radio" name="p55_f009" value="6.死亡">6.死亡</label></div></fieldset>
+      <fieldset class="question" data-label="其他药物治疗"><legend>其他药物治疗</legend><div class="choices inline"><label><input type="radio" name="p55_f010" value="否">否</label><label><input type="radio" name="p55_f010" value="是，请填写西药">是，请填写西药</label></div></fieldset>
+      <label class="field" data-label="后遗症" data-show-when="p55_f009=2.恢复伴有后遗症"><span class="q">后遗症</span><textarea class="control" name="p55_f011" rows="3"></textarea></label>
+      <label class="field" data-label="不良事件转归时间"><span class="q">不良事件转归时间</span><input class="control" type="date" name="p55_f012"></label>
+      <fieldset class="question" data-label="与研究药物的相关性"><legend>与研究药物的相关性</legend><div class="choices"><label><input type="radio" name="p55_f013" value="1肯定有关">1肯定有关</label><label><input type="radio" name="p55_f013" value="2很可能有关">2很可能有关</label><label><input type="radio" name="p55_f013" value="3可能有关">3可能有关</label><label><input type="radio" name="p55_f013" value="4可能无关">4可能无关</label><label><input type="radio" name="p55_f013" value="5肯定无关">5肯定无关</label></div></fieldset>
+      <fieldset class="question" data-label="是否符合严重不良事件定义？"><legend>是否符合严重不良事件定义？</legend><div class="choices inline"><label><input type="radio" name="p55_f014" value="否">否</label><label><input type="radio" name="p55_f014" value="是">是</label></div></fieldset>
+      <fieldset class="question" data-label="是否符合非预期不良事件的定义？"><legend>是否符合非预期不良事件的定义？</legend><div class="choices inline"><label><input type="radio" name="p55_f015" value="否">否</label><label><input type="radio" name="p55_f015" value="是">是</label></div></fieldset>
+      <label class="field" data-label="不良事件描述"><span class="q">不良事件描述</span><textarea class="control" name="p55_f016" rows="3"></textarea></label>
+    </section>
+    <div class="bottom-action"><button class="primary" type="button" id="saveBtn" data-next="../patient-detail.html">保存</button></div>
+  </form>
+</main>
+<div class="toast" id="toast"></div>
+<script src="../js/sle-store.js"></script><script src="../js/sle-form.js"></script>
+</body>
+</html>

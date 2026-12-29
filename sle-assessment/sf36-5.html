@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>SF-36量表</title>
+<link rel="stylesheet" href="../css/form.css">
+</head>
+<body data-page="p20">
+<!-- App WebView 页面：不设置 H5 顶部导航，由原生 App 统一提供。
+     对应原型 P20「SF-36量表4」，字段 ID 见 docs/prototype/screens.json（name 为字段 ID 把 - 换成 _）。 -->
+<main class="page">
+  <section class="progress-block"><div class="progress"><span id="progressBar"></span></div><p id="progressText">已完成0%</p></section>
+  <p class="page-step">第 5 / 9 页</p>
+  <form id="pageForm" autocomplete="off" novalidate>
+    <section class="form-section">
+      <fieldset class="question" data-label="8、过去1周，身体上的疼痛影响您的正常工作吗？"><legend>8、过去1周，身体上的疼痛影响您的正常工作吗？</legend><div class="choices"><label><input type="radio" name="p20_f001" value="完全没有影响">完全没有影响</label><label><input type="radio" name="p20_f001" value="有一点影响">有一点影响</label><label><input type="radio" name="p20_f001" value="中等影响">中等影响</label><label><input type="radio" name="p20_f001" value="影响很大">影响很大</label><label><input type="radio" name="p20_f001" value="影响非常大">影响非常大</label></div></fieldset>
+    </section>
+    <section class="form-section">
+      <h2 class="sec-title" data-h="9、过去1周的感受">9、过去1周的感受</h2>
+      <fieldset class="question" data-label="（1）您觉得生活充实"><legend>（1）您觉得生活充实</legend><div class="choices"><label><input type="radio" name="p20_f003" value="常常如此">常常如此</label><label><input type="radio" name="p20_f003" value="大部分时间">大部分时间</label><label><input type="radio" name="p20_f003" value="有时">有时</label><label><input type="radio" name="p20_f003" value="偶尔">偶尔</label><label><input type="radio" name="p20_f003" value="没有此问题">没有此问题</label></div></fieldset>
+      <fieldset class="question" data-label="（2）您觉得精神非常紧张？"><legend>（2）您觉得精神非常紧张？</legend><div class="choices"><label><input type="radio" name="p20_f004" value="常常如此">常常如此</label><label><input type="radio" name="p20_f004" value="大部分时间">大部分时间</label><label><input type="radio" name="p20_f004" value="有时">有时</label><label><input type="radio" name="p20_f004" value="偶尔">偶尔</label><label><input type="radio" name="p20_f004" value="没有此问题">没有此问题</label></div></fieldset>
+    </section>
+    <div class="bottom-action"><button class="primary" type="button" id="saveBtn" data-next="sf36-6.html">下一页</button></div>
+  </form>
+</main>
+<div class="toast" id="toast"></div>
+<script src="../js/sle-store.js"></script><script src="../js/sle-form.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffffff"><title>查看随诊病例</title><link rel="stylesheet" href="./css/common.css"><link rel="stylesheet" href="./css/case-view.css"></head><body>
+<!-- 对应原型 P03「查看随诊病例」：原型主体为空，这里按老项目的病历查看页展示已录入内容。 -->
+<main class="case-view">
+<section class="card cv-head"><div class="cv-name" id="cvName">患者</div><div class="cv-meta" id="cvMeta"></div></section>
+<div id="cvBody"></div>
+<div class="empty" id="cvEmpty" hidden>暂无已录入的资料</div>
+</main>
+<div class="bottom"><button class="primary" id="exportBtn" type="button">导出病历</button></div><div class="toast" id="toast"></div>
+<script src="./js/sle-store.js"></script><script src="./js/case-view.js"></script></body></html>

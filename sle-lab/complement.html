@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>检验 · 补体</title>
+<link rel="stylesheet" href="../css/form.css">
+</head>
+<body data-page="p44">
+<!-- App WebView 页面：不设置 H5 顶部导航，由原生 App 统一提供。
+     对应原型 P44「检验-补体」，字段 ID 见 docs/prototype/screens.json（name 为字段 ID 把 - 换成 _）。 -->
+<main class="page">
+  <section class="progress-block"><div class="progress"><span id="progressBar"></span></div><p id="progressText">已完成0%</p></section>
+  <p class="page-step">第 6 / 13 页</p>
+  <form id="pageForm" autocomplete="off" novalidate>
+    <section class="form-section">
+      <label class="field" data-label="检查日期"><span class="q">检查日期</span><input class="control" type="date" name="p44_f001"></label>
+    </section>
+    <section class="form-section">
+      <h2 class="sec-title" data-h="补体">补体</h2>
+      <div class="item" data-label="补体C3"><h3>补体C3</h3><div class="value"><input class="control" type="number" step="any" inputmode="decimal" name="p44_f003" aria-label="补体C3" data-unit="g/L"><span class="unit">g/L</span></div><div class="choices inline"><label><input type="radio" name="p44_f004" value="正常">正常</label><label><input type="radio" name="p44_f004" value="异常">异常</label><label><input type="radio" name="p44_f004" value="异常但无意义">异常但无意义</label></div></div>
+      <div class="item" data-label="补体C4"><h3>补体C4</h3><div class="value"><input class="control" type="number" step="any" inputmode="decimal" name="p44_f005" aria-label="补体C4" data-unit="g/L"><span class="unit">g/L</span></div><div class="choices inline"><label><input type="radio" name="p44_f006" value="正常">正常</label><label><input type="radio" name="p44_f006" value="异常">异常</label><label><input type="radio" name="p44_f006" value="异常但无意义">异常但无意义</label></div></div>
+    </section>
+    <div class="bottom-action"><button class="primary" type="button" id="saveBtn" data-next="inflammation.html">下一页</button></div>
+  </form>
+</main>
+<div class="toast" id="toast"></div>
+<script src="../js/sle-store.js"></script><script src="../js/sle-form.js"></script>
+</body>
+</html>

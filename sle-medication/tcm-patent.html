@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>中成药用药记录</title>
+<link rel="stylesheet" href="../css/form.css">
+</head>
+<body data-page="p37">
+<!-- App WebView 页面：不设置 H5 顶部导航，由原生 App 统一提供。
+     对应原型 P37「中药用药记录」，字段 ID 见 docs/prototype/screens.json（name 为字段 ID 把 - 换成 _）。 -->
+<main class="page">
+  <section class="progress-block"><div class="progress"><span id="progressBar"></span></div><p id="progressText">已完成0%</p></section>
+  <form id="pageForm" autocomplete="off" novalidate>
+    <div class="records" id="records"></div>
+    <template id="recordTpl"><section class="record" data-record><div class="record-head"><h2 data-h="记录">记录 <span data-record-no></span></h2><button type="button" class="record-del" data-record-del>删除</button></div>
+      <label class="field" data-label="药物名称"><span class="q">药物名称</span><input class="control" type="text" name="p37_f002____IDX__"></label>
+      <label class="field" data-label="用药开始日期（年/月/日）"><span class="q">用药开始日期（年/月/日）</span><input class="control" type="date" name="p37_f003____IDX__"></label>
+      <label class="field" data-label="用药结束日期（年/月/日）"><span class="q">用药结束日期（年/月/日）</span><input class="control" type="date" name="p37_f004____IDX__"></label>
+      <label class="field" data-label="单次剂量"><span class="q">单次剂量</span><input class="control" type="text" name="p37_f005____IDX__"></label>
+      <label class="field" data-label="给药频率"><span class="q">给药频率</span><input class="control" type="text" name="p37_f006____IDX__"></label>
+      <label class="field" data-label="备注/治疗效果评价"><span class="q">备注/治疗效果评价</span><textarea class="control" name="p37_f007____IDX__" rows="3"></textarea></label>
+      <fieldset class="question" data-label="用药是否持续"><legend>用药是否持续</legend><div class="choices inline"><label><input type="radio" name="p37_f008____IDX__" value="是">是</label><label><input type="radio" name="p37_f008____IDX__" value="否">否</label></div></fieldset>
+      <div class="upload" data-label="上传处方图" data-upload><span class="q">上传处方图</span><p class="upload-tip">图片格式为 jpg、png、gif，大小不超过5M</p><div class="upload-box"><b>＋</b><span>点击上传图片</span><input type="file" accept="image/jpeg,image/png,image/gif"></div><div class="preview" hidden><img alt="上传处方图预览"></div><p class="error" hidden></p></div>
+    </section></template>
+    <button type="button" class="add-record" id="addRecord">＋ 添加记录</button>
+    <div class="bottom-action"><button class="primary" type="button" id="saveBtn" data-next="../patient-detail.html">保存</button></div>
+  </form>
+</main>
+<div class="toast" id="toast"></div>
+<script src="../js/sle-store.js"></script><script src="../js/sle-form.js"></script>
+</body>
+</html>

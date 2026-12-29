@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>中医舌脉</title>
+<link rel="stylesheet" href="../css/form.css">
+</head>
+<body data-page="p26">
+<!-- App WebView 页面：不设置 H5 顶部导航，由原生 App 统一提供。
+     对应原型 P26「中医舌脉」，字段 ID 见 docs/prototype/screens.json（name 为字段 ID 把 - 换成 _）。 -->
+<main class="page">
+  <section class="progress-block"><div class="progress"><span id="progressBar"></span></div><p id="progressText">已完成0%</p></section>
+  <form id="pageForm" autocomplete="off" novalidate>
+    <section class="form-section">
+      <h2 class="sec-title" data-h="舌象">舌象</h2>
+      <fieldset class="question" data-label="舌质"><legend>舌质</legend><div class="choices grid"><label><input type="checkbox" name="p26_f002" value="淡红">淡红</label><label><input type="checkbox" name="p26_f002" value="淡白">淡白</label><label><input type="checkbox" name="p26_f002" value="红">红</label><label><input type="checkbox" name="p26_f002" value="绛">绛</label><label><input type="checkbox" name="p26_f002" value="青紫">青紫</label><label><input type="checkbox" name="p26_f002" value="暗红">暗红</label><label><input type="checkbox" name="p26_f002" value="有瘀斑">有瘀斑</label></div></fieldset>
+      <fieldset class="question" data-label="舌体"><legend>舌体</legend><div class="choices grid"><label><input type="checkbox" name="p26_f003" value="正常">正常</label><label><input type="checkbox" name="p26_f003" value="苍老">苍老</label><label><input type="checkbox" name="p26_f003" value="娇嫩">娇嫩</label><label><input type="checkbox" name="p26_f003" value="胖">胖</label><label><input type="checkbox" name="p26_f003" value="瘦">瘦</label><label><input type="checkbox" name="p26_f003" value="点刺">点刺</label><label><input type="checkbox" name="p26_f003" value="裂纹">裂纹</label><label><input type="checkbox" name="p26_f003" value="齿痕">齿痕</label></div></fieldset>
+      <fieldset class="question" data-label="舌态"><legend>舌态</legend><div class="choices grid"><label><input type="checkbox" name="p26_f004" value="正常">正常</label><label><input type="checkbox" name="p26_f004" value="痿软">痿软</label><label><input type="checkbox" name="p26_f004" value="强硬">强硬</label><label><input type="checkbox" name="p26_f004" value="歪斜">歪斜</label><label><input type="checkbox" name="p26_f004" value="颤动">颤动</label><label><input type="checkbox" name="p26_f004" value="吐弄">吐弄</label><label><input type="checkbox" name="p26_f004" value="短缩">短缩</label></div></fieldset>
+      <fieldset class="question" data-label="苔质"><legend>苔质</legend><div class="choices grid"><label><input type="checkbox" name="p26_f005" value="薄">薄</label><label><input type="checkbox" name="p26_f005" value="厚">厚</label><label><input type="checkbox" name="p26_f005" value="润">润</label><label><input type="checkbox" name="p26_f005" value="燥">燥</label><label><input type="checkbox" name="p26_f005" value="腻">腻</label><label><input type="checkbox" name="p26_f005" value="腐苔">腐苔</label><label><input type="checkbox" name="p26_f005" value="剥（落）">剥（落）</label><label><input type="checkbox" name="p26_f005" value="偏苔">偏苔</label><label><input type="checkbox" name="p26_f005" value="全苔">全苔</label><label><input type="checkbox" name="p26_f005" value="真苔">真苔</label><label><input type="checkbox" name="p26_f005" value="假苔">假苔</label></div></fieldset>
+      <fieldset class="question" data-label="苔色"><legend>苔色</legend><div class="choices grid"><label><input type="checkbox" name="p26_f006" value="薄白">薄白</label><label><input type="checkbox" name="p26_f006" value="厚白">厚白</label><label><input type="checkbox" name="p26_f006" value="淡黄">淡黄</label><label><input type="checkbox" name="p26_f006" value="深黄">深黄</label><label><input type="checkbox" name="p26_f006" value="焦黄">焦黄</label><label><input type="checkbox" name="p26_f006" value="灰黑">灰黑</label></div></fieldset>
+      <div class="upload" data-label="上传舌图" data-upload><span class="q">上传舌图</span><p class="upload-tip">图片格式为 jpg、png、gif，大小不超过5M</p><div class="upload-box"><b>＋</b><span>点击上传图片</span><input type="file" accept="image/jpeg,image/png,image/gif"></div><div class="preview" hidden><img alt="上传舌图预览"></div><p class="error" hidden></p></div>
+    </section>
+    <section class="form-section">
+      <h2 class="sec-title" data-h="脉象">脉象</h2>
+      <fieldset class="question" data-label="浮脉"><legend>浮脉</legend><div class="choices grid"><label><input type="checkbox" name="p26_f009" value="浮">浮</label><label><input type="checkbox" name="p26_f009" value="散">散</label><label><input type="checkbox" name="p26_f009" value="洪">洪</label><label><input type="checkbox" name="p26_f009" value="濡">濡</label><label><input type="checkbox" name="p26_f009" value="芤">芤</label><label><input type="checkbox" name="p26_f009" value="革">革</label></div></fieldset>
+      <fieldset class="question" data-label="沉脉"><legend>沉脉</legend><div class="choices grid"><label><input type="checkbox" name="p26_f010" value="沉">沉</label><label><input type="checkbox" name="p26_f010" value="伏">伏</label><label><input type="checkbox" name="p26_f010" value="牢">牢</label><label><input type="checkbox" name="p26_f010" value="弱">弱</label></div></fieldset>
+      <fieldset class="question" data-label="迟脉"><legend>迟脉</legend><div class="choices grid"><label><input type="checkbox" name="p26_f011" value="迟">迟</label><label><input type="checkbox" name="p26_f011" value="缓">缓</label><label><input type="checkbox" name="p26_f011" value="涩">涩</label><label><input type="checkbox" name="p26_f011" value="结">结</label></div></fieldset>
+      <fieldset class="question" data-label="数脉"><legend>数脉</legend><div class="choices grid"><label><input type="checkbox" name="p26_f012" value="数">数</label><label><input type="checkbox" name="p26_f012" value="疾">疾</label><label><input type="checkbox" name="p26_f012" value="促">促</label><label><input type="checkbox" name="p26_f012" value="动">动</label></div></fieldset>
+      <fieldset class="question" data-label="虚脉"><legend>虚脉</legend><div class="choices grid"><label><input type="checkbox" name="p26_f013" value="虚">虚</label><label><input type="checkbox" name="p26_f013" value="细">细</label><label><input type="checkbox" name="p26_f013" value="微">微</label><label><input type="checkbox" name="p26_f013" value="短">短</label><label><input type="checkbox" name="p26_f013" value="代">代</label></div></fieldset>
+      <fieldset class="question" data-label="实脉"><legend>实脉</legend><div class="choices grid"><label><input type="checkbox" name="p26_f014" value="实">实</label><label><input type="checkbox" name="p26_f014" value="滑">滑</label><label><input type="checkbox" name="p26_f014" value="紧">紧</label><label><input type="checkbox" name="p26_f014" value="长">长</label><label><input type="checkbox" name="p26_f014" value="弦">弦</label></div></fieldset>
+    </section>
+    <div class="bottom-action"><button class="primary" type="button" id="saveBtn" data-next="../patient-detail.html">保存</button></div>
+  </form>
+</main>
+<div class="toast" id="toast"></div>
+<script src="../js/sle-store.js"></script><script src="../js/sle-form.js"></script>
+</body>
+</html>

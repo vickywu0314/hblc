@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>中医治疗方案 · 痰热郁肺证</title>
+<link rel="stylesheet" href="../css/form.css">
+</head>
+<body data-page="p33">
+<!-- App WebView 页面：不设置 H5 顶部导航，由原生 App 统一提供。
+     对应原型 P33「痰热郁肺证」，字段 ID 见 docs/prototype/screens.json（name 为字段 ID 把 - 换成 _）。 -->
+<main class="page">
+  <section class="progress-block"><div class="progress"><span id="progressBar"></span></div><p id="progressText">已完成0%</p></section>
+  <form id="pageForm" autocomplete="off" novalidate>
+    <section class="form-section">
+      <h2 class="sec-title" data-h="痰热郁肺证">痰热郁肺证</h2>
+      <fieldset class="question" data-label="处方选择"><legend>处方选择</legend><div class="choices inline"><label><input type="checkbox" name="p33_f002" value="麻杏石甘汤">麻杏石甘汤</label></div></fieldset>
+      <div class="upload" data-label="上传处方" data-upload><span class="q">上传处方</span><p class="upload-tip">图片格式为 jpg、png、gif，大小不超过5M</p><div class="upload-box"><b>＋</b><span>点击上传图片</span><input type="file" accept="image/jpeg,image/png,image/gif"></div><div class="preview" hidden><img alt="上传处方预览"></div><p class="error" hidden></p></div>
+    </section>
+    <div class="bottom-action"><button class="primary" type="button" id="saveBtn" data-next="index.html">保存</button></div>
+  </form>
+</main>
+<div class="toast" id="toast"></div>
+<script src="../js/sle-store.js"></script><script src="../js/sle-form.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>检验 · 血常规</title>
+<link rel="stylesheet" href="../css/form.css">
+</head>
+<body data-page="p39">
+<!-- App WebView 页面：不设置 H5 顶部导航，由原生 App 统一提供。
+     对应原型 P39「检验 -血常规」，字段 ID 见 docs/prototype/screens.json（name 为字段 ID 把 - 换成 _）。 -->
+<main class="page">
+  <section class="progress-block"><div class="progress"><span id="progressBar"></span></div><p id="progressText">已完成0%</p></section>
+  <p class="page-step">第 1 / 13 页</p>
+  <form id="pageForm" autocomplete="off" novalidate>
+    <section class="form-section">
+      <label class="field" data-label="检查日期"><span class="q">检查日期</span><input class="control" type="date" name="p39_f001"></label>
+    </section>
+    <section class="form-section">
+      <h2 class="sec-title" data-h="血常规">血常规</h2>
+      <div class="item" data-label="白细胞"><h3>白细胞</h3><div class="value"><input class="control" type="number" step="any" inputmode="decimal" name="p39_f003" aria-label="白细胞" data-unit="10^9/L"><span class="unit">10^9/L</span></div><div class="choices inline"><label><input type="radio" name="p39_f004" value="正常">正常</label><label><input type="radio" name="p39_f004" value="异常">异常</label><label><input type="radio" name="p39_f004" value="异常但无意义">异常但无意义</label></div></div>
+      <div class="item" data-label="中性粒细胞"><h3>中性粒细胞</h3><div class="value"><input class="control" type="number" step="any" inputmode="decimal" name="p39_f005" aria-label="中性粒细胞" data-unit="10^9/L"><span class="unit">10^9/L</span></div><div class="choices inline"><label><input type="radio" name="p39_f006" value="正常">正常</label><label><input type="radio" name="p39_f006" value="异常">异常</label><label><input type="radio" name="p39_f006" value="异常但无意义">异常但无意义</label></div></div>
+      <div class="item" data-label="淋巴细胞"><h3>淋巴细胞</h3><div class="value"><input class="control" type="number" step="any" inputmode="decimal" name="p39_f007" aria-label="淋巴细胞" data-unit="10^9/L"><span class="unit">10^9/L</span></div><div class="choices inline"><label><input type="radio" name="p39_f008" value="正常">正常</label><label><input type="radio" name="p39_f008" value="异常">异常</label><label><input type="radio" name="p39_f008" value="异常但无意义">异常但无意义</label></div></div>
+      <div class="item" data-label="红细胞数"><h3>红细胞数</h3><div class="value"><input class="control" type="number" step="any" inputmode="decimal" name="p39_f009" aria-label="红细胞数" data-unit="10^12/L"><span class="unit">10^12/L</span></div><div class="choices inline"><label><input type="radio" name="p39_f010" value="正常">正常</label><label><input type="radio" name="p39_f010" value="异常">异常</label><label><input type="radio" name="p39_f010" value="异常但无意义">异常但无意义</label></div></div>
+      <div class="item" data-label="血红蛋白"><h3>血红蛋白</h3><div class="value"><input class="control" type="number" step="any" inputmode="decimal" name="p39_f011" aria-label="血红蛋白" data-unit="g/L"><span class="unit">g/L</span></div><div class="choices inline"><label><input type="radio" name="p39_f012" value="正常">正常</label><label><input type="radio" name="p39_f012" value="异常">异常</label><label><input type="radio" name="p39_f012" value="异常但无意义">异常但无意义</label></div></div>
+      <div class="item" data-label="血小板"><h3>血小板</h3><div class="value"><input class="control" type="number" step="any" inputmode="decimal" name="p39_f013" aria-label="血小板" data-unit="10^9/L"><span class="unit">10^9/L</span></div><div class="choices inline"><label><input type="radio" name="p39_f014" value="正常">正常</label><label><input type="radio" name="p39_f014" value="异常">异常</label><label><input type="radio" name="p39_f014" value="异常但无意义">异常但无意义</label></div></div>
+      <div class="item" data-label="红细胞比容"><h3>红细胞比容</h3><input class="control" type="number" step="any" inputmode="decimal" name="p39_f015" aria-label="红细胞比容"><div class="choices inline"><label><input type="radio" name="p39_f016" value="正常">正常</label><label><input type="radio" name="p39_f016" value="异常">异常</label><label><input type="radio" name="p39_f016" value="异常但无意义">异常但无意义</label></div></div>
+    </section>
+    <div class="bottom-action"><button class="primary" type="button" id="saveBtn" data-next="urine-routine.html">下一页</button></div>
+  </form>
+</main>
+<div class="toast" id="toast"></div>
+<script src="../js/sle-store.js"></script><script src="../js/sle-form.js"></script>
+</body>
+</html>

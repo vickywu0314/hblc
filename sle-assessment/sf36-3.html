@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>SF-36量表</title>
+<link rel="stylesheet" href="../css/form.css">
+</head>
+<body data-page="p18">
+<!-- App WebView 页面：不设置 H5 顶部导航，由原生 App 统一提供。
+     对应原型 P18「SF-36量表2」，字段 ID 见 docs/prototype/screens.json（name 为字段 ID 把 - 换成 _）。 -->
+<main class="page">
+  <section class="progress-block"><div class="progress"><span id="progressBar"></span></div><p id="progressText">已完成0%</p></section>
+  <p class="page-step">第 3 / 9 页</p>
+  <form id="pageForm" autocomplete="off" novalidate>
+    <section class="form-section">
+      <fieldset class="question" data-label="（9）步行约一百米的路程"><legend>（9）步行约一百米的路程</legend><div class="choices"><label><input type="radio" name="p18_f001" value="是，有受限">是，有受限</label><label><input type="radio" name="p18_f001" value="是，稍受限">是，稍受限</label><label><input type="radio" name="p18_f001" value="不，完全不">不，完全不</label></div></fieldset>
+      <fieldset class="question" data-label="（10）自己洗澡或穿衣"><legend>（10）自己洗澡或穿衣</legend><div class="choices"><label><input type="radio" name="p18_f002" value="是，有受限">是，有受限</label><label><input type="radio" name="p18_f002" value="是，稍受限">是，稍受限</label><label><input type="radio" name="p18_f002" value="不，完全不">不，完全不</label></div></fieldset>
+    </section>
+    <section class="form-section">
+      <h2 class="sec-title" data-h="4、过去1周，因身体健康导致工作或日常活动出现以下问题的时间">4、过去1周，因身体健康导致工作或日常活动出现以下问题的时间</h2>
+      <fieldset class="question" data-label="减少了工作或其他活动的时间"><legend>减少了工作或其他活动的时间</legend><div class="choices"><label><input type="radio" name="p18_f004" value="常常如此">常常如此</label><label><input type="radio" name="p18_f004" value="大部分时间">大部分时间</label><label><input type="radio" name="p18_f004" value="有时">有时</label><label><input type="radio" name="p18_f004" value="偶尔">偶尔</label><label><input type="radio" name="p18_f004" value="没有此问题">没有此问题</label></div></fieldset>
+      <fieldset class="question" data-label="本来想做的事情只能完成一部分"><legend>本来想做的事情只能完成一部分</legend><div class="choices"><label><input type="radio" name="p18_f005" value="常常如此">常常如此</label><label><input type="radio" name="p18_f005" value="大部分时间">大部分时间</label><label><input type="radio" name="p18_f005" value="有时">有时</label><label><input type="radio" name="p18_f005" value="偶尔">偶尔</label><label><input type="radio" name="p18_f005" value="没有此问题">没有此问题</label></div></fieldset>
+      <fieldset class="question" data-label="想要干的工作或活动种类受到限制"><legend>想要干的工作或活动种类受到限制</legend><div class="choices"><label><input type="radio" name="p18_f006" value="常常如此">常常如此</label><label><input type="radio" name="p18_f006" value="大部分时间">大部分时间</label><label><input type="radio" name="p18_f006" value="有时">有时</label><label><input type="radio" name="p18_f006" value="偶尔">偶尔</label><label><input type="radio" name="p18_f006" value="没有此问题">没有此问题</label></div></fieldset>
+      <fieldset class="question" data-label="完成工作或其他活动有困难（如需额外努力）"><legend>完成工作或其他活动有困难（如需额外努力）</legend><div class="choices"><label><input type="radio" name="p18_f007" value="常常如此">常常如此</label><label><input type="radio" name="p18_f007" value="大部分时间">大部分时间</label><label><input type="radio" name="p18_f007" value="有时">有时</label><label><input type="radio" name="p18_f007" value="偶尔">偶尔</label><label><input type="radio" name="p18_f007" value="没有此问题">没有此问题</label></div></fieldset>
+    </section>
+    <div class="bottom-action"><button class="primary" type="button" id="saveBtn" data-next="sf36-4.html">下一页</button></div>
+  </form>
+</main>
+<div class="toast" id="toast"></div>
+<script src="../js/sle-store.js"></script><script src="../js/sle-form.js"></script>
+</body>
+</html>

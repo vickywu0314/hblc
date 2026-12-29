@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>既往病史及合并症</title>
+<link rel="stylesheet" href="../css/form.css">
+</head>
+<body data-page="p07">
+<!-- App WebView 页面：不设置 H5 顶部导航，由原生 App 统一提供。
+     对应原型 P07「既往病史及合并症」，字段 ID 见 docs/prototype/screens.json（name 为字段 ID 把 - 换成 _）。 -->
+<main class="page">
+  <section class="progress-block"><div class="progress"><span id="progressBar"></span></div><p id="progressText">已完成0%</p></section>
+  <p class="page-step">第 1 / 2 页</p>
+  <form id="pageForm" autocomplete="off" novalidate>
+    <section class="form-section">
+      <h2 class="sec-title" data-h="既往病史及合并症">既往病史及合并症</h2>
+      <fieldset class="question" data-label="有无明确的高血压病病史"><legend>有无明确的高血压病病史</legend><div class="choices inline"><label><input type="radio" name="p07_f002" value="无">无</label><label><input type="radio" name="p07_f002" value="未知">未知</label><label><input type="radio" name="p07_f002" value="有">有</label></div></fieldset>
+      <label class="field" data-label="最初诊断日期" data-show-when="p07_f002=有"><span class="q">最初诊断日期</span><input class="control" type="date" name="p07_f003"></label>
+      <fieldset class="question" data-label="有无明确的糖尿病病史"><legend>有无明确的糖尿病病史</legend><div class="choices inline"><label><input type="radio" name="p07_f004" value="无">无</label><label><input type="radio" name="p07_f004" value="未知">未知</label><label><input type="radio" name="p07_f004" value="有">有</label></div></fieldset>
+      <label class="field" data-label="最初诊断日期" data-show-when="p07_f004=有"><span class="q">最初诊断日期</span><input class="control" type="date" name="p07_f005"></label>
+      <fieldset class="question" data-label="有无明确的高血脂病史"><legend>有无明确的高血脂病史</legend><div class="choices inline"><label><input type="radio" name="p07_f006" value="无">无</label><label><input type="radio" name="p07_f006" value="未知">未知</label><label><input type="radio" name="p07_f006" value="有">有</label></div></fieldset>
+      <label class="field" data-label="最初诊断日期" data-show-when="p07_f006=有"><span class="q">最初诊断日期</span><input class="control" type="date" name="p07_f007"></label>
+      <fieldset class="question" data-label="有无明确的肾脏活检"><legend>有无明确的肾脏活检</legend><div class="choices inline"><label><input type="radio" name="p07_f008" value="无">无</label><label><input type="radio" name="p07_f008" value="未知">未知</label><label><input type="radio" name="p07_f008" value="有">有</label></div></fieldset>
+      <label class="field" data-label="最初诊断日期" data-show-when="p07_f008=有"><span class="q">最初诊断日期</span><input class="control" type="date" name="p07_f009"></label>
+      <label class="field" data-label="疾病诊断名称" data-show-when="p07_f008=有"><span class="q">疾病诊断名称</span><input class="control" type="text" name="p07_f010"></label>
+      <fieldset class="question" data-label="有无明确的其他慢性疾病病史"><legend>有无明确的其他慢性疾病病史</legend><div class="choices inline"><label><input type="radio" name="p07_f011" value="无">无</label><label><input type="radio" name="p07_f011" value="未知">未知</label><label><input type="radio" name="p07_f011" value="有">有</label></div></fieldset>
+      <label class="field" data-label="最初诊断日期" data-show-when="p07_f011=有"><span class="q">最初诊断日期</span><input class="control" type="date" name="p07_f012"></label>
+      <label class="field" data-label="疾病诊断名称" data-show-when="p07_f011=有"><span class="q">疾病诊断名称</span><input class="control" type="text" name="p07_f013"></label>
+      <fieldset class="question" data-label="有无明确的恶性肿瘤病史"><legend>有无明确的恶性肿瘤病史</legend><div class="choices inline"><label><input type="radio" name="p07_f014" value="无">无</label><label><input type="radio" name="p07_f014" value="未知">未知</label><label><input type="radio" name="p07_f014" value="有">有</label></div></fieldset>
+      <label class="field" data-label="最初诊断日期" data-show-when="p07_f014=有"><span class="q">最初诊断日期</span><input class="control" type="date" name="p07_f015"></label>
+      <label class="field" data-label="疾病诊断名称" data-show-when="p07_f014=有"><span class="q">疾病诊断名称</span><input class="control" type="text" name="p07_f016"></label>
+      <fieldset class="question" data-label="有无明确的脆性骨折"><legend>有无明确的脆性骨折</legend><div class="choices inline"><label><input type="radio" name="p07_f017" value="无">无</label><label><input type="radio" name="p07_f017" value="未知">未知</label><label><input type="radio" name="p07_f017" value="有">有</label></div></fieldset>
+      <label class="field" data-label="最初诊断日期" data-show-when="p07_f017=有"><span class="q">最初诊断日期</span><input class="control" type="date" name="p07_f018"></label>
+      <label class="field" data-label="疾病诊断名称" data-show-when="p07_f017=有"><span class="q">疾病诊断名称</span><input class="control" type="text" name="p07_f019"></label>
+      <fieldset class="question" data-label="有无明确的手术史"><legend>有无明确的手术史</legend><div class="choices inline"><label><input type="radio" name="p07_f020" value="无">无</label><label><input type="radio" name="p07_f020" value="未知">未知</label><label><input type="radio" name="p07_f020" value="有">有</label></div></fieldset>
+      <label class="field" data-label="最初诊断日期" data-show-when="p07_f020=有"><span class="q">最初诊断日期</span><input class="control" type="date" name="p07_f021"></label>
+      <label class="field" data-label="疾病诊断名称" data-show-when="p07_f020=有"><span class="q">疾病诊断名称</span><input class="control" type="text" name="p07_f022"></label>
+    </section>
+    <div class="bottom-action"><button class="primary" type="button" id="saveBtn" data-next="system-involvement.html">下一页</button></div>
+  </form>
+</main>
+<div class="toast" id="toast"></div>
+<script src="../js/sle-store.js"></script><script src="../js/sle-form.js"></script>
+</body>
+</html>

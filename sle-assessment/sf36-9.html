@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>SF-36量表</title>
+<link rel="stylesheet" href="../css/form.css">
+</head>
+<body data-page="p24">
+<!-- App WebView 页面：不设置 H5 顶部导航，由原生 App 统一提供。
+     对应原型 P24「SF-36量表8」，字段 ID 见 docs/prototype/screens.json（name 为字段 ID 把 - 换成 _）。 -->
+<main class="page">
+  <section class="progress-block"><div class="progress"><span id="progressBar"></span></div><p id="progressText">已完成0%</p></section>
+  <p class="page-step">第 9 / 9 页</p>
+  <form id="pageForm" autocomplete="off" novalidate>
+    <section class="form-section">
+      <fieldset class="question" data-label="（3）我认为我的健康情况在变坏"><legend>（3）我认为我的健康情况在变坏</legend><div class="choices"><label><input type="radio" name="p24_f001" value="绝对正确">绝对正确</label><label><input type="radio" name="p24_f001" value="大部分正确">大部分正确</label><label><input type="radio" name="p24_f001" value="不能肯定">不能肯定</label><label><input type="radio" name="p24_f001" value="大部分错误">大部分错误</label><label><input type="radio" name="p24_f001" value="绝对错误">绝对错误</label></div></fieldset>
+      <fieldset class="question" data-label="（4）我的健康情况非常好"><legend>（4）我的健康情况非常好</legend><div class="choices"><label><input type="radio" name="p24_f002" value="绝对正确">绝对正确</label><label><input type="radio" name="p24_f002" value="大部分正确">大部分正确</label><label><input type="radio" name="p24_f002" value="不能肯定">不能肯定</label><label><input type="radio" name="p24_f002" value="大部分错误">大部分错误</label><label><input type="radio" name="p24_f002" value="绝对错误">绝对错误</label></div></fieldset>
+      <div class="readonly" data-label="评分" data-auto><span class="q">评分</span><output>—</output><p class="hint">计分规则待医学确认后接入，暂不自动计算。</p></div>
+    </section>
+    <div class="bottom-action"><button class="primary" type="button" id="saveBtn" data-next="index.html">保存</button></div>
+  </form>
+</main>
+<div class="toast" id="toast"></div>
+<script src="../js/sle-store.js"></script><script src="../js/sle-form.js"></script>
+</body>
+</html>

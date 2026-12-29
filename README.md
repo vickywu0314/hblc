@@ -1,0 +1,56 @@
+# 系统性红斑狼疮 H5（hblc）
+
+原生 HTML / CSS / JS 静态多页面，目录结构和页面风格参照 `fibromyalgia-h5`。
+页面内容按墨刀原型「系统性红斑狼疮 V2.4」的 55 个页面重建，原型的结构化导出在 `docs/prototype/`。
+
+当前是**静态演示版**：没有接后端，录入内容只保存在浏览器的 sessionStorage 里（关闭标签页即清除），请不要录入真实患者资料。
+
+## 目录
+
+| 路径 | 内容 | 原型页面 |
+|---|---|---|
+| `patient-list.html` | 患者列表（入口） | P01 |
+| `patient-add.html` | 录入患者 | P02 |
+| `patient-detail.html` | 录入主页，11 个模块入口和完成度 | P04 |
+| `case-view.html` | 查看随诊病例 | P03 |
+| `sle-basic-info/` | 基本信息、纳入标准 | P05–P06 |
+| `sle-medical-history/` | 既往病史及合并症、既往系统受累表现 | P07–P08 |
+| `sle-treatment-history/` | SLE治疗史 | P09 |
+| `sle-assessment/` | SLE疾病综合评估目录及 7 个量表（SF-36 共 9 页） | P10–P25 |
+| `sle-tongue-pulse/` | 中医舌脉 | P26 |
+| `sle-tcm-treatment/` | 中医辨证施治目录及 9 个证型 | P27–P36 |
+| `sle-medication/` | 中成药用药记录、西药记录 | P37–P38 |
+| `sle-lab/` | 检验 13 页 | P39–P51 |
+| `sle-auxiliary-exam/` | 辅助检查 3 页 | P52–P54 |
+| `sle-adverse-event/` | 不良事件 | P55 |
+| `css/common.css` | 入口页样式（沿用 fibromyalgia-h5） | |
+| `css/form.css` | 各模块表单页的公共样式 | |
+| `js/sle-store.js` | 本地数据层和模块配置，接后端时改这里 | |
+| `js/sle-form.js` | 表单页公共行为：回填、条件显示、未查、多条记录、进度、保存 | |
+| `js/sle-menu.js` | 目录页的状态和进度 | |
+
+表单页里每个控件的 `name` 是原型字段 ID 把 `-` 换成 `_`（例如 `p05_f003`），可以在 `docs/prototype/screens.json` 里查到对应的字段。
+
+## 开发
+
+```sh
+npm install
+npm run dev
+```
+
+也可以不装依赖，直接用任意静态服务器打开根目录，例如 `python3 -m http.server`，然后访问 `patient-list.html`。
+页面是 App WebView 页面，不带 H5 顶部导航，标题和返回由原生 App 提供。
+
+## 部署
+
+```sh
+npm run build
+```
+
+把 `dist/` 的内容部署到静态服务器，入口是 `index.html`。
+
+## 尚未确定、需要项目方和医学人员确认的内容
+
+- 量表总分（SLEDAI-2K、SLE-DAS、SDI、SF-36、LupusQoL）没有自动计算，计分规则确认后再接入；目前只有 BMI 自动计算。
+- 必填项、条件显示规则、字段类型和单位。现有的条件显示是按字段文字推断的，见各页面的 `data-show-when` / `data-hide-when`。
+- 后端接口、登录身份、病例与随访模型、图片上传存储、病历导出格式（「导出病历」目前调用浏览器打印）。

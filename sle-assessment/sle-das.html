@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>SLE-DAS</title>
+<link rel="stylesheet" href="../css/form.css">
+</head>
+<body data-page="p12">
+<!-- App WebView 页面：不设置 H5 顶部导航，由原生 App 统一提供。
+     对应原型 P12「SLE-DAS」，字段 ID 见 docs/prototype/screens.json（name 为字段 ID 把 - 换成 _）。 -->
+<main class="page">
+  <section class="progress-block"><div class="progress"><span id="progressBar"></span></div><p id="progressText">已完成0%</p></section>
+  <form id="pageForm" autocomplete="off" novalidate>
+    <section class="form-section">
+      <div class="field" data-label="1. 28个关节中肿胀关节数量 SJC，范围0–28"><span class="q">1. 28个关节中肿胀关节数量 SJC，范围0–28</span><div class="value"><input class="control" type="number" step="any" inputmode="decimal" name="p12_f001" aria-label="1. 28个关节中肿胀关节数量 SJC，范围0–28" data-unit="个"><span class="unit">个</span></div></div>
+      <fieldset class="question" data-label="2. 皮肤黏膜血管炎"><legend>2. 皮肤黏膜血管炎</legend><div class="choices inline"><label><input type="radio" name="p12_f002" value="是">是</label><label><input type="radio" name="p12_f002" value="否">否</label></div></fieldset>
+      <fieldset class="question" data-label="3. 皮肤黏膜血管炎或冻疮样狼疮"><legend>3. 皮肤黏膜血管炎或冻疮样狼疮</legend><div class="choices inline"><label><input type="radio" name="p12_f003" value="是">是</label><label><input type="radio" name="p12_f003" value="否">否</label></div></fieldset>
+      <fieldset class="question" data-label="4. 局限性皮疹"><legend>4. 局限性皮疹</legend><div class="choices inline"><label><input type="radio" name="p12_f004" value="是">是</label><label><input type="radio" name="p12_f004" value="否">否</label></div></fieldset>
+      <fieldset class="question" data-label="5. 全身性皮疹"><legend>5. 全身性皮疹</legend><div class="choices inline"><label><input type="radio" name="p12_f005" value="是">是</label><label><input type="radio" name="p12_f005" value="否">否</label></div></fieldset>
+      <fieldset class="question" data-label="6. 脱发"><legend>6. 脱发</legend><div class="choices inline"><label><input type="radio" name="p12_f006" value="是">是</label><label><input type="radio" name="p12_f006" value="否">否</label></div></fieldset>
+      <fieldset class="question" data-label="7. 黏膜溃疡"><legend>7. 黏膜溃疡</legend><div class="choices inline"><label><input type="radio" name="p12_f007" value="是">是</label><label><input type="radio" name="p12_f007" value="否">否</label></div></fieldset>
+      <fieldset class="question" data-label="8. 低补体血症"><legend>8. 低补体血症</legend><div class="choices inline"><label><input type="radio" name="p12_f008" value="是">是</label><label><input type="radio" name="p12_f008" value="否">否</label></div></fieldset>
+      <fieldset class="question" data-label="9. 抗 dsDNA 抗体升高"><legend>9. 抗 dsDNA 抗体升高</legend><div class="choices inline"><label><input type="radio" name="p12_f009" value="是">是</label><label><input type="radio" name="p12_f009" value="否">否</label></div></fieldset>
+      <fieldset class="question" data-label="10. 脱发(重度，活动性)"><legend>10. 脱发(重度，活动性)</legend><div class="choices inline"><label><input type="radio" name="p12_f010" value="是">是</label><label><input type="radio" name="p12_f010" value="否">否</label></div></fieldset>
+      <div class="field" data-label="11. 24小时尿蛋白定量"><span class="q">11. 24小时尿蛋白定量</span><p class="hint">原型标注超过500 mg/24h为蛋白尿阳性</p><div class="value"><input class="control" type="number" step="any" inputmode="decimal" name="p12_f011" aria-label="11. 24小时尿蛋白定量" data-unit="mg/24h"><span class="unit">mg/24h</span></div></div>
+      <div class="field" data-label="12. 血小板数量"><span class="q">12. 血小板数量</span><p class="hint">原型标注低于100×10⁹/L为血小板减少</p><div class="value"><input class="control" type="number" step="any" inputmode="decimal" name="p12_f012" aria-label="12. 血小板数量" data-unit="×10⁹/L"><span class="unit">×10⁹/L</span></div></div>
+      <div class="field" data-label="13. 白细胞数量"><span class="q">13. 白细胞数量</span><p class="hint">原型标注低于3×10⁹/L为白细胞减少</p><div class="value"><input class="control" type="number" step="any" inputmode="decimal" name="p12_f013" aria-label="13. 白细胞数量" data-unit="×10⁹/L"><span class="unit">×10⁹/L</span></div></div>
+      <fieldset class="question" data-label="14. 神经精神系统受累"><legend>14. 神经精神系统受累</legend><div class="choices inline"><label><input type="radio" name="p12_f014" value="是">是</label><label><input type="radio" name="p12_f014" value="否">否</label></div></fieldset>
+      <fieldset class="question" data-label="15. 系统性血管炎（包括狼疮性肠炎）"><legend>15. 系统性血管炎（包括狼疮性肠炎）</legend><div class="choices inline"><label><input type="radio" name="p12_f015" value="是">是</label><label><input type="radio" name="p12_f015" value="否">否</label></div></fieldset>
+      <fieldset class="question" data-label="16. 心肺系统受累"><legend>16. 心肺系统受累</legend><div class="choices inline"><label><input type="radio" name="p12_f016" value="是">是</label><label><input type="radio" name="p12_f016" value="否">否</label></div></fieldset>
+      <fieldset class="question" data-label="17. 肌炎"><legend>17. 肌炎</legend><div class="choices inline"><label><input type="radio" name="p12_f017" value="是">是</label><label><input type="radio" name="p12_f017" value="否">否</label></div></fieldset>
+      <fieldset class="question" data-label="18. 浆膜炎（胸膜炎、心包炎或无菌性腹膜炎）"><legend>18. 浆膜炎（胸膜炎、心包炎或无菌性腹膜炎）</legend><div class="choices inline"><label><input type="radio" name="p12_f018" value="是">是</label><label><input type="radio" name="p12_f018" value="否">否</label></div></fieldset>
+      <fieldset class="question" data-label="19. 溶血性贫血"><legend>19. 溶血性贫血</legend><div class="choices inline"><label><input type="radio" name="p12_f019" value="是">是</label><label><input type="radio" name="p12_f019" value="否">否</label></div></fieldset>
+      <div class="readonly" data-label="SLE-DAS" data-auto><span class="q">SLE-DAS</span><output>—</output><p class="hint">计分规则待医学确认后接入，暂不自动计算。</p></div>
+    </section>
+    <div class="bottom-action"><button class="primary" type="button" id="saveBtn" data-next="index.html">保存</button></div>
+  </form>
+</main>
+<div class="toast" id="toast"></div>
+<script src="../js/sle-store.js"></script><script src="../js/sle-form.js"></script>
+</body>
+</html>

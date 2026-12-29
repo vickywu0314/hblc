@@ -1,0 +1,109 @@
+/* 各模块表单页公共样式：白底、顶部进度条、蓝色选项（沿用纤维肌痛 H5 模块页风格） */
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Arial,sans-serif;color:#222;background:#fff}
+body{margin:0;background:#fff;font-size:15px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+.page{width:100%;max-width:720px;margin:0 auto;padding:16px 16px calc(28px + env(safe-area-inset-bottom))}
+
+/* 进度 */
+.progress-block{margin-bottom:20px}
+.progress{height:24px;background:#d8d8d8;overflow:hidden}
+.progress span{display:block;width:0;height:100%;background:#168bdd;transition:width .2s}
+.progress-block p{margin:6px 0 0;font-size:14px}
+.page-step{margin:-8px 0 16px;font-size:13px;color:#7a818b}
+
+/* 分组 */
+.form-section{padding:4px 0 14px;margin-bottom:14px;border-bottom:1px solid #e7e9ec}
+.form-section:last-of-type{border-bottom:0}
+.sec-title{font-size:16px;font-weight:600;margin:6px 0 14px;line-height:1.5}
+
+/* 题目 */
+.question{border:0;margin:0 0 22px;padding:0;min-width:0}
+.question>legend,.field>.q{display:block;width:100%;padding:0;margin:0 0 10px;font-size:15px;font-weight:500;line-height:1.6}
+.hint{margin:-4px 0 10px;font-size:13px;line-height:1.6;color:#7a818b;font-weight:400}
+.field{display:block;margin:0 0 22px}
+.control{display:block;width:100%;min-height:44px;padding:9px 12px;border:1px solid #d4d7dc;border-radius:6px;background:#fff;color:#222}
+.control:focus{outline:0;border-color:#168bdd;box-shadow:0 0 0 3px rgba(22,139,221,.1)}
+.control:disabled{background:#f3f4f6;color:#9aa0a8}
+textarea.control{min-height:92px;resize:vertical;line-height:1.6}
+input[type=date].control{max-width:260px}
+
+/* 单选 / 多选 */
+.choices{display:flex;flex-direction:column}
+.choices label{display:flex;align-items:center;min-height:42px;line-height:1.5}
+.choices input{width:18px;height:18px;flex:none;margin:0 10px 0 0;accent-color:#168bdd}
+.choices.inline{flex-direction:row;flex-wrap:wrap;column-gap:32px}
+.choices.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));column-gap:12px}
+
+/* 数值 + 单位 */
+.value{display:flex;align-items:center;gap:12px}
+.value .control{width:150px;flex:none}
+.value .unit{font-size:13px;color:#555}
+.item>.control,.field>input[type=number].control{width:150px}
+
+/* 检验项目：数值 + 结果性质 */
+.item{margin:0 0 20px;padding:14px 12px 8px;border-radius:8px;background:#f7f9fb}
+.item h3{font-size:15px;font-weight:500;margin:0 0 10px}
+.item .choices{margin-top:8px}
+.item .choices label{font-size:14px;min-height:38px}
+
+/* 只读 / 自动计算 */
+.readonly{margin:0 0 22px;padding:12px;border-radius:8px;background:#f2f7fc}
+.readonly .q{display:block;font-size:14px;color:#555}
+.readonly output{display:block;margin-top:4px;font-size:18px;font-weight:600;color:#168bdd}
+.readonly .hint{margin:6px 0 0}
+
+/* 未查 */
+.badge-toggle{position:relative;display:inline-flex;min-width:68px;height:30px;align-items:center;justify-content:center;padding:0 12px;margin:0 0 18px;border:1px solid #168bdd;border-radius:4px;background:#fff;color:#168bdd;font-size:13px}
+.badge-toggle input{position:absolute;opacity:0;width:0;height:0;margin:0}
+.badge-toggle.is-checked{background:#168bdd;color:#fff}
+.not-checked-tip{margin:-8px 0 18px;font-size:13px;color:#7a818b}
+
+/* 滑动评分 */
+.range{width:100%;margin:6px 0;accent-color:#168bdd}
+.range.untouched{opacity:.55}
+.ticks{display:flex;justify-content:space-between;font-size:13px;color:#555}
+.range-value{margin-top:8px;font-size:14px;color:#555}
+.range-value output{color:#168bdd;font-weight:600;font-size:16px}
+
+/* 上传 */
+.upload{margin:0 0 22px}
+.upload .q{display:block;font-size:15px;font-weight:500;margin-bottom:6px}
+.upload-tip{margin:0 0 10px;color:#7a818b;font-size:13px;line-height:1.6}
+.upload-box{position:relative;width:190px;height:120px;border-radius:8px;background:#eee;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#78909c;font-size:13px}
+.upload-box b{font-size:26px;font-weight:300;line-height:1}
+.upload-box input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.preview{margin-top:10px;width:190px}
+.preview img{display:block;width:100%;max-height:160px;object-fit:contain;border-radius:6px;border:1px solid #eceef1}
+.upload .error{margin:8px 0 0;color:#d93025;font-size:13px}
+
+/* 多条记录 */
+.record{margin:0 0 16px;padding:14px 12px 2px;border-radius:10px;background:#f5f6f7}
+.record-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.record-head h2{margin:0;font-size:16px;font-weight:600}
+.record-del{border:0;background:none;padding:4px 2px;color:#d93025;font-size:13px}
+.record .control{background:#fff}
+.add-record{display:block;width:100%;min-height:44px;margin:0 0 8px;border:1px dashed #168bdd;border-radius:6px;background:#fff;color:#168bdd}
+
+/* 目录页 */
+.menu{list-style:none;padding:0;margin:0}
+.menu li{border-bottom:1px solid #eceef1}
+.menu a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:66px;padding:12px 4px;color:#222;text-decoration:none;font-size:15px;line-height:1.45}
+.menu a:active{background:#f7f8fa}
+.menu-text{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0}
+.menu .chev{flex:none;font-size:26px;color:#9aa0a8;line-height:1}
+.menu .status{font-style:normal;font-size:12px;line-height:1;padding:5px 8px;border-radius:10px;background:#f2f4f8;color:#8a93a3}
+.menu .status.doing{background:#fff4e5;color:#b26a00}
+.menu .status.done{background:#e7f6ec;color:#1e8e3e;font-weight:600}
+
+/* 底部按钮 */
+.bottom-action{padding-top:18px}
+.primary{width:100%;min-height:46px;border:0;border-radius:4px;background:#168bdd;color:#fff}
+.primary:active{filter:brightness(.96)}
+
+.toast{position:fixed;left:50%;bottom:calc(74px + env(safe-area-inset-bottom));transform:translate(-50%,12px);background:#111827;color:#fff;font-size:12px;padding:9px 13px;border-radius:8px;opacity:0;transition:.2s;pointer-events:none;white-space:nowrap;z-index:50}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:360px){.page{padding-left:12px;padding-right:12px}.choices.inline{column-gap:22px}.value .control{width:128px}}

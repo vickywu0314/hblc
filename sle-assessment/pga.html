@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>医生对疾病的综合评估（PGA）</title>
+<link rel="stylesheet" href="../css/form.css">
+</head>
+<body data-page="p13">
+<!-- App WebView 页面：不设置 H5 顶部导航，由原生 App 统一提供。
+     对应原型 P13「医生对疾病的综合评估(PGA)」，字段 ID 见 docs/prototype/screens.json（name 为字段 ID 把 - 换成 _）。 -->
+<main class="page">
+  <section class="progress-block"><div class="progress"><span id="progressBar"></span></div><p id="progressText">已完成0%</p></section>
+  <form id="pageForm" autocomplete="off" novalidate>
+    <section class="form-section">
+      <fieldset class="question" data-label="是否需要再次评估"><legend>是否需要再次评估</legend><div class="choices inline"><label><input type="radio" name="p13_f001" value="是">是</label><label><input type="radio" name="p13_f001" value="否">否</label></div></fieldset>
+      <label class="field" data-label="评估日期"><span class="q">评估日期</span><input class="control" type="date" name="p13_f002"></label>
+      <div class="field" data-label="你对你的病人目前的疾病活动如何评价？"><span class="q">你对你的病人目前的疾病活动如何评价？</span><input class="range untouched" type="range" name="p13_f003" min="0" max="3" step="1" value="0"><div class="ticks"><span>0 无</span><span>1 轻度</span><span>2 中度</span><span>3 重度</span></div><p class="range-value">当前评分：<output data-for="p13_f003">未评分</output></p></div>
+    </section>
+    <div class="bottom-action"><button class="primary" type="button" id="saveBtn" data-next="index.html">保存</button></div>
+  </form>
+</main>
+<div class="toast" id="toast"></div>
+<script src="../js/sle-store.js"></script><script src="../js/sle-form.js"></script>
+</body>
+</html>

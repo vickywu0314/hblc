@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>检验 · 妊娠试验</title>
+<link rel="stylesheet" href="../css/form.css">
+</head>
+<body data-page="p51">
+<!-- App WebView 页面：不设置 H5 顶部导航，由原生 App 统一提供。
+     对应原型 P51「妊娠试验」，字段 ID 见 docs/prototype/screens.json（name 为字段 ID 把 - 换成 _）。 -->
+<main class="page">
+  <section class="progress-block"><div class="progress"><span id="progressBar"></span></div><p id="progressText">已完成0%</p></section>
+  <p class="page-step">第 13 / 13 页</p>
+  <form id="pageForm" autocomplete="off" novalidate>
+    <label class="badge-toggle"><input type="checkbox" id="notChecked">未查</label>
+    <p class="not-checked-tip" id="notCheckedTip" hidden>已标记为未查，本页其余项目无需填写。</p>
+    <section class="form-section">
+      <label class="field" data-label="样本采集日期"><span class="q">样本采集日期</span><input class="control" type="date" name="p51_f001"></label>
+      <fieldset class="question" data-label="试验类型"><legend>试验类型</legend><div class="choices"><label><input type="checkbox" name="p51_f002" value="尿妊娠，妊娠试验结果">尿妊娠，妊娠试验结果</label><label><input type="checkbox" name="p51_f002" value="血妊娠（人绒毛膜促性腺激素，HCG）">血妊娠（人绒毛膜促性腺激素，HCG）</label><label><input type="checkbox" name="p51_f002" value="不适用">不适用</label></div></fieldset>
+      <fieldset class="question" data-label="尿妊娠试验结果" data-show-when="p51_f002=尿妊娠，妊娠试验结果"><legend>尿妊娠试验结果</legend><div class="choices inline"><label><input type="radio" name="p51_f003" value="阴性">阴性</label><label><input type="radio" name="p51_f003" value="阳性">阳性</label></div></fieldset>
+      <div class="field" data-label="血妊娠检查值" data-show-when="p51_f002=血妊娠（人绒毛膜促性腺激素，HCG）"><span class="q">血妊娠检查值</span><div class="value"><input class="control" type="number" step="any" inputmode="decimal" name="p51_f004" aria-label="血妊娠检查值" data-unit="mIU/mL"><span class="unit">mIU/mL</span></div></div>
+      <fieldset class="question" data-label="血妊娠试验结果" data-show-when="p51_f002=血妊娠（人绒毛膜促性腺激素，HCG）"><legend>血妊娠试验结果</legend><div class="choices inline"><label><input type="radio" name="p51_f005" value="阴性">阴性</label><label><input type="radio" name="p51_f005" value="阳性">阳性</label></div></fieldset>
+    </section>
+    <div class="bottom-action"><button class="primary" type="button" id="saveBtn" data-next="../patient-detail.html">保存</button></div>
+  </form>
+</main>
+<div class="toast" id="toast"></div>
+<script src="../js/sle-store.js"></script><script src="../js/sle-form.js"></script>
+</body>
+</html>

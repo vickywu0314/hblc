@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>SLE疾病综合评估</title>
+<link rel="stylesheet" href="../css/form.css">
+</head>
+<body data-page="p10">
+<!-- App WebView 页面：不设置 H5 顶部导航，由原生 App 统一提供。
+     对应原型 P10「SLE疾病综合评估」，字段 ID 见 docs/prototype/screens.json（name 为字段 ID 把 - 换成 _）。 -->
+<main class="page">
+  <section class="progress-block"><div class="progress"><span id="progressBar"></span></div><p id="progressText">已完成0%</p></section>
+  <nav aria-label="SLE疾病综合评估"><ul class="menu">
+    <li><a href="sledai-2k.html" data-pages="p11"><span class="menu-text">SLE疾病活动性指数2000（SLEDAI-2K）<em class="status">未填写</em></span><span class="chev" aria-hidden="true">›</span></a></li>
+    <li><a href="sle-das.html" data-pages="p12"><span class="menu-text">SLE-DAS<em class="status">未填写</em></span><span class="chev" aria-hidden="true">›</span></a></li>
+    <li><a href="pga.html" data-pages="p13"><span class="menu-text">医生对疾病的综合评估(PGA)<em class="status">未填写</em></span><span class="chev" aria-hidden="true">›</span></a></li>
+    <li><a href="tcm-syndrome-score.html" data-pages="p14"><span class="menu-text">中医证候积分<em class="status">未填写</em></span><span class="chev" aria-hidden="true">›</span></a></li>
+    <li><a href="sdi.html" data-pages="p15"><span class="menu-text">SLE患者损伤指数（SDI）<em class="status">未填写</em></span><span class="chev" aria-hidden="true">›</span></a></li>
+    <li><a href="sf36-1.html" data-pages="p16,p17,p18,p19,p20,p21,p22,p23,p24"><span class="menu-text">SF-36量表<em class="status">未填写</em></span><span class="chev" aria-hidden="true">›</span></a></li>
+    <li><a href="lupusqol.html" data-pages="p25"><span class="menu-text">红斑狼疮病人生活质量问卷（LupusQoL）<em class="status">未填写</em></span><span class="chev" aria-hidden="true">›</span></a></li>
+  </ul></nav>
+  <div class="bottom-action"><button class="primary" type="button" id="saveBtn" data-next="../patient-detail.html">保存并返回</button></div>
+</main>
+<script src="../js/sle-store.js"></script><script src="../js/sle-menu.js"></script>
+</body>
+</html>
