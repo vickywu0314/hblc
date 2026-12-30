@@ -86,7 +86,7 @@
   function getWorker() {
     if (!workerPromise) {
       workerPromise = loadScript(BASE + 'tesseract.min.js').then(function () {
-        return Tesseract.createWorker(['chi_sim', 'eng'], 1, {
+        return Tesseract.createWorker('chi_sim', 1, {
           workerPath: BASE + 'worker.min.js', corePath: BASE, langPath: BASE, workerBlobURL: false,
           logger: function (m) { if (onProgress) onProgress(m); }
         });
@@ -170,7 +170,8 @@
     return '<div class="ocr-row"><span class="n">' + esc(name) + '</span><input class="v" value="' + esc(r.value) + '" aria-label="' + esc(name) + '识别结果">' +
       '<span class="u">' + esc(r.unit || '—') + '</span><select class="f" aria-label="' + esc(name) + '匹配字段">' + options + '</select>' +
       '<select class="s" aria-label="' + esc(name) + '异常状态">' + status + '</select>' +
-      (r.issues.length ? '<span class="why">' + esc(r.issues.join('；')) + '，请核对' + (target === '' ? '后选择匹配字段' : '') + '</span>' : '') + '</div>';
+      (r.issues.length ? '<span class="why">' + esc(r.issues.join('；')) + '，请核对' + (target === '' ? '后选择匹配字段' : '') + '</span>' :
+        r.unitUnread ? '<span class="why">单位没有识别出来，表单单位是 ' + esc(units[target]) + '，请对照原图核对</span>' : '') + '</div>';
   }
 
   function paint(row) {

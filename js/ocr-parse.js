@@ -71,16 +71,17 @@
     } }
   };
 
+  /* 含常见误读：μmol → hmol / pmol，g/L → 9/L（这些检验页本身没有 pmol/L 的项目） */
   var UNITS = [
     ['10^9/L', /[x*]?\s*10\s*[\^~*°'"`-]\s*9\s*\/\s*[L1l]|[x*]\s*109\s*\/\s*[Ll]|\b109\s*\/\s*[Ll]/i],
     ['10^12/L', /[x*]?\s*10\s*[\^~*°'"`-]\s*12\s*\/\s*[L1l]|[x*]\s*1012\s*\/\s*[Ll]|\b1012\s*\/\s*[Ll]/i],
     ['mg/24h', /\bmg\s*\/\s*24\s*(?:h|小时)/i], ['g/24h', /\bg\s*\/\s*24\s*(?:h|小时)/i],
     ['mg/L FEU', /\bmg\s*\/\s*L\s*\(?FEU\)?/i], ['ug/mL FEU', /[uμµ]g\s*\/\s*mL\s*\(?FEU\)?/i],
-    ['mmol/L', /\bmmol\s*\/\s*L/i], ['umol/L', /[uμµ]mol\s*\/\s*L/i],
+    ['mmol/L', /\bmmol\s*\/\s*L/i], ['umol/L', /(?:^|[^a-z])[uμµhp]mol\s*\/\s*L/i],
     ['mg/dL', /\bmg\s*\/\s*dL/i], ['g/dL', /\bg\s*\/\s*dL/i],
     ['mg/L', /\bmg\s*\/\s*L/i], ['ug/L', /[uμµ]g\s*\/\s*L/i],
     ['ng/mL', /\bng\s*\/\s*mL/i], ['ug/mL', /[uμµ]g\s*\/\s*mL/i],
-    ['mg/g', /\bmg\s*\/\s*g/i], ['g/L', /(?:^|[^a-z])g\s*\/\s*L/i],
+    ['mg/g', /\bmg\s*\/\s*g/i], ['g/L', /(?:^|[^a-z])g\s*\/\s*L|(?:^|\s)[9aq]\s*\/\s*L/i],
     ['U/L', /\bI?U\s*\/\s*L/i], ['mm/h', /\bmm\s*\/\s*(?:1?h|小时)/i],
     ['个/uL', /(?:个|^|\s)\/\s*[uμµ]L/i], ['L/L', /\bL\s*\/\s*L/i],
     ['s', /(?:^|\s)(?:s|sec|秒)(?=\s|$)/i], ['%', /%/]
@@ -133,13 +134,14 @@
       if (!q) return null;
       return { value: q[1].replace(/\s/g, ''), low: null, high: null, arrow: '', unit: '', prefix: '', nameTail: seg.slice(0, q.index) };
     }
-    var m = /([<>≤≥]?)\s*(\d+(?:\.\d+)?)/.exec(seg);
+    /* 结果必须是独立的数字；和字母粘在一起的（LYM% 误读成 LYM9%）不算 */
+    var m = /(^|[^A-Za-z0-9.<>≤≥])([<>≤≥]?)\s*(\d+(?:\.\d+)?)(?![A-Za-z0-9.%])/.exec(seg);
     if (!m) return null;
     var tail = seg.slice(m.index + m[0].length);
     /* 第一个数字其实是参考范围的下限：结果没有识别出来 */
     if (/^\s*-{1,2}\s*\d/.test(tail)) return null;
     var t = readTail(tail);
-    t.value = m[2]; t.prefix = m[1]; t.nameTail = seg.slice(0, m.index);
+    t.value = m[3]; t.prefix = m[2]; t.nameTail = seg.slice(0, m.index);
     return t;
   }
 
@@ -174,15 +176,19 @@
         var around = before + text.slice(h.start, h.end) + (got ? got.nameTail : seg.slice(0, 10));
         if (h.f.not && h.f.not.test(around)) return;
         used = true;
-        if (!got || found[h.label]) return;
+        if (!got) return;
         got.issues = [];
         var word = (line.words || []).filter(function (w) { return normalize(w.text).indexOf(got.value) > -1; })[0];
         if (word && word.confidence < 60) got.issues.push('识别不清晰');
         if (got.prefix) got.issues.push('结果带有 ' + got.prefix + ' 符号');
         var want = units ? units[h.label] : '';
         if (got.unit && unitKey(got.unit) !== unitKey(want)) got.issues.push(want ? '单位与表单（' + want + '）不一致' : '表单未规定单位');
+        /* 单位没认出来：仍按该字段填，但提示核对，避免 mmol 和 umol 之类混填 */
+        got.unitUnread = !got.unit && !!want;
         got.status = judge(got.value, got);
-        found[h.label] = got;
+        /* 同一指标出现多次：保留先出现的，除非它有疑点而后面的没有 */
+        var had = found[h.label];
+        if (!had || (had.issues.length && !got.issues.length)) found[h.label] = got;
       });
       if (used) return;
       /* 报告上有、本页没有对应字段的项目 */

@@ -29,7 +29,7 @@
 | `js/sle-form.js` | 表单页公共行为：回填、条件显示、未查、多条记录、进度、保存 | |
 | `js/sle-menu.js` | 目录页的状态和进度 | |
 | `js/ocr.js`、`js/ocr-parse.js`、`css/ocr.css` | 检验报告 OCR 识别填充：界面流程、文本解析（指标名称表） | |
-| `vendor/tesseract/` | 第三方识别库 Tesseract.js 6 和中英文模型（Apache-2.0），点选图片后才加载 | |
+| `vendor/tesseract/` | 第三方识别库 Tesseract.js 6 和中文模型（含字母数字）（Apache-2.0），点选图片后才加载 | |
 
 ## 检验报告 OCR
 
