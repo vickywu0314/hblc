@@ -128,7 +128,9 @@
   }
 
   /* 一段文字（指标名之后）→ 结果 */
-  function readValue(seg, isText) {
+  function readValue(seg, isText, percent) {
+    /* 单位就是 % 的字段（红细胞比容）：41.2% 连写也算独立的数字 */
+    if (percent) seg = seg.replace(/(\d)%/g, '$1 %');
     if (isText) {
       var q = /(弱阳性|阴性|阳性|[1-4]\s*\+|\+{1,4}|±|\+-)/.exec(seg);
       if (!q) return null;
@@ -171,7 +173,7 @@
         var next = null;
         for (var j = i + 1; j < hits.length; j++) if (hits[j].label !== h.label) { next = hits[j]; break; }
         var seg = text.slice(h.end, next ? next.start : text.length);
-        var got = readValue(seg, h.f.text);
+        var got = readValue(seg, h.f.text, !!units && units[h.label] === '%');
         var before = text.slice(Math.max(0, h.start - 6), h.start).split(' ').pop();
         var around = before + text.slice(h.start, h.end) + (got ? got.nameTail : seg.slice(0, 10));
         if (h.f.not && h.f.not.test(around)) return;
