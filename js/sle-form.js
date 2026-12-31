@@ -4,6 +4,7 @@
    - [data-label]                      一道题（进度与病例汇总以它为单位）
    - [data-h]                          分组标题（病例汇总里作为小标题）
    - [data-show-when="字段名=值1|值2"]  满足条件才显示；[data-hide-when] 相反
+   - [data-gate]                       系统受累总开关：选「无」时本组各项一并记为「无」并收起
    - #notChecked                       「未查」开关，勾选后本页其余项目置灰
    - #recordTpl / #records / #addRecord 多条记录（模板里的 __IDX__ 会替换为序号）
    - #saveBtn[data-next]               保存后跳转的地址 */
@@ -88,6 +89,7 @@
     namedInputs().forEach(function (el) {
       var v = values[el.name];
       if (v === undefined) return;
+      if (el.type === 'month') v = String(v).slice(0, 7); /* 旧数据可能带日 */
       if (el.type === 'radio') el.checked = el.value === v;
       else if (el.type === 'checkbox') el.checked = Array.isArray(v) ? v.indexOf(el.value) > -1 : v === el.value;
       else {
@@ -140,6 +142,33 @@
     var h = parseFloat((form.querySelector('[data-role="height"]') || {}).value);
     var w = parseFloat((form.querySelector('[data-role="weight"]') || {}).value);
     out.textContent = h > 0 && w > 0 ? (w / Math.pow(h / 100, 2)).toFixed(1) : '—';
+  }
+
+  /* ---------- 系统受累总开关 ---------- */
+  function gateItems(gate) {
+    return Array.prototype.slice.call(gate.closest('.form-section').querySelectorAll('[data-show-when] input[type=radio]'));
+  }
+
+  function applyGate(gate, value) {
+    var items = gateItems(gate);
+    if (value === '无') {
+      /* 记住原来的选择，误点「无」后改回「有」可以恢复 */
+      gate.backup = items.filter(function (el) { return el.checked; });
+      items.forEach(function (el) { el.checked = el.value === '无'; });
+    } else {
+      items.forEach(function (el) { el.checked = (gate.backup || []).indexOf(el) > -1; });
+    }
+  }
+
+  /* 加总开关之前填过的数据：按各项答案补出总开关 */
+  function inferGates() {
+    form.querySelectorAll('[data-gate]').forEach(function (gate) {
+      if (gate.querySelector('input:checked')) return;
+      var items = gateItems(gate), picked = items.filter(function (el) { return el.checked; });
+      if (!picked.length) return;
+      var allNo = picked.length === items.length / 2 && picked.every(function (el) { return el.value === '无'; });
+      gate.querySelector('input[value="' + (allNo ? '无' : '有') + '"]').checked = true;
+    });
   }
 
   function updateRanges() {
@@ -244,6 +273,8 @@
 
   form.addEventListener('input', function (e) {
     if (e.target.type === 'range') e.target.classList.remove('untouched');
+    var gate = e.target.closest('[data-gate]');
+    if (gate) applyGate(gate, e.target.value);
     refresh();
     persist(false);
   });
@@ -260,6 +291,7 @@
   }
 
   restoreValues(stored.values || {});
+  inferGates();
   if (notChecked) notChecked.checked = !!stored.notChecked;
   refresh();
 })();
