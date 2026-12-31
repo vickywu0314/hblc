@@ -64,6 +64,8 @@ input[type=date].control,input[type=month].control{max-width:260px}
 .not-checked-tip{margin:-8px 0 18px;font-size:13px;color:#7a818b}
 .title-row{display:flex;align-items:center;gap:14px;margin:8px 0 18px}
 .title-row .sec-title,.title-row .badge-toggle{margin:0}
+.title-row .sec-title{flex:1;min-width:0}
+.title-row .badge-toggle{flex:none}
 
 /* 滑动评分 */
 .range{width:100%;margin:6px 0;accent-color:#168bdd}

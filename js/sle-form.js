@@ -6,6 +6,7 @@
    - [data-show-when="字段名=值1|值2"]  满足条件才显示；[data-hide-when] 相反
    - [data-gate]                       系统受累总开关：选「无」时本组各项一并记为「无」并收起
    - #notChecked                       「未查」开关，勾选后本页其余项目置灰
+   - [data-skip]                       单项「未查」（在标题右侧）：选中后该项其余内容置灰且不保存，再点一次取消
    - #recordTpl / #records / #addRecord 多条记录（模板里的 __IDX__ 会替换为序号）
    - #saveBtn[data-next]               保存后跳转的地址 */
 (function () {
@@ -71,6 +72,7 @@
   function collectValues() {
     var values = {};
     namedInputs().forEach(function (el) {
+      if (el.closest('.is-skipped') && !el.hasAttribute('data-skip')) return;
       if (el.type === 'radio') {
         if (el.checked) values[el.name] = el.value;
       } else if (el.type === 'checkbox') {
@@ -125,9 +127,15 @@
       var tip = document.getElementById('notCheckedTip');
       if (tip) tip.hidden = !skipAll;
     }
+    form.querySelectorAll('[data-skip]').forEach(function (el) {
+      el.wasOn = el.checked;
+      el.closest('.badge-toggle').classList.toggle('is-checked', el.checked);
+      el.closest('.form-section').classList.toggle('is-skipped', el.checked);
+    });
     form.querySelectorAll('input,textarea,select').forEach(function (el) {
       if (el === notChecked) return;
-      el.disabled = !!el.closest('[hidden]') || skipAll;
+      /* 单项未查时，阴性/阳性仍可直接改选 */
+      el.disabled = !!el.closest('[hidden]') || skipAll || (el.type !== 'radio' && !!el.closest('.is-skipped'));
     });
     form.querySelectorAll('.add-record,[data-record-del]').forEach(function (el) { el.disabled = skipAll; });
     computeBmi();
@@ -180,6 +188,8 @@
 
   /* ---------- 每道题的答案（进度、病例汇总共用） ---------- */
   function answerOf(q) {
+    var skipped = q.closest('.is-skipped');
+    if (skipped) return skipped.querySelector('[data-label]') === q ? '未查' : '';
     var typed = [], chosen = [];
     q.querySelectorAll('input,textarea,select').forEach(function (el) {
       if (el.disabled || el.type === 'file') return;
@@ -195,6 +205,8 @@
 
   function activeQuestions() {
     return Array.prototype.filter.call(form.querySelectorAll('[data-label]'), function (q) {
+      var skipped = q.closest('.is-skipped');
+      if (skipped && skipped.querySelector('[data-label]') !== q) return false;
       return !q.closest('[hidden]') && !q.hasAttribute('data-auto') && !q.hasAttribute('data-upload');
     });
   }
@@ -279,6 +291,13 @@
     persist(false);
   });
   form.addEventListener('change', function () { refresh(); persist(false); });
+  form.addEventListener('click', function (e) {
+    var el = e.target;
+    if (!el.hasAttribute('data-skip') || !el.wasOn) return;
+    el.checked = false;
+    refresh();
+    persist(false);
+  });
   form.addEventListener('submit', function (e) { e.preventDefault(); });
 
   if (saveBtn) {

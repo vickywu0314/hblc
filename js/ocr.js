@@ -252,9 +252,50 @@
 
   /* ---------- 入口 ---------- */
   document.body.classList.add('has-ocr');
-  var fab = make('<button type="button" class="ocr-fab">' + SCAN + 'OCR识别填充</button>');
-  fab.addEventListener('click', function () { openSheet(); });
+  /* 圆形悬浮按钮：点一下打开面板；按住可拖动，松手贴到左右边缘，位置在各检验页之间保持 */
+  var fab = make('<button type="button" class="ocr-fab" aria-label="OCR识别填充">' + SCAN + '<span>OCR</span></button>');
+  var FAB_KEY = 'sle:ocrFab', GAP = 10, drag = null, dragged = false, spot = null;
+  function place(x, y) {
+    var maxX = document.documentElement.clientWidth - fab.offsetWidth - GAP, maxY = window.innerHeight - fab.offsetHeight - GAP;
+    fab.style.left = Math.max(GAP, Math.min(maxX, x)) + 'px';
+    fab.style.top = Math.max(GAP, Math.min(maxY, y)) + 'px';
+    fab.style.right = fab.style.bottom = 'auto';
+  }
+  function dock() { if (spot) place(spot.left ? 0 : 1e5, spot.y * window.innerHeight); }
+  fab.addEventListener('pointerdown', function (e) {
+    var r = fab.getBoundingClientRect();
+    drag = { x: e.clientX, y: e.clientY, left: r.left, top: r.top };
+    dragged = false;
+    fab.setPointerCapture(e.pointerId);
+  });
+  fab.addEventListener('pointermove', function (e) {
+    if (!drag) return;
+    var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!dragged && Math.abs(dx) + Math.abs(dy) < 8) return;
+    dragged = true;
+    fab.classList.add('dragging');
+    place(drag.left + dx, drag.top + dy);
+  });
+  function drop() {
+    if (!drag) return;
+    drag = null;
+    fab.classList.remove('dragging');
+    if (!dragged) return;
+    var r = fab.getBoundingClientRect();
+    spot = { left: r.left + r.width / 2 < document.documentElement.clientWidth / 2, y: r.top / window.innerHeight };
+    try { sessionStorage.setItem(FAB_KEY, JSON.stringify(spot)); } catch (e) { /* 存不了就只在本页生效 */ }
+    dock();
+  }
+  fab.addEventListener('pointerup', drop);
+  fab.addEventListener('pointercancel', drop);
+  fab.addEventListener('click', function () {
+    if (dragged) { dragged = false; return; }
+    openSheet();
+  });
   document.body.appendChild(fab);
+  try { spot = JSON.parse(sessionStorage.getItem(FAB_KEY)); } catch (e) { spot = null; }
+  dock();
+  window.addEventListener('resize', dock);
 
   if (new URLSearchParams(location.search).get('ocr') === '1') {
     history.replaceState(null, '', location.pathname);
