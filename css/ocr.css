@@ -63,3 +63,7 @@ body.ocr-open{overflow:hidden}
 .ocr-row select{appearance:none;-webkit-appearance:none;padding:2px 12px 2px 5px;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(-45deg,transparent 50%,currentColor 50%);background-size:4px 4px;background-position:right 7px center,right 3px center;background-repeat:no-repeat}
 .ocr-row select.s{background-image:none;padding:2px 4px}
 .ocr-row{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,.95fr) minmax(0,1.6fr) minmax(0,1.1fr)}
+.ocr-row .n small{display:block;margin-top:2px;font-size:10px;font-weight:400;color:#7a818b}
+/* 范围整体换行，避免 1.52 被拆成两行看错 */
+.ocr-row .n b{display:inline-block;font-weight:400}
+.ocr-yes{display:inline-block;min-height:30px;margin:4px 0 0 8px;padding:0 12px;border:1px solid #0f766e;border-radius:15px;background:#fff;color:#0f766e;font-size:12px;font-weight:600}

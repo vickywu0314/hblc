@@ -1,6 +1,6 @@
 import { cp, mkdir, readdir, rm } from 'node:fs/promises';
-// 把根目录的静态页面和资源复制到 dist/，用于部署；不发布依赖、配置和 docs。
-const skip = new Set(['dist', 'node_modules', 'docs', 'scripts']);
+// 把根目录的静态页面和资源复制到 dist/，用于部署；不发布依赖、配置、docs 和服务端代码。
+const skip = new Set(['dist', 'node_modules', 'docs', 'scripts', 'server']);
 await rm('dist', { recursive: true, force: true });
 await mkdir('dist', { recursive: true });
 for (const entry of await readdir('.', { withFileTypes: true })) {

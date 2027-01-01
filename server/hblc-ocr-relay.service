@@ -1,0 +1,19 @@
+[Unit]
+Description=HBLC H5 OCR relay (keeps the OCR key on the server)
+After=network-online.target ocr-service.service
+Wants=network-online.target
+
+[Service]
+DynamicUser=yes
+EnvironmentFile=/etc/hblc-ocr-relay.env
+ExecStart=/usr/bin/node /opt/hblc-ocr-relay/ocr-relay.mjs
+Restart=on-failure
+RestartSec=5
+MemoryMax=300M
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

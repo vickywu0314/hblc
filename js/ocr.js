@@ -1,13 +1,13 @@
-/* 检验页 OCR 识别填充：拍照/选图 → 手机本地识别 → 人工核对 → 填入表单。
-   图片只在浏览器里处理，不上传；识别库在 vendor/tesseract/，点选图片后才加载。
-   只支持「数值 + 结果性质」的检验页（字段名称表见 ocr-parse.js）。 */
+/* 检验页 OCR 识别填充：拍照/选图 → 服务器识别 → 人工核对 → 填入表单。
+   照片先在手机上缩小，再传给中转服务（server/ocr-relay.mjs），由它调用 OCR 接口；密钥只在服务器上。
+   只支持「数值 + 结果性质」的检验页（字段对应表见 ocr-parse.js）。 */
 (function () {
   var pid = document.body.dataset.page;
   var page = window.OcrParse && OcrParse.PAGES[pid];
   var form = document.getElementById('pageForm');
   if (!page || !form) return;
 
-  var BASE = new URL('../vendor/tesseract/', location.href).href;
+  var API = '/h5-ocr/recognize';
   var SCAN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></svg>';
   var CAMERA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg>';
 
@@ -18,7 +18,7 @@
   var units = {};
   items.forEach(function (it) { units[it.label] = it.unit; });
 
-  var mask = null, review = null, zoom = null, imageUrl = '', job = 0, workerPromise = null, onProgress = null;
+  var mask = null, review = null, zoom = null, imageUrl = '', job = 0, request = null;
 
   function make(html) {
     var box = document.createElement('div');
@@ -34,6 +34,7 @@
   }
   function tearDown() {
     job++;
+    if (request) { request.abort(); request = null; }
     [mask, review, zoom].forEach(function (el) { if (el) el.remove(); });
     mask = review = zoom = null;
     if (imageUrl) URL.revokeObjectURL(imageUrl);
@@ -55,7 +56,7 @@
     mask.querySelector('.ocr-content').innerHTML =
       (errorHtml ? '<p class="ocr-error">' + errorHtml + '</p>' : '') +
       '<div class="ocr-drop">' + CAMERA + '<span>拍照或上传报告</span><input type="file" accept="image/*" aria-label="拍照或上传报告"></div>' +
-      '<p class="ocr-tip">当前识别：' + esc(page.name) + '。请把报告放平、拍清楚，尽量只拍表格部分</p>' +
+      '<p class="ocr-tip">当前识别：' + esc(page.name) + '。请把报告放平、拍清楚，尽量只拍表格部分，不要拍到姓名等个人信息。照片会发送到识别服务（百度智能云）</p>' +
       '<div class="ocr-actions"><span class="ocr-btn solid">拍照<input type="file" accept="image/*" capture="environment" aria-label="拍照"></span>' +
       '<span class="ocr-btn">从相册选择<input type="file" accept="image/*" aria-label="从相册选择"></span></div>';
     mask.addEventListener('click', function (e) { if (e.target === mask) close(); });
@@ -73,59 +74,53 @@
   }
 
   /* ---------- 识别 ---------- */
-  function loadScript(src) {
-    return new Promise(function (resolve, reject) {
-      if (window.Tesseract) return resolve();
-      var s = document.createElement('script');
-      s.src = src; s.onload = resolve;
-      s.onerror = function () { s.remove(); reject(new Error('load')); };
-      document.head.appendChild(s);
-    });
-  }
+  var ERRORS = {
+    INVALID_IMAGE: '这张图片无法识别，请换一张更清晰的照片。',
+    IMAGE_TOO_LARGE: '图片太大，请重新拍一张。',
+    NO_CONTENT_RECOGNIZED: '没有识别到检验项目，请把报告放平、拍清楚后再试。',
+    OCR_BUSY: '识别的人有点多，请等几秒再试。',
+    TOO_MANY_REQUESTS: '识别太频繁了，请过一分钟再试。',
+    OCR_QUOTA_EXCEEDED: '今天的识别次数已用完，请先手动填写。',
+    TIMEOUT: '识别超时，请检查网络后再试。',
+    NETWORK: '网络连接失败，请检查网络后再试。'
+  };
 
-  function getWorker() {
-    if (!workerPromise) {
-      workerPromise = loadScript(BASE + 'tesseract.min.js').then(function () {
-        return Tesseract.createWorker('chi_sim', 1, {
-          workerPath: BASE + 'worker.min.js', corePath: BASE, langPath: BASE, workerBlobURL: false,
-          logger: function (m) { if (onProgress) onProgress(m); }
-        });
-      }).then(function (w) {
-        return w.setParameters({ tessedit_pageseg_mode: '6', preserve_interword_spaces: '1' }).then(function () { return w; });
-      });
-      workerPromise.catch(function () { workerPromise = null; });
-    }
-    return workerPromise;
-  }
-
-  /* 统一尺寸并转灰度：字太小识别不准，图太大手机内存吃不消 */
-  function toCanvas(url) {
+  /* 缩小后重新存成 jpg：上传快，也去掉照片里的拍摄地点等附加信息 */
+  function shrink(url) {
     return new Promise(function (resolve, reject) {
       var img = new Image();
-      img.onerror = function () { reject(new Error('image')); };
+      img.onerror = function () { reject(new Error('IMAGE')); };
       img.onload = function () {
-        var long = Math.max(img.naturalWidth, img.naturalHeight), scale = Math.min(2000 / long, 2);
+        var scale = Math.min(1, 2800 / Math.max(img.naturalWidth, img.naturalHeight));
         var c = document.createElement('canvas');
         c.width = Math.round(img.naturalWidth * scale); c.height = Math.round(img.naturalHeight * scale);
         var g = c.getContext('2d');
         g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
         g.imageSmoothingQuality = 'high';
         g.drawImage(img, 0, 0, c.width, c.height);
-        var d = g.getImageData(0, 0, c.width, c.height), p = d.data;
-        for (var i = 0; i < p.length; i += 4) p[i] = p[i + 1] = p[i + 2] = p[i] * 0.299 + p[i + 1] * 0.587 + p[i + 2] * 0.114;
-        g.putImageData(d, 0, 0);
-        resolve(c);
+        c.toBlob(function (blob) { if (blob) resolve(blob); else reject(new Error('IMAGE')); }, 'image/jpeg', 0.9);
       };
       img.src = url;
     });
   }
 
-  function linesOf(data) {
-    var out = [];
-    (data.blocks || []).forEach(function (b) { b.paragraphs.forEach(function (p) { p.lines.forEach(function (l) {
-      out.push({ text: l.text, words: l.words.map(function (w) { return { text: w.text, confidence: w.confidence }; }) });
-    }); }); });
-    return out;
+  function upload(blob, onProgress) {
+    return new Promise(function (resolve, reject) {
+      var x = request = new XMLHttpRequest();
+      x.open('POST', API);
+      x.timeout = 120000;
+      x.setRequestHeader('Content-Type', 'image/jpeg');
+      x.upload.onprogress = function (e) { if (e.lengthComputable) onProgress(e.loaded / e.total); };
+      x.onerror = function () { reject(new Error('NETWORK')); };
+      x.ontimeout = function () { reject(new Error('TIMEOUT')); };
+      x.onload = function () {
+        var body = null;
+        try { body = JSON.parse(x.responseText); } catch (e) { /* 网关错误页不是 JSON */ }
+        if (body && body.code === 'OK' && body.data) resolve(body.data);
+        else reject(new Error((body && body.code) || (x.status === 413 ? 'IMAGE_TOO_LARGE' : 'SERVER')));
+      };
+      x.send(blob);
+    });
   }
 
   function start(file) {
@@ -133,45 +128,47 @@
     if (imageUrl) URL.revokeObjectURL(imageUrl);
     imageUrl = URL.createObjectURL(file);
     showBusy();
-    onProgress = function (m) {
+    function step(text, pct) {
       if (mine !== job || !mask) return;
-      var reading = m.status === 'recognizing text';
-      var step = mask.querySelector('.ocr-step'), bar = mask.querySelector('.ocr-bar i');
-      if (!step) return;
-      step.textContent = reading ? '正在识别 ' + Math.round(m.progress * 100) + '%' : '首次使用需要加载识别组件，请稍候…';
-      bar.style.width = (reading ? 30 + m.progress * 70 : 15) + '%';
-    };
-    var lines;
-    toCanvas(imageUrl).then(function (canvas) {
-      return getWorker().then(function (w) { return w.recognize(canvas, {}, { text: true, blocks: true }); });
-    }).then(function (res) {
+      mask.querySelector('.ocr-step').textContent = text;
+      mask.querySelector('.ocr-bar i').style.width = pct + '%';
+    }
+    shrink(imageUrl).then(function (blob) {
+      if (mine !== job) return null;
+      step('正在上传…', 5);
+      return upload(blob, function (p) {
+        if (p < 1) step('正在上传 ' + Math.round(p * 100) + '%', 5 + p * 45);
+        else step('正在识别，一般需要几秒…', 75);
+      });
+    }).then(function (data) {
       if (mine !== job) return;
-      lines = linesOf(res.data);
-      var result = OcrParse.parse(lines, pid, units);
+      request = null;
+      var result = OcrParse.fromApi(data, pid, units);
       if (Object.keys(result.found).length) return openReview(result);
-      var guess = OcrParse.guessPage(lines);
+      var guess = OcrParse.guessPage(data);
       openSheet(guess && guess.pid !== pid
         ? '没有识别到「' + esc(page.name) + '」的指标，这张报告更像「' + esc(guess.name) + '」。<a href="' + guess.href + '?ocr=1">去「' + esc(guess.name) + '」页识别</a>'
         : '没有识别到「' + esc(page.name) + '」的指标，请换一张更清晰、更平整的照片，或直接手动填写。');
     }).catch(function (err) {
       if (mine !== job) return;
-      openSheet(err && err.message === 'image' ? '这张图片打不开，请换成 jpg 或 png 格式的图片。' : '识别组件加载或运行失败，请检查网络后重试，或直接手动填写。');
+      request = null;
+      openSheet(err.message === 'IMAGE' ? '这张图片打不开，请换成 jpg 或 png 格式的图片。' : ERRORS[err.message] || '识别服务暂时不可用，请稍后再试，或直接手动填写。');
     });
   }
 
   /* ---------- 核对 ---------- */
-  function rowHtml(name, r, target) {
+  function rowHtml(name, r, target, suggest) {
     var options = '<option value="">' + (target === null ? '不填充' : '待人工确认') + '</option>' + items.map(function (it) {
       return '<option' + (it.label === target ? ' selected' : '') + '>' + esc(it.label) + '</option>';
     }).join('');
     var status = '<option value="">' + (r.value ? '待确认' : '未识别') + '</option>' + ['正常', '异常', '异常但无意义'].map(function (s) {
       return '<option' + (s === r.status ? ' selected' : '') + '>' + s + '</option>';
     }).join('');
-    return '<div class="ocr-row"><span class="n">' + esc(name) + '</span><input class="v" value="' + esc(r.value) + '" aria-label="' + esc(name) + '识别结果">' +
+    return '<div class="ocr-row"><span class="n">' + esc(name) + (r.rawRange ? '<small>参考 <b>' + esc(r.rawRange) + '</b></small>' : '') + '</span><input class="v" value="' + esc(r.value) + '" aria-label="' + esc(name) + '识别结果">' +
       '<span class="u">' + esc(r.unit || '—') + '</span><select class="f" aria-label="' + esc(name) + '匹配字段">' + options + '</select>' +
       '<select class="s" aria-label="' + esc(name) + '异常状态">' + status + '</select>' +
-      (r.issues.length ? '<span class="why">' + esc(r.issues.join('；')) + '，请核对' + (target === '' ? '后选择匹配字段' : '') + '</span>' :
-        r.unitUnread ? '<span class="why">单位没有识别出来，表单单位是 ' + esc(units[target]) + '，请对照原图核对</span>' : '') + '</div>';
+      (r.issues.length || r.note ? '<span class="why">' + esc(r.issues.concat(r.note || []).join('；')) +
+        (r.issues.length && r.value && suggest ? '<button type="button" class="ocr-yes" data-label="' + esc(suggest) + '">核对无误，填入</button>' : '') + '</span>' : '') + '</div>';
   }
 
   function paint(row) {
@@ -182,12 +179,12 @@
 
   function openReview(result) {
     if (mask) { mask.remove(); mask = null; }
-    var empty = { value: '', unit: '', status: '', issues: [], low: null, high: null, arrow: '' };
+    var empty = { value: '', unit: '', status: '', issues: [], low: null, high: null, note: '' };
     var data = [], main = '', extra = '';
     items.forEach(function (it) {
       var r = result.found[it.label] || empty;
       data.push(r);
-      main += rowHtml(it.label, r, r.issues.length ? '' : it.label);
+      main += rowHtml(it.label, r, r.issues.length ? '' : it.label, it.label);
     });
     result.extras.forEach(function (r) { data.push(r); extra += rowHtml(r.name, r, null); });
     var got = Object.keys(result.found).length, all = got === items.length;
@@ -196,7 +193,7 @@
       '<div class="ocr-body"><div class="ocr-report"><button type="button" class="ocr-thumb" aria-label="查看原图"><img alt="检验报告"></button><div class="ocr-info"><h3>' + esc(page.name) + '检验报告</h3><label>检查日期<input type="date" class="ocr-date"></label><button type="button" class="ocr-again">' + SCAN + '重新识别</button></div></div>' +
       '<div class="ocr-card"><p>请对照原图核对识别结果，必要时进行修改</p><div class="ocr-row th"><span>指标名称</span><span>识别结果</span><span>单位</span><span>匹配字段</span><span>异常状态</span></div>' + main +
       (extra ? '<details class="ocr-extra"><summary>报告上的其他项目（' + result.extras.length + '），默认不填充</summary>' + extra + '</details>' : '') + '</div>' +
-      '<p class="ocr-note">图片和数据仅在本机处理，不会上传<br>异常状态按报告上的参考范围判断，没识别到范围的请手动选择</p></div>' +
+      '<p class="ocr-note">照片仅用于本次识别，本站不保存<br>异常状态按报告上的参考范围或标志判断，请对照原图核对参考范围</p></div>' +
       '<div class="ocr-foot"><div class="ocr-actions"><button type="button" class="ocr-btn cancel">取消</button><button type="button" class="ocr-btn solid confirm">确认填充</button></div></div></div>');
     review.querySelector('.ocr-thumb img').src = imageUrl;
     review.querySelector('.ocr-date').value = result.date;
@@ -208,6 +205,12 @@
         paint(row);
       });
       row.addEventListener('change', function () { paint(row); });
+      var yes = row.querySelector('.ocr-yes');
+      if (yes) yes.addEventListener('click', function () {
+        row.querySelector('.f').value = yes.dataset.label;
+        yes.remove();
+        paint(row);
+      });
     });
     review.querySelector('.ocr-thumb').addEventListener('click', function () {
       zoom = make('<div class="ocr-zoom"><img alt="检验报告原图，点击关闭"></div>');

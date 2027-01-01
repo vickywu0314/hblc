@@ -28,13 +28,19 @@
 | `js/sle-store.js` | 本地数据层和模块配置，接后端时改这里 | |
 | `js/sle-form.js` | 表单页公共行为：回填、条件显示、未查、多条记录、进度、保存 | |
 | `js/sle-menu.js` | 目录页的状态和进度 | |
-| `js/ocr.js`、`js/ocr-parse.js`、`css/ocr.css` | 检验报告 OCR 识别填充：界面流程、文本解析（指标名称表） | |
-| `vendor/tesseract/` | 第三方识别库 Tesseract.js 6 和中文模型（含字母数字）（Apache-2.0），点选图片后才加载 | |
+| `js/ocr.js`、`js/ocr-parse.js`、`css/ocr.css` | 检验报告 OCR 识别填充：界面流程、接口结果与表单字段的对应 | |
+| `server/` | OCR 中转服务及部署配置，不随静态页面发布 | |
 
 ## 检验报告 OCR
 
 入口：主页「检验」下的「去识别」，以及 8 个数值型检验页的圆形「OCR」悬浮按钮（可拖动，松手贴边）。
-图片在浏览器本地识别，不上传服务器。识别结果必须人工核对后才填入表单；单位不一致、识别不清晰的项目默认不填充。
+流程：手机缩小照片 → `POST /h5-ocr/recognize`（`server/ocr-relay.mjs`）→ OCR 接口（github `vickywu0314/ocr`）→ 百度智能云。识别结果必须人工核对后才填入表单。
+
+- 需要中转，是因为 OCR 接口的密钥只能放后端、且只接收公网图片链接。照片只在中转服务内存里保留几秒，用随机临时链接给 OCR 服务下载，结束即删；不写磁盘，不返回患者姓名等信息。
+- 只有接口判定 `MATCHED`、`needsReview=false` 且单位与表单一致的项目自动匹配；其余显示原因，点「核对无误，填入」才填。补体、前白蛋白、PT/APTT/INR、尿蛋白等接口字典没有收录，每次都要确认，收录后在 `js/ocr-parse.js` 的 `CODES` 加编码即可。
+- 防刷：校验来源、每 IP 每分钟 20 次、每天共 500 次。页面没有登录，正式上线前要加登录校验。
+- 部署：`ocr-relay.mjs` 放 `/opt/hblc-ocr-relay/`，`hblc-ocr-relay.service` 放 `/etc/systemd/system/`，`nginx-location.conf` 加进站点配置；密钥写在服务器的 `/etc/hblc-ocr-relay.env`（`OCR_API_KEY`、`OCR_APP_ID`、`PUBLIC_BASE`、`PORT`），不要提交到仓库。
+
 「正常 / 异常」只按报告上印的参考范围或升降箭头判断，代码里没有内置参考范围。抗体、淋巴细胞、结核、梅毒、妊娠试验页暂不支持。
 
 表单页里每个控件的 `name` 是原型字段 ID 把 `-` 换成 `_`（例如 `p05_f003`），可以在 `docs/prototype/screens.json` 里查到对应的字段。

@@ -1,8 +1,8 @@
-/* 检验报告 OCR 文本解析（纯函数，不依赖页面）。
-   输入：识别出的文本行 + 页面 ID；输出：每个字段的结果、单位、参考范围判断、需要人工确认的原因。
-   原则：拿不准的一律交给人工确认，不猜数值、不内置参考范围（正常/异常只按报告上印的参考范围或箭头判断）。 */
+/* OCR 接口结果 → 表单字段（纯函数，不依赖页面）。接口说明：github vickywu0314/ocr 的 docs/API.md。
+   规则：只有 matchStatus=MATCHED、needsReview=false 且单位与表单一致的项目自动匹配；
+   其余给出建议字段和原因，由用户确认后才填。正常/异常只按报告上的参考范围或标志，不内置参考范围。 */
 (function (root) {
-  /* re = 指标名称；not = 名称前后出现这些字就不是该指标（例如百分比、平均体积） */
+  /* re = 接口字典没有收录时按报告上的名称找字段；not = 名称里出现这些字就不是该指标 */
   var CELL_NOT = /百分|比率|比例|%|平均|分布|压积|比容|体积|幼稚|酯酶|管型/;
   var PAGES = {
     p39: { name: '血常规', href: 'blood-routine.html', fields: {
@@ -71,167 +71,118 @@
     } }
   };
 
-  /* 含常见误读：μmol → hmol / pmol，g/L → 9/L（这些检验页本身没有 pmol/L 的项目） */
-  var UNITS = [
-    ['10^9/L', /[x*]?\s*10\s*[\^~*°'"`-]\s*9\s*\/\s*[L1l]|[x*]\s*109\s*\/\s*[Ll]|\b109\s*\/\s*[Ll]/i],
-    ['10^12/L', /[x*]?\s*10\s*[\^~*°'"`-]\s*12\s*\/\s*[L1l]|[x*]\s*1012\s*\/\s*[Ll]|\b1012\s*\/\s*[Ll]/i],
-    ['mg/24h', /\bmg\s*\/\s*24\s*(?:h|小时)/i], ['g/24h', /\bg\s*\/\s*24\s*(?:h|小时)/i],
-    ['mg/L FEU', /\bmg\s*\/\s*L\s*\(?FEU\)?/i], ['ug/mL FEU', /[uμµ]g\s*\/\s*mL\s*\(?FEU\)?/i],
-    ['mmol/L', /\bmmol\s*\/\s*L/i], ['umol/L', /(?:^|[^a-z])[uμµhp]mol\s*\/\s*L/i],
-    ['mg/dL', /\bmg\s*\/\s*dL/i], ['g/dL', /\bg\s*\/\s*dL/i],
-    ['mg/L', /\bmg\s*\/\s*L/i], ['ug/L', /[uμµ]g\s*\/\s*L/i],
-    ['ng/mL', /\bng\s*\/\s*mL/i], ['ug/mL', /[uμµ]g\s*\/\s*mL/i],
-    ['mg/g', /\bmg\s*\/\s*g/i], ['g/L', /(?:^|[^a-z])g\s*\/\s*L|(?:^|\s)[9aq]\s*\/\s*L/i],
-    ['U/L', /\bI?U\s*\/\s*L/i], ['mm/h', /\bmm\s*\/\s*(?:1?h|小时)/i],
-    ['个/uL', /(?:个|^|\s)\/\s*[uμµ]L/i], ['L/L', /\bL\s*\/\s*L/i],
-    ['s', /(?:^|\s)(?:s|sec|秒)(?=\s|$)/i], ['%', /%/]
-  ];
+  /* 接口的标准编码 → 字段 */
+  var CODES = {
+    p39: { BLD_WBC: '白细胞', BLD_NEUT_ABS: '中性粒细胞', BLD_LYMPH_ABS: '淋巴细胞', BLD_RBC: '红细胞数', BLD_HGB: '血红蛋白', BLD_PLT: '血小板', BLD_HCT: '红细胞比容' },
+    p40: { URN_RBC: '尿红细胞（定量）' },
+    p41: {},
+    p44: {},
+    p45: { BLD_ESR: 'ESR', BLD_CRP: 'CRP', BLD_HSCRP: 'CRP', BLD_IGG: 'IgG', BLD_IGA: 'IgA', BLD_IGM: 'IgM' },
+    p46: { BLD_ALT: 'ALT', BLD_AST: 'AST', BLD_ALP: 'ALP', BLD_GGT: 'GGT', BLD_ALB: 'ALB', BLD_TBIL: '总胆红素', BLD_DBIL: '直接胆红素', BLD_CREA: 'Cr', BLD_UREA: 'Urea', BLD_TP: '总蛋白', BLD_AG_RATIO: '白球比', BLD_UA: 'UA', BLD_CA: '钙', BLD_P: '磷', BLD_TC: '总胆固醇', BLD_TG: '甘油三酯', BLD_HDLC: 'HDL-C', BLD_LDLC: 'LDL-C' },
+    p47: { BLD_LDH: 'LDH', BLD_CK: 'CK', BLD_CKMB_ACT: 'CK-MB', BLD_CKMB_MASS: 'CK-MB' },
+    p48: { BLD_DDIMER: 'D-Dimer' }
+  };
+  /* 与表单项目相近但不完全相同，必须人工确认 */
+  var NEAR = { BLD_HSCRP: '报告上是超敏C反应蛋白', BLD_CKMB_MASS: '报告上是质量法 CK-MB' };
 
-  function normalize(s) {
-    return String(s).normalize('NFKC')
-      .replace(/[×✕]/g, 'x').replace(/[〜～∼–—―−]{1,2}(?=\s*\d)/g, '-').replace(/~(?=\s*\d+(?:\.\d+)?(?!\s*\/))/g, '-')
-      .replace(/([\u4e00-\u9fff])\s+(?=[\u4e00-\u9fff])/g, '$1')
-      .replace(/(\d)\s*\.\s+(?=\d)|(\d)\s+\.(?=\d)/g, '$1$2.')
-      .replace(/\s+/g, ' ').trim();
-  }
+  var REASONS = {
+    UNMATCHED: '识别服务没有收录这个项目', AMBIGUOUS: '可能对应多个项目', NAME_UNKNOWN: '项目名称不确定', CODE_CONFUSABLE: '项目代号可能认错',
+    LOW_CONFIDENCE: '识别不清晰', RESULT_EMPTY: '没有识别到结果', RESULT_UNPARSED: '结果没有识别清楚',
+    UNIT_MISSING: '单位没有识别出来', UNIT_UNKNOWN: '单位不认识', UNIT_DIFFERENT: '不是常用单位', UNIT_CONFLICT: '报告上两处单位不一致',
+    SPECIMEN_UNKNOWN: '分不清是血还是尿标本', FLAG_MISMATCH: '报告的高低标志与参考范围不一致', DUPLICATE_ITEM: '报告上出现了多次'
+  };
 
-  function unitKey(u) {
-    return String(u || '').normalize('NFKC').replace(/[μµ]/g, 'u').replace(/\s+/g, '').toLowerCase();
-  }
+  function normalize(s) { return String(s == null ? '' : s).normalize('NFKC').replace(/\s+/g, ' ').trim(); }
 
-  /* 从「结果之后」的文字里取单位、参考范围、升降标记 */
-  function readTail(tail) {
-    var out = { unit: '', low: null, high: null, arrow: '' }, best = -1;
-    UNITS.forEach(function (u) {
-      var m = u[1].exec(tail);
-      if (m && (best < 0 || m.index < best)) { best = m.index; out.unit = u[0]; }
-    });
-    var rest = tail;
-    UNITS.forEach(function (u) { rest = rest.replace(u[1], ' '); });
-    var r = /(\d+(?:\.\d+)?)\s*-{1,2}\s*(\d+(?:\.\d+)?)/.exec(rest);
-    if (r && Number(r[1]) < Number(r[2])) { out.low = Number(r[1]); out.high = Number(r[2]); }
-    else {
-      var h = /[<≤]=?\s*(\d+(?:\.\d+)?)/.exec(rest);
-      if (h) out.high = Number(h[1]);
-    }
-    if (/[↑↓]/.test(tail) || /^\s*[HL](?=\s|$)/.test(tail)) out.arrow = '异常';
-    return out;
-  }
+  function unitKey(u) { return normalize(u).replace(/[μµ]/g, 'u').replace(/\s+/g, '').replace(/^[个x*](?=[\/1])/i, '').toLowerCase().replace(/^(?:秒|sec)$/, 's').replace(/^mm\/1h$/, 'mm/h'); }
 
   function judge(value, row) {
-    if (row.low !== null || row.high !== null) {
-      var v = Number(value);
-      if (value === '' || isNaN(v)) return '';
-      return (row.low !== null && v < row.low) || (row.high !== null && v > row.high) ? '异常' : '正常';
-    }
-    return row.arrow || '';
+    if (row.low === null && row.high === null) return '';
+    var v = Number(value);
+    if (value === '' || isNaN(v)) return '';
+    return (row.low !== null && v < row.low) || (row.high !== null && v > row.high) ? '异常' : '正常';
   }
 
-  /* 一段文字（指标名之后）→ 结果 */
-  function readValue(seg, isText, percent) {
-    /* 单位就是 % 的字段（红细胞比容）：41.2% 连写也算独立的数字 */
-    if (percent) seg = seg.replace(/(\d)%/g, '$1 %');
-    if (isText) {
-      var q = /(弱阳性|阴性|阳性|[1-4]\s*\+|\+{1,4}|±|\+-)/.exec(seg);
-      if (!q) return null;
-      return { value: q[1].replace(/\s/g, ''), low: null, high: null, arrow: '', unit: '', prefix: '', nameTail: seg.slice(0, q.index) };
-    }
-    /* 结果必须是独立的数字；和字母粘在一起的（LYM% 误读成 LYM9%）不算 */
-    var m = /(^|[^A-Za-z0-9.<>≤≥])([<>≤≥]?)\s*(\d+(?:\.\d+)?)(?![A-Za-z0-9.%])/.exec(seg);
-    if (!m) return null;
-    var tail = seg.slice(m.index + m[0].length);
-    /* 第一个数字其实是参考范围的下限：结果没有识别出来 */
-    if (/^\s*-{1,2}\s*\d/.test(tail)) return null;
-    var t = readTail(tail);
-    t.value = m[3]; t.prefix = m[2]; t.nameTail = seg.slice(0, m.index);
-    return t;
-  }
-
-  function findHits(text, fields) {
-    var hits = [];
+  /* 按名称找字段，多个命中取匹配文字最长的（肌酸激酶同工酶 > 肌酸激酶） */
+  function labelByName(name, pid) {
+    var fields = PAGES[pid].fields, best = '', size = 0;
     Object.keys(fields).forEach(function (label) {
-      var f = fields[label], re = new RegExp(f.re.source, f.re.flags.replace('g', '') + 'g'), m;
-      while ((m = re.exec(text))) {
-        if (!m[0]) { re.lastIndex++; continue; }
-        hits.push({ label: label, f: f, start: m.index, end: m.index + m[0].length });
-      }
+      var f = fields[label], m = f.re.exec(name);
+      if (m && m[0].length > size && !(f.not && f.not.test(name))) { best = label; size = m[0].length; }
     });
-    hits.sort(function (a, b) { return a.start - b.start || b.end - a.end; });
-    /* 名称互相包含时取更长的（肌酸激酶同工酶 > 肌酸激酶） */
-    return hits.filter(function (h, i) {
-      return !hits.some(function (o, j) { return j !== i && o.start <= h.start && o.end >= h.end && (o.end - o.start > h.end - h.start || j < i); });
-    });
+    return best;
   }
 
-  /* lines: [{ text, words: [{ text, confidence }] }] */
-  function parse(lines, pid, units) {
-    var page = PAGES[pid], found = {}, extras = [];
-    lines.forEach(function (line) {
-      var text = normalize(line.text), used = false;
-      var hits = findHits(text, page.fields);
-      hits.forEach(function (h, i) {
-        var next = null;
-        for (var j = i + 1; j < hits.length; j++) if (hits[j].label !== h.label) { next = hits[j]; break; }
-        var seg = text.slice(h.end, next ? next.start : text.length);
-        var got = readValue(seg, h.f.text, !!units && units[h.label] === '%');
-        var before = text.slice(Math.max(0, h.start - 6), h.start).split(' ').pop();
-        var around = before + text.slice(h.start, h.end) + (got ? got.nameTail : seg.slice(0, 10));
-        if (h.f.not && h.f.not.test(around)) return;
-        used = true;
-        if (!got) return;
-        got.issues = [];
-        var word = (line.words || []).filter(function (w) { return normalize(w.text).indexOf(got.value) > -1; })[0];
-        if (word && word.confidence < 60) got.issues.push('识别不清晰');
-        if (got.prefix) got.issues.push('结果带有 ' + got.prefix + ' 符号');
-        var want = units ? units[h.label] : '';
-        if (got.unit && unitKey(got.unit) !== unitKey(want)) got.issues.push(want ? '单位与表单（' + want + '）不一致' : '表单未规定单位');
-        /* 单位没认出来：仍按该字段填，但提示核对，避免 mmol 和 umol 之类混填 */
-        got.unitUnread = !got.unit && !!want;
-        got.status = judge(got.value, got);
-        /* 同一指标出现多次：保留先出现的，除非它有疑点而后面的没有 */
-        var had = found[h.label];
-        if (!had || (had.issues.length && !got.issues.length)) found[h.label] = got;
-      });
-      if (used) return;
-      /* 报告上有、本页没有对应字段的项目 */
-      var e = /^[^\u4e00-\u9fffA-Za-z]*(.*?[\u4e00-\u9fffA-Za-z)%#])\s+([<>]?\s*\d+(?:\.\d+)?)(?=\s|$|[↑↓])(.*)$/.exec(text);
-      if (!e) return;
-      var t = readTail(e[3]);
-      if (!t.unit && t.low === null) return;
-      t.name = e[1].trim().slice(0, 24); t.value = e[2].replace(/[<>\s]/g, ''); t.status = judge(t.value, t); t.issues = ['本页没有对应字段'];
-      extras.push(t);
-    });
-    return { found: found, extras: extras, date: findDate(lines) };
+  function labelOf(item, pid) {
+    var name = normalize(item.rawName);
+    if (!item.code) return labelByName(name, pid);
+    /* 接口把尿素和尿素氮合成一个编码，表单是两个字段，按报告上的写法分 */
+    if (item.code === 'BLD_UREA' && pid === 'p46') return /尿素氮/.test(name) || (/BUN/i.test(name) && !/尿素/.test(name)) ? 'BUN' : 'Urea';
+    return CODES[pid][item.code] || '';
   }
 
-  function findDate(lines) {
-    var picks = [];
-    lines.forEach(function (line) {
-      var text = normalize(line.text), re = /(20\d\d)\s*[-\/.年]\s*(\d{1,2})\s*[-\/.月]\s*(\d{1,2})/g, m;
-      while ((m = re.exec(text))) {
-        var y = +m[1], mo = +m[2], d = +m[3], dt = new Date(y, mo - 1, d);
-        if (dt.getMonth() !== mo - 1 || dt > new Date()) continue;
-        var ahead = text.slice(Math.max(0, m.index - 10), m.index);
-        if (/出生/.test(ahead)) continue;
-        var rank = /采[样集]/.test(ahead) ? 0 : /检[验查测]/.test(ahead) ? 1 : /送检|接收/.test(ahead) ? 2 : /报告/.test(ahead) ? 3 : 4;
-        picks.push({ rank: rank, date: y + '-' + ('0' + mo).slice(-2) + '-' + ('0' + d).slice(-2) });
-      }
-    });
-    picks.sort(function (a, b) { return a.rank - b.rank; });
-    return picks.length ? picks[0].date : '';
+  function toRow(item, label, pid, units) {
+    var f = PAGES[pid].fields[label], isText = !!(f && f.text), want = (units && units[label]) || '';
+    var raw = normalize(item.rawResult), has = item.value !== null && item.value !== undefined;
+    var row = {
+      name: normalize(item.rawName) || normalize(item.name) || '未命名项目', unit: item.unit || item.rawUnit || '', rawRange: normalize(item.rawRange),
+      value: has && !isText ? String(item.value) : label && !isText ? '' : normalize(item.textValue) || raw,
+      low: item.rangeLow == null ? null : Number(item.rangeLow), high: item.rangeHigh == null ? null : Number(item.rangeHigh), issues: [], note: ''
+    };
+    row.status = item.flag ? (item.flag === 'NORMAL' ? '正常' : '异常') : item.comparator ? '' : judge(row.value, row);
+    var reasons = (item.reviewReasons || []).slice();
+    if (label) {
+      var differs = row.unit && unitKey(row.unit) !== unitKey(want);
+      if (differs) row.issues.push(want ? '单位与表单（' + want + '）不一致' : '表单没有规定单位');
+      /* 单位已经和表单比过，不再重复提示 */
+      if (row.unit) reasons = reasons.filter(function (r) { return r !== 'UNIT_DIFFERENT' && r !== 'UNIT_UNKNOWN'; });
+      else if (!row.unit && want && reasons.indexOf('UNIT_MISSING') < 0) reasons.push('UNIT_MISSING');
+      if (NEAR[item.code]) row.issues.push(NEAR[item.code]);
+    }
+    if (item.comparator) row.issues.push('结果带有 ' + item.comparator + ' 符号');
+    reasons.forEach(function (r) { row.issues.push(REASONS[r] || '需要人工核对'); });
+    if (item.needsReview && !row.issues.length) row.issues.push('需要人工核对');
+    if (item.matchStatus !== 'MATCHED' && reasons.indexOf(item.matchStatus) < 0) row.issues.push(REASONS[item.matchStatus] || '需要人工核对');
+    /* 换算过单位或结果没解析出来时，给出报告原文方便对照 */
+    if ((has && !isText && raw && Number(raw.replace(/[<>≤≥↑↓HL\s]/g, '')) !== Number(item.value)) || (!row.value && raw)) row.note = '报告原文：' + raw + (item.rawUnit ? ' ' + item.rawUnit : '');
+    return row;
   }
 
-  /* 这张报告更像哪一页：返回识别到最多指标的页面 */
-  function guessPage(lines) {
+  /* data：接口返回的 { time, items }；units：{ 字段: 表单单位 } */
+  function fromApi(data, pid, units) {
+    var found = {}, extras = [];
+    (data.items || []).forEach(function (item) {
+      var label = labelOf(item, pid), row = toRow(item, label, pid, units);
+      if (!label) { if (row.value) { row.issues = ['本页没有对应字段']; extras.push(row); } return; }
+      var had = found[label];
+      if (!had) { found[label] = row; return; }
+      /* 两行对应同一个字段：留没有疑点的，另一行放到其他项目里 */
+      var better = had.issues.length && !row.issues.length, other = better ? had : row;
+      if (better) found[label] = row;
+      if (other.value) extras.push(other);
+    });
+    return { found: found, extras: extras, date: dateOf(data.time) };
+  }
+
+  function dateOf(time) {
+    var m = /(20\d\d)\D?(\d{1,2})\D?(\d{1,2})/.exec(normalize(time));
+    if (!m) return '';
+    var d = new Date(+m[1], m[2] - 1, +m[3]);
+    if (d.getMonth() !== m[2] - 1 || d > new Date()) return '';
+    return m[1] + '-' + ('0' + m[2]).slice(-2) + '-' + ('0' + m[3]).slice(-2);
+  }
+
+  /* 这张报告更像哪一页：对应字段最多的页面 */
+  function guessPage(data) {
     var best = null;
     Object.keys(PAGES).forEach(function (pid) {
-      var n = Object.keys(parse(lines, pid).found).length;
+      var n = Object.keys(fromApi(data, pid).found).length;
       if (n && (!best || n > best.count)) best = { pid: pid, count: n, name: PAGES[pid].name, href: PAGES[pid].href };
     });
     return best;
   }
 
-  var api = { PAGES: PAGES, parse: parse, judge: judge, guessPage: guessPage, normalize: normalize };
+  var api = { PAGES: PAGES, CODES: CODES, fromApi: fromApi, judge: judge, guessPage: guessPage };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.OcrParse = api;
 })(typeof window !== 'undefined' ? window : globalThis);
