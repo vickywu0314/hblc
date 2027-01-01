@@ -26,7 +26,7 @@
     </section>
     <section class="form-section" data-show-when="p09_f007=有">
       <h2 class="sec-title" data-h="药物记录 1">药物记录 1</h2>
-      <label class="field" data-label="药物名称"><span class="q">药物名称</span><input class="control" type="text" name="p09_f009"></label>
+      <label class="field" data-label="药物名称"><span class="q">药物名称</span><input class="control" type="text" data-drug="0" autocomplete="off" name="p09_f009"></label>
       <label class="field" data-label="单次剂量"><span class="q">单次剂量</span><input class="control" type="text" name="p09_f010"></label>
       <label class="field" data-label="给药频率"><span class="q">给药频率</span><input class="control" type="text" name="p09_f011"></label>
       <label class="field" data-label="用药日期"><span class="q">用药日期（年/月）</span><input class="control" type="month" placeholder="例如 2026-05" name="p09_f012"></label>
@@ -35,7 +35,7 @@
     </section>
     <section class="form-section" data-show-when="p09_f007=有">
       <h2 class="sec-title" data-h="药物记录 2">药物记录 2</h2>
-      <label class="field" data-label="药物名称"><span class="q">药物名称</span><input class="control" type="text" name="p09_f016"></label>
+      <label class="field" data-label="药物名称"><span class="q">药物名称</span><input class="control" type="text" data-drug="0" autocomplete="off" name="p09_f016"></label>
       <label class="field" data-label="单次剂量"><span class="q">单次剂量</span><input class="control" type="text" name="p09_f017"></label>
       <label class="field" data-label="给药频率"><span class="q">给药频率</span><input class="control" type="text" name="p09_f018"></label>
       <label class="field" data-label="用药日期"><span class="q">用药日期（年/月）</span><input class="control" type="month" placeholder="例如 2026-05" name="p09_f019"></label>
@@ -44,7 +44,7 @@
     </section>
     <section class="form-section" data-show-when="p09_f007=有">
       <h2 class="sec-title" data-h="药物记录 3">药物记录 3</h2>
-      <label class="field" data-label="药物名称"><span class="q">药物名称</span><input class="control" type="text" name="p09_f023"></label>
+      <label class="field" data-label="药物名称"><span class="q">药物名称</span><input class="control" type="text" data-drug="0" autocomplete="off" name="p09_f023"></label>
       <label class="field" data-label="单次剂量"><span class="q">单次剂量</span><input class="control" type="text" name="p09_f024"></label>
       <label class="field" data-label="给药频率"><span class="q">给药频率</span><input class="control" type="text" name="p09_f025"></label>
       <label class="field" data-label="用药日期"><span class="q">用药日期（年/月）</span><input class="control" type="month" placeholder="例如 2026-05" name="p09_f026"></label>
@@ -61,6 +61,6 @@
   </form>
 </main>
 <div class="toast" id="toast"></div>
-<script src="../js/sle-store.js"></script><script src="../js/sle-form.js"></script>
+<script src="../js/sle-fields.js"></script><script src="../js/sle-api.js"></script><script src="../js/sle-store.js"></script><script src="../js/sle-form.js"></script>
 </body>
 </html>

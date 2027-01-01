@@ -1,6 +1,6 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffffff"><title>系统性红斑狼疮</title><link rel="stylesheet" href="./css/common.css"><style>main{padding-bottom:92px!important}.owner{margin-top:8px;font-size:12px;color:#1257c4}</style></head><body>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffffff"><title>系统性红斑狼疮</title><link rel="stylesheet" href="./css/common.css"><style>main{padding-bottom:92px!important}.retry{display:block;margin:14px auto 0;padding:8px 18px;border:1px solid #c9d6ea;border-radius:999px;background:#fff;color:#1257c4;font-size:13px}.retry[hidden]{display:none}.owner{margin-top:8px;font-size:12px;color:#1257c4}</style></head><body>
 <!-- 对应原型 P01「登录」：患者列表。App WebView 页面，不设置 H5 顶部导航。 -->
 <main><div class="searchbox"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="search" placeholder="请输入患者姓名进行搜索..." autocomplete="off"></div>
-<div class="list" id="patientList"></div><div class="empty" id="empty" style="display:none">没有找到匹配的患者</div></main>
+<div class="list" id="patientList"></div><div class="empty" id="empty">正在加载…</div><button class="retry more" id="more" hidden>加载更多</button></main>
 <div class="fabbar"><button class="primary" id="addPatient">新增患者资料</button></div><div class="toast" id="toast"></div>
-<script src="./js/sle-store.js"></script><script src="./js/patient-list.js"></script></body></html>
+<script src="./js/sle-fields.js"></script><script src="./js/sle-api.js"></script><script src="./js/sle-store.js"></script><script src="./js/patient-list.js"></script></body></html>

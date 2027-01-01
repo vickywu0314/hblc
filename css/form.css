@@ -118,3 +118,9 @@ legend .title-row{margin:0}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
 @media(max-width:360px){.page{padding-left:12px;padding-right:12px}.choices.inline{column-gap:22px}.value .control{width:128px}}
+
+/* 删除已上传图片、药名联想 */
+.preview-del{margin-top:6px;padding:4px 0;border:0;background:none;color:#d93025;font-size:13px}
+.drug-list{list-style:none;margin:6px 0 0;padding:0;max-height:220px;overflow-y:auto;border:1px solid #dde3ea;border-radius:8px;background:#fff}
+.drug-list li{padding:11px 12px;font-size:15px;border-bottom:1px solid #f0f2f5}
+.drug-list li:last-child{border-bottom:0}

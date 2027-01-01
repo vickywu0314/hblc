@@ -16,12 +16,12 @@
     <section class="form-section">
       <h2 class="sec-title" data-h="风痰内动证">风痰内动证</h2>
       <fieldset class="question" data-label="处方选择"><legend>处方选择</legend><div class="choices"><label><input type="checkbox" name="p36_f002" value="羚角钩藤汤">羚角钩藤汤</label><label><input type="checkbox" name="p36_f002" value="天麻钩藤饮">天麻钩藤饮</label><label><input type="checkbox" name="p36_f002" value="半夏白术天麻汤">半夏白术天麻汤</label></div></fieldset>
-      <div class="upload" data-label="上传处方" data-upload><span class="q">上传处方</span><p class="upload-tip">图片格式为 jpg、png、gif，大小不超过5M</p><div class="upload-box"><b>＋</b><span>点击上传图片</span><input type="file" accept="image/jpeg,image/png,image/gif"></div><div class="preview" hidden><img alt="上传处方预览"></div><p class="error" hidden></p></div>
+      <div class="upload" data-label="上传处方" data-upload><span class="q">上传处方</span><p class="upload-tip">图片格式为 jpg、png、gif，大小不超过5M</p><div class="upload-box"><b>＋</b><span>点击上传图片</span><input type="file" accept="image/jpeg,image/png,image/gif"></div><input type="hidden" name="p36_image"><div class="preview" hidden><img alt="上传处方预览"></div><p class="error" hidden></p></div>
     </section>
     <div class="bottom-action"><button class="primary" type="button" id="saveBtn" data-next="index.html">保存</button></div>
   </form>
 </main>
 <div class="toast" id="toast"></div>
-<script src="../js/sle-store.js"></script><script src="../js/sle-form.js"></script>
+<script src="../js/sle-fields.js"></script><script src="../js/sle-api.js"></script><script src="../js/sle-store.js"></script><script src="../js/sle-form.js"></script>
 </body>
 </html>

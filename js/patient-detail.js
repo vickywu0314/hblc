@@ -1,13 +1,14 @@
 /* 录入主页：显示当前患者、各模块完成状态和资料完成度。 */
 (function () {
-  var patient = SLE.current();
+  var visit = SLE.visit();
+  if (!visit) return;
   var data = SLE.loadCase();
   var modules = {};
   SLE.MODULES.forEach(function (m) { modules[m.key] = m; });
 
-  document.getElementById('pname').textContent = patient.name;
-  document.getElementById('avatar').textContent = patient.name.slice(-1);
-  document.getElementById('pid').textContent = '已随访' + patient.visits + '次 · ' + patient.owner;
+  document.getElementById('pname').textContent = visit.name;
+  document.getElementById('avatar').textContent = visit.name.slice(-1);
+  document.getElementById('pid').textContent = [visit.researchNo, visit.baseline ? '基线访问' : '随诊', visit.visitDate, visit.caseId == null ? '未建档，保存任一模块后建档' : ''].filter(Boolean).join(' · ');
 
   var links = document.querySelectorAll('.module[data-part]');
   var done = 0;

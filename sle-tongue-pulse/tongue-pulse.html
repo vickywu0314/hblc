@@ -20,7 +20,7 @@
       <fieldset class="question" data-label="舌态"><legend>舌态</legend><div class="choices grid"><label><input type="checkbox" name="p26_f004" value="正常">正常</label><label><input type="checkbox" name="p26_f004" value="痿软">痿软</label><label><input type="checkbox" name="p26_f004" value="强硬">强硬</label><label><input type="checkbox" name="p26_f004" value="歪斜">歪斜</label><label><input type="checkbox" name="p26_f004" value="颤动">颤动</label><label><input type="checkbox" name="p26_f004" value="吐弄">吐弄</label><label><input type="checkbox" name="p26_f004" value="短缩">短缩</label></div></fieldset>
       <fieldset class="question" data-label="苔质"><legend>苔质</legend><div class="choices grid"><label><input type="checkbox" name="p26_f005" value="薄">薄</label><label><input type="checkbox" name="p26_f005" value="厚">厚</label><label><input type="checkbox" name="p26_f005" value="润">润</label><label><input type="checkbox" name="p26_f005" value="燥">燥</label><label><input type="checkbox" name="p26_f005" value="腻">腻</label><label><input type="checkbox" name="p26_f005" value="腐苔">腐苔</label><label><input type="checkbox" name="p26_f005" value="剥（落）">剥（落）</label><label><input type="checkbox" name="p26_f005" value="偏苔">偏苔</label><label><input type="checkbox" name="p26_f005" value="全苔">全苔</label><label><input type="checkbox" name="p26_f005" value="真苔">真苔</label><label><input type="checkbox" name="p26_f005" value="假苔">假苔</label></div></fieldset>
       <fieldset class="question" data-label="苔色"><legend>苔色</legend><div class="choices grid"><label><input type="checkbox" name="p26_f006" value="薄白">薄白</label><label><input type="checkbox" name="p26_f006" value="厚白">厚白</label><label><input type="checkbox" name="p26_f006" value="淡黄">淡黄</label><label><input type="checkbox" name="p26_f006" value="深黄">深黄</label><label><input type="checkbox" name="p26_f006" value="焦黄">焦黄</label><label><input type="checkbox" name="p26_f006" value="灰黑">灰黑</label></div></fieldset>
-      <div class="upload" data-label="上传舌图" data-upload><span class="q">上传舌图</span><p class="upload-tip">图片格式为 jpg、png、gif，大小不超过5M</p><div class="upload-box"><b>＋</b><span>点击上传图片</span><input type="file" accept="image/jpeg,image/png,image/gif"></div><div class="preview" hidden><img alt="上传舌图预览"></div><p class="error" hidden></p></div>
+      <div class="upload" data-label="上传舌图" data-upload><span class="q">上传舌图</span><p class="upload-tip">图片格式为 jpg、png、gif，大小不超过5M</p><div class="upload-box"><b>＋</b><span>点击上传图片</span><input type="file" accept="image/jpeg,image/png,image/gif"></div><input type="hidden" name="p26_image"><div class="preview" hidden><img alt="上传舌图预览"></div><p class="error" hidden></p></div>
     </section>
     <section class="form-section">
       <h2 class="sec-title" data-h="脉象">脉象</h2>
@@ -35,6 +35,6 @@
   </form>
 </main>
 <div class="toast" id="toast"></div>
-<script src="../js/sle-store.js"></script><script src="../js/sle-form.js"></script>
+<script src="../js/sle-fields.js"></script><script src="../js/sle-api.js"></script><script src="../js/sle-store.js"></script><script src="../js/sle-form.js"></script>
 </body>
 </html>

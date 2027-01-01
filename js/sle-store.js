@@ -1,23 +1,9 @@
-/* 系统性红斑狼疮 H5：静态演示用的本地数据层。
-   所有数据只放在 sessionStorage（关闭标签页即清除），未接后端接口。
-   接后端时把这里的 read / write 换成接口调用即可，页面脚本只依赖 window.SLE。 */
+/* 病例草稿：填写中的内容放在 sessionStorage（关闭标签页即清除），点「保存」时按模块提交到后端。
+   草稿 = { visit: 当前患者和随访, pages: { p05: {...}, ... } }。页面脚本只依赖 window.SLE。
+   页面数据 = { values: 控件值, hidden: 不提交的控件, recordIds, notChecked, answered, saved, dirty } */
 (function () {
-  var NS = 'sle:';
-
-  function read(key, fallback) {
-    try {
-      var raw = sessionStorage.getItem(NS + key);
-      return raw ? JSON.parse(raw) : fallback;
-    } catch (e) {
-      return fallback;
-    }
-  }
-
-  function write(key, value) {
-    try {
-      sessionStorage.setItem(NS + key, JSON.stringify(value));
-    } catch (e) { /* 隐私模式等场景下静默失败 */ }
-  }
+  var KEY = 'sle:draft';
+  var FIELDS = window.SLE_FIELDS;
 
   /* 主页的 11 个模块。pages 为该模块包含的原型页面 ID（对应 docs/prototype/screens.json）。
      rule: all = 全部页面保存后算完成；any = 任意一页保存即算完成（辨证施治按实际证型填写）。 */
@@ -34,66 +20,267 @@
     { key: 'fzjc', name: '辅助检查', pages: ['p52', 'p53', 'p54'], rule: 'all' },
     { key: 'blsj', name: '不良事件', pages: ['p55'], rule: 'all' }
   ];
+  var PARTS = MODULES.map(function (m) { return m.key; });
+  /* 新增随访时从上一条带入的、一般不变的人口学资料 */
+  var CARRY = ['birthDate', 'gender', 'ethnicity', 'ethnicityOther', 'residence', 'occupation', 'occupationOther', 'education', 'annualCost', 'insuranceType', 'marriage'];
 
-  /* 演示用示例患者（非真实数据） */
-  var DEMO_PATIENTS = [
-    { id: 'demo-1', name: '张三', lastDate: '2020-11-04', visits: 5, owner: '录入医生：王五' },
-    { id: 'demo-2', name: '李一', lastDate: '2020-11-04', visits: 5, owner: '科室患者' },
-    { id: 'demo-3', name: '李二', lastDate: '2020-11-04', visits: 5, owner: '录入医生：王五' },
-    { id: 'demo-4', name: '李三', lastDate: '2020-11-04', visits: 5, owner: '录入医生：王五' }
-  ];
-
-  function patients() {
-    return read('patients', []).concat(DEMO_PATIENTS);
+  function moduleOf(pid) {
+    return MODULES.filter(function (m) { return m.pages.indexOf(pid) > -1; })[0];
   }
 
-  function addPatient(name, idno) {
-    var added = read('patients', []);
-    var today = new Date();
-    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
-    var patient = {
-      id: 'new-' + Date.now(),
-      name: name,
-      idno: idno,
-      lastDate: today.getFullYear() + '-' + pad(today.getMonth() + 1) + '-' + pad(today.getDate()),
-      visits: 0,
-      owner: '录入医生：本人'
-    };
-    added.unshift(patient);
-    write('patients', added);
-    return patient;
+  /* ---------- 草稿读写 ---------- */
+  function read() {
+    try { return JSON.parse(sessionStorage.getItem(KEY)) || null; } catch (e) { return null; }
   }
 
-  function findPatient(id) {
-    var list = patients();
-    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
-    return null;
+  function write(draft) {
+    try { sessionStorage.setItem(KEY, JSON.stringify(draft)); return true; } catch (e) { return false; }
   }
 
-  function findPatientByIdno(idno) {
-    var list = patients();
-    for (var i = 0; i < list.length; i++) if (list[i].idno && list[i].idno.toUpperCase() === idno.toUpperCase()) return list[i];
-    return null;
-  }
-
-  function setCurrent(id) { write('current', id); }
-
-  function current() {
-    return findPatient(read('current', '')) || DEMO_PATIENTS[0];
-  }
-
-  function caseKey() { return 'case:' + current().id; }
-
-  function loadCase() { return read(caseKey(), { pages: {} }); }
-
+  function loadCase() { return read() || { visit: null, pages: {} }; }
+  function visit() { return loadCase().visit; }
   function loadPage(pid) { return loadCase().pages[pid] || null; }
 
-  function savePage(pid, pageData) {
+  function savePage(pid, data) {
     var c = loadCase();
-    c.pages[pid] = pageData;
-    write(caseKey(), c);
+    data.dirty = true;
+    c.pages[pid] = data;
+    if (!write(c)) toast('手机存储空间不足，内容未能暂存', 3000);
   }
 
+  function isDirty() {
+    var c = loadCase();
+    return Object.keys(c.pages).some(function (p) { return c.pages[p].dirty; });
+  }
+
+  /* 打开别的记录前确认：草稿只有一份 */
+  function confirmLeave() {
+    var v = visit();
+    return !isDirty() || confirm('患者「' + (v ? v.name : '') + '」还有填写后没有点保存的内容，继续将放弃这些内容。是否继续？');
+  }
+
+  /* 记录已在后端删除：草稿正好是它时一并清掉 */
+  function forget(caseId) {
+    var v = visit();
+    if (v && v.caseId === Number(caseId)) sessionStorage.removeItem(KEY);
+  }
+
+  function today() {
+    var d = new Date(), pad = function (n) { return (n < 10 ? '0' : '') + n; };
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  }
+
+  /* ---------- 字段换算：控件值 ↔ 接口字段 ---------- */
+  function setPath(obj, path, value) {
+    var keys = path.split('.');
+    for (var i = 0; i < keys.length - 1; i++) {
+      if (obj[keys[i]] == null) obj[keys[i]] = /^\d+$/.test(keys[i + 1]) ? [] : {};
+      obj = obj[keys[i]];
+    }
+    obj[keys[i]] = value;
+  }
+
+  function getPath(obj, path) {
+    return path.split('.').reduce(function (o, k) { return o == null ? undefined : o[k]; }, obj);
+  }
+
+  function isEmpty(v) { return v == null || v === '' || (Array.isArray(v) && !v.length); }
+
+  /* 把一页的值写进 target；suffix 是多条记录的后缀 */
+  function writeFields(pid, page, target, suffix) {
+    var hidden = page.hidden || [];
+    FIELDS[pid].f.forEach(function (row) {
+      if (row.length === 1) return;
+      var name = pid + '_' + row[0] + (suffix || '');
+      var many = /\[\]$/.test(row[1]);
+      var v = hidden.indexOf(name) > -1 ? undefined : page.values[name];
+      if (many) v = v || [];
+      else if (Array.isArray(v)) v = v.join('、');
+      else if (v === undefined) v = '';
+      setPath(target, row[1].replace('[]', ''), v);
+    });
+  }
+
+  function hasValue(o) {
+    return Object.keys(o).some(function (k) { return !isEmpty(o[k]); });
+  }
+
+  function buildModule(key, c) {
+    var m = MODULES[PARTS.indexOf(key)];
+    var out = {};
+    m.pages.forEach(function (pid) {
+      var F = FIELDS[pid], page = c.pages[pid];
+      if (!page) {
+        if (key !== 'jbxx') return;
+        page = { values: {} };
+      }
+      var target = F.box ? (out[F.box] = out[F.box] || {}) : out;
+      if (F.list) {
+        target[F.list] = (page.recordIds || []).map(function (id) {
+          var item = {};
+          writeFields(pid, page, item, '__' + id);
+          return item;
+        }).filter(hasValue);
+      } else {
+        writeFields(pid, page, target);
+      }
+      if (page.notChecked !== undefined && F.mod === 'fzjc') target.notChecked = !!page.notChecked;
+      if (F.box) {
+        var same = m.pages.filter(function (p) { return FIELDS[p].box === F.box; });
+        target.finish = pagesState(same, 'all', c) === 'done';
+      }
+    });
+    if (out.drugs) out.drugs = out.drugs.filter(hasValue);
+    if (key === 'jbxx') {
+      out.name = c.visit.name;
+      out.idCard = c.visit.idCard;
+      var h = parseFloat(out.height), w = parseFloat(out.weight);
+      out.bmi = h > 0 && w > 0 ? (w / Math.pow(h / 100, 2)).toFixed(1) : '';
+    }
+    out.finish = pagesState(m.pages, m.rule, c) === 'done';
+    return out;
+  }
+
+  function readPage(pid, mod) {
+    var F = FIELDS[pid];
+    var src = F.box ? mod[F.box] : mod;
+    if (!src) return null;
+    var page = { values: {}, hidden: [], recordIds: [], notChecked: !!src.notChecked, answered: 0, saved: false, dirty: false };
+    var total = 0;
+    function take(from, suffix) {
+      F.f.forEach(function (row) {
+        if (row.length === 1) return;
+        total++;
+        var v = getPath(from, row[1].replace('[]', ''));
+        if (isEmpty(v)) return;
+        page.values[pid + '_' + row[0] + suffix] = Array.isArray(v) ? v : String(v);
+        page.answered++;
+      });
+    }
+    if (F.list) {
+      (src[F.list] || []).forEach(function (item, i) { page.recordIds.push(i + 1); take(item, '__' + (i + 1)); });
+    } else {
+      take(src, '');
+    }
+    page.saved = !!src.finish || (total > 0 && page.answered === total);
+    return page.saved || page.answered || page.notChecked ? page : null;
+  }
+
+  function readDetail(d) {
+    var pages = {};
+    MODULES.forEach(function (m) {
+      if (!d[m.key]) return;
+      m.pages.forEach(function (pid) {
+        var p = readPage(pid, d[m.key]);
+        if (p) pages[pid] = p;
+      });
+    });
+    return pages;
+  }
+
+  /* ---------- 新建 / 打开 / 提交 ---------- */
+  function begin(v, jbxx) {
+    var pages = jbxx ? readDetail({ jbxx: jbxx }) : {};
+    if (!write({ visit: v, pages: pages })) throw new Error('手机存储空间不足，请清理后重试');
+  }
+
+  /* 新患者：出生日期、性别可由身份证号得出，先带入，页面上仍可改 */
+  function startPatient(name, idCard) {
+    var b = idCard.slice(6, 14), birth = b.slice(0, 4) + '-' + b.slice(4, 6) + '-' + b.slice(6);
+    begin({ caseId: null, patientId: null, name: name, idCard: idCard, researchNo: '', visitDate: today(), baseline: true, known: [] },
+      { birthDate: isNaN(new Date(birth)) ? '' : birth, gender: Number(idCard.charAt(16)) % 2 ? '男' : '女' });
+  }
+
+  /* 给已有患者新增一次随访；known 为已有记录的 id，用于超时后判断是否其实已建好 */
+  async function startVisit(patient, visits) {
+    var carry = {}, name = patient.name, idCard = patient.idCard || '', researchNo = patient.researchNo || '';
+    if (visits.length) {
+      var d = await SleApi.detail(patient.patientId, visits[0].caseId, ['jbxx']);
+      var j = d.jbxx || {};
+      CARRY.forEach(function (k) { carry[k] = j[k]; });
+      name = d.name || j.name || name;
+      idCard = d.idCard || j.idCard || idCard;
+      researchNo = d.researchNo || researchNo;
+    }
+    begin({
+      caseId: null, patientId: Number(patient.patientId), name: name, idCard: idCard, researchNo: researchNo,
+      visitDate: today(), baseline: !visits.length, known: visits.map(function (v) { return v.caseId; })
+    }, carry);
+  }
+
+  async function openVisit(patient, caseId, baseline) {
+    var d = await SleApi.detail(patient.patientId, caseId, PARTS);
+    var j = d.jbxx || {};
+    var ok = write({
+      visit: {
+        caseId: Number(caseId), patientId: Number(patient.patientId), name: d.name || j.name || patient.name, idCard: d.idCard || j.idCard || '',
+        researchNo: d.researchNo || '', visitDate: String(d.visitDate || '').slice(0, 10) || today(), baseline: baseline, known: []
+      },
+      pages: readDetail(d)
+    });
+    if (!ok) throw new Error('手机存储空间不足，请清理后重试');
+  }
+
+  function update(fn) { var c = loadCase(); fn(c); write(c); return c; }
+
+  async function post(part, module) {
+    var c = loadCase();
+    var body = { id: c.visit.caseId, patientId: c.visit.patientId, visitDate: c.visit.visitDate, part: part };
+    body[part] = module;
+    return SleApi.save(body);
+  }
+
+  /* 上次新建请求没有收到结果（超时、断网）：先查后端是否其实已建好，避免重复建档 */
+  async function recover() {
+    var v = visit();
+    var pid = v.patientId;
+    if (pid == null) {
+      var p = await SleApi.findByCard(v.name, v.idCard);
+      if (!p) return;
+      pid = p.id;
+    }
+    var made = (await SleApi.visits(pid)).filter(function (r) { return v.known.indexOf(r.caseId) < 0; })[0];
+    update(function (c) { c.visit.patientId = pid; if (made) c.visit.caseId = made.caseId; });
+  }
+
+  /* 提交一个模块。还没有随访记录时，先用基本信息建档，再提交该模块 */
+  async function submit(part) {
+    var c = loadCase();
+    if (!c.visit) throw new Error('请先从患者列表选择患者');
+    if (c.visit.caseId == null && c.visit.pending) await recover();
+    c = loadCase();
+    /* 就诊日期以「访视日期」为准 */
+    var visited = c.pages.p06 && c.pages.p06.values.p06_f007;
+    if (visited && visited !== c.visit.visitDate) c = update(function (x) { x.visit.visitDate = visited; });
+
+    if (c.visit.caseId == null) {
+      c = update(function (x) { x.visit.pending = true; });
+      var ids;
+      try { ids = await post('jbxx', buildModule('jbxx', c)); }
+      catch (e) {
+        if (!e.unsure) update(function (x) { delete x.visit.pending; });
+        throw e;
+      }
+      if (ids.id == null) throw new Error('后端没有返回随访记录编号，请联系管理员');
+      c = update(function (x) {
+        x.visit.caseId = ids.id;
+        if (ids.patientId != null) x.visit.patientId = ids.patientId;
+        if (ids.researchNo) x.visit.researchNo = ids.researchNo;
+        delete x.visit.pending;
+      });
+      if (part === 'jbxx') { clean('jbxx'); return; }
+    }
+    await post(part, buildModule(part, c));
+    clean(part);
+  }
+
+  function clean(part) {
+    update(function (c) {
+      MODULES[PARTS.indexOf(part)].pages.forEach(function (pid) { if (c.pages[pid]) c.pages[pid].dirty = false; });
+    });
+  }
+
+  /* ---------- 状态 ---------- */
   /* none 未填写 / doing 填写中 / done 已保存 */
   function pageState(pid, c) {
     var p = (c || loadCase()).pages[pid];
@@ -114,26 +301,37 @@
     return touched > 0 ? 'doing' : 'none';
   }
 
-  function toast(text) {
+  function toast(text, ms) {
     var el = document.getElementById('toast');
     if (!el) return;
     el.textContent = text;
     el.classList.add('show');
     clearTimeout(toast.timer);
-    toast.timer = setTimeout(function () { el.classList.remove('show'); }, 1500);
+    toast.timer = setTimeout(function () { el.classList.remove('show'); }, ms || 1500);
+  }
+
+  /* 手机返回时会直接恢复旧页面，其内容可能已过期或属于另一条记录，重新加载 */
+  window.addEventListener('pageshow', function (e) { if (e.persisted) location.reload(); });
+
+  /* 填写类页面必须先选患者（刷新过期、直接打开网址时没有草稿） */
+  if (document.body.hasAttribute('data-need-visit') || document.body.dataset.page) {
+    SleApi.doctorId();
+    if (!visit()) location.replace(/\/sle-[^/]+\/[^/]*$/.test(location.pathname) ? '../patient-list.html' : './patient-list.html');
   }
 
   window.SLE = {
     MODULES: MODULES,
-    patients: patients,
-    addPatient: addPatient,
-    findPatient: findPatient,
-    findPatientByIdno: findPatientByIdno,
-    setCurrent: setCurrent,
-    current: current,
+    moduleOf: moduleOf,
+    visit: visit,
     loadCase: loadCase,
     loadPage: loadPage,
     savePage: savePage,
+    confirmLeave: confirmLeave,
+    forget: forget,
+    startPatient: startPatient,
+    startVisit: startVisit,
+    openVisit: openVisit,
+    submit: submit,
     pageState: pageState,
     pagesState: pagesState,
     toast: toast

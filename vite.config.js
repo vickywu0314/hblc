@@ -1,6 +1,6 @@
 import { defineConfig, loadEnv } from 'vite'
 
-// Vite 只用于本地开发服务；接后端后，在 .env.development 里设置 VITE_DEV_API_TARGET 即可代理 /api。
+// Vite 只用于本地开发服务；在 .env.development 里设置 VITE_DEV_API_TARGET 为后端地址即可代理 /api。
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
   return {

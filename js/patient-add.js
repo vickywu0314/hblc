@@ -1,34 +1,43 @@
-/* 新增患者：校验姓名与身份证号格式，建档后进入录入主页。 */
+/* 新增患者：校验 → 查重 → 进入录入主页。真正建档在第一次点「保存」时完成。 */
 (function () {
   var nameInput = document.getElementById('name');
   var idInput = document.getElementById('idno');
   var nameErr = document.getElementById('nameErr');
   var idErr = document.getElementById('idErr');
+  var btn = document.getElementById('createBtn');
 
-  function validId(v) { return /^\d{17}[\dXx]$/.test(v); }
+  function validId(v) { return /^\d{17}[\dX]$/.test(v); }
 
-  document.getElementById('createBtn').addEventListener('click', function () {
+  function showIdError(text) {
+    idInput.classList.toggle('error', !!text);
+    idErr.textContent = text;
+    idErr.style.display = text ? 'block' : 'none';
+  }
+
+  btn.addEventListener('click', async function () {
     var name = nameInput.value.trim();
-    var idno = idInput.value.trim();
-    var nameOk = name.length > 0;
-    var idOk = validId(idno);
+    var idno = idInput.value.trim().toUpperCase();
+    nameInput.classList.toggle('error', !name);
+    nameErr.style.display = name ? 'none' : 'block';
+    showIdError(validId(idno) ? '' : '身份证号码格式不正确');
+    if (!name || !validId(idno)) return;
 
-    nameInput.classList.toggle('error', !nameOk);
-    nameErr.style.display = nameOk ? 'none' : 'block';
-    idInput.classList.toggle('error', !idOk);
-    idErr.textContent = '身份证号码格式不正确';
-    idErr.style.display = idOk ? 'none' : 'block';
-    if (!nameOk || !idOk) return;
-
-    var existing = SLE.findPatientByIdno(idno);
-    if (existing) {
-      idInput.classList.add('error');
-      idErr.textContent = '该身份证号已建档（' + existing.name + '），请在患者列表中选择该患者';
-      idErr.style.display = 'block';
-      return;
+    btn.disabled = true;
+    btn.textContent = '正在查询…';
+    try {
+      var old = await SleApi.findByCard(name, idno);
+      if (old) {
+        if (confirm('患者「' + (old.name || name) + '」已建档' + (old.researchNo ? '（研究编号 ' + old.researchNo + '）' : '') + '，不能重复新增。是否去该患者的随访记录里新增随访？')) {
+          location.href = './follow-up-list.html?' + new URLSearchParams({ patientId: old.id, name: old.name || name, researchNo: old.researchNo || '' });
+        } else showIdError('该患者已建档');
+      } else if (SLE.confirmLeave()) {
+        SLE.startPatient(name, idno);
+        location.href = './patient-detail.html';
+      }
+    } catch (e) {
+      SLE.toast(e.message, 3000);
     }
-
-    SLE.setCurrent(SLE.addPatient(name, idno).id);
-    location.href = './patient-detail.html';
+    btn.disabled = false;
+    btn.textContent = '提交';
   });
 })();

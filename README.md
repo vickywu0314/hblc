@@ -3,7 +3,7 @@
 原生 HTML / CSS / JS 静态多页面，目录结构和页面风格参照 `fibromyalgia-h5`。
 页面内容按墨刀原型「系统性红斑狼疮 V2.4」的 55 个页面重建，原型的结构化导出在 `docs/prototype/`。
 
-当前是**静态演示版**：没有接后端，录入内容只保存在浏览器的 sessionStorage 里（关闭标签页即清除），请不要录入真实患者资料。
+已接入后端接口 `/api/sle/patient/...`。目前是测试阶段，登录校验还没有做，请不要录入真实患者资料。
 
 ## 目录
 
@@ -11,6 +11,7 @@
 |---|---|---|
 | `patient-list.html` | 患者列表（入口） | P01 |
 | `patient-add.html` | 录入患者 | P02 |
+| `follow-up-list.html` | 随访记录：打开、新增、删除 | 无 |
 | `patient-detail.html` | 录入主页，11 个模块入口和完成度 | P04 |
 | `case-view.html` | 查看随诊病例 | P03 |
 | `sle-basic-info/` | 基本信息、纳入标准 | P05–P06 |
@@ -25,11 +26,22 @@
 | `sle-adverse-event/` | 不良事件 | P55 |
 | `css/common.css` | 入口页样式（沿用 fibromyalgia-h5） | |
 | `css/form.css` | 各模块表单页的公共样式 | |
-| `js/sle-store.js` | 本地数据层和模块配置，接后端时改这里 | |
+| `js/sle-fields.js` | 表单控件与接口字段的对应表 | |
+| `js/sle-api.js` | 接口调用、医生身份 | |
+| `js/sle-store.js` | 草稿、模块配置、提交与读取 | |
 | `js/sle-form.js` | 表单页公共行为：回填、条件显示、未查、多条记录、进度、保存 | |
 | `js/sle-menu.js` | 目录页的状态和进度 | |
 | `js/ocr.js`、`js/ocr-parse.js`、`css/ocr.css` | 检验报告 OCR 识别填充：界面流程、接口结果与表单字段的对应 | |
 | `server/` | OCR 中转服务及部署配置，不随静态页面发布 | |
+
+## 后端接口
+
+字段约定见 [`docs/SLE接口字段说明.md`](docs/SLE接口字段说明.md)，改字段名时要和 `js/sle-fields.js` 一起改。
+
+- 流程：患者列表 → 随访记录 → 录入主页 → 各模块。点「保存」时提交该模块；没点保存的内容只在当前标签页里（sessionStorage）。
+- 新患者在第一次点「保存」时建档。保存失败会留在本页，可以再点一次；请求超时后重试会先查是否已建好，不会重复建档。
+- 医生身份：App 的 `WenwenClass.getUserId()` → 网址 `?doctorId=` 或 `?userId=`（同一标签页内会记住）→ 都没有则提示在 App 内打开。
+- 页面请求同源的 `/api`，线上由 Nginx 转发（`server/nginx-api.conf`）；本地在 `.env.development` 写 `VITE_DEV_API_TARGET=后端地址`。
 
 ## 检验报告 OCR
 
@@ -52,7 +64,7 @@ npm install
 npm run dev
 ```
 
-也可以不装依赖，直接用任意静态服务器打开根目录，例如 `python3 -m http.server`，然后访问 `patient-list.html`。
+也可以不装依赖，直接用任意静态服务器打开根目录，例如 `python3 -m http.server`，然后访问 `patient-list.html`（这样看不到后端数据）。
 页面是 App WebView 页面，不带 H5 顶部导航，标题和返回由原生 App 提供。
 
 ## 部署
@@ -69,4 +81,4 @@ npm run build
 - 检验单位已按国内医院报告的常用写法调整，与原型不同：BUN、Urea 为 mmol/L（原型 umol/L），前白蛋白为 mg/L（原型 g/L），UA 补 μmol/L，红细胞比容补 %。尿蛋白肌酐比各医院单位不一，仍未规定。
 - 2026-12-31 修改点（原型里没有的字段用英文后缀命名）：基本信息增加 `p05_residence` 居住地、`p05_annual_cost` 年度医疗费用、`p05_insurance` 医保类型、`p05_hip` 臀围、`p05_waist` 腰围、`p05_adverse_count` 不良妊娠次数、`p05_adverse_note` 不良妊娠备注，删除 `p05_f028` 有无生育需求；既往系统受累每组增加总开关 `p08_sys_*`，选「无」时本组各项都记为「无」；SLE 治疗史的用药日期精确到月（`YYYY-MM`），中成药、西药页仍到日；检验 13 页取消整页「未查」，改为每项标题右侧单独「未查」，填了结果就不显示（存为该项单选字段的 `未查`；没有单选字段的用 `p42_elisa_skip`、`p51_skip`）。
 - 必填项、条件显示规则、字段类型和单位。现有的条件显示是按字段文字推断的，见各页面的 `data-show-when` / `data-hide-when`。
-- 后端接口、登录身份、病例与随访模型、图片上传存储、病历导出格式（「导出病历」目前调用浏览器打印）。
+- 登录校验、图片上传存储、病历导出格式（「导出病历」目前调用浏览器打印）。

@@ -14,3 +14,4 @@
 .cv-imgs img{width:96px;height:96px;object-fit:cover;border-radius:6px;border:1px solid #eceef1}
 .cv-row .k{flex:0 1 46%;width:auto}
 @media print{.bottom,.toast{display:none!important}.case-view{padding-bottom:0}.cv-sec{break-inside:avoid}}
+.cv-row .v img{max-width:160px;max-height:160px;border-radius:6px}

@@ -1,18 +1,19 @@
 /* 各模块表单页的公共行为：回填、条件显示、未查、多条记录、进度、保存与跳转。
    页面约定：
    - <body data-page="p05">            原型页面 ID，作为存储键
-   - [data-label]                      一道题（进度与病例汇总以它为单位）
-   - [data-h]                          分组标题（病例汇总里作为小标题）
+   - [data-label]                      一道题（进度以它为单位）
    - [data-show-when="字段名=值1|值2"]  满足条件才显示；[data-hide-when] 相反
    - [data-gate]                       系统受累总开关：选「无」时本组各项一并记为「无」并收起
    - #notChecked                       「未查」开关，勾选后本页其余项目置灰
    - [data-skip]                       单项「未查」（在标题右侧）：选中后该项其余内容置灰且不保存，再点一次取消；
                                        该项已填数值/文字（或勾选多选项）时按钮自动隐藏
    - #recordTpl / #records / #addRecord 多条记录（模板里的 __IDX__ 会替换为序号）
-   - #saveBtn[data-next]               保存后跳转的地址 */
+   - input[data-drug="0|1|2"]          药名联想：0 全部 / 1 西药 / 2 中成药
+   - .upload 里的 input[type=hidden]    上传成功后的图片地址，随表单一起提交
+   - #saveBtn[data-next]               保存（提交该模块到后端）成功后跳转的地址 */
 (function () {
   var form = document.getElementById('pageForm');
-  if (!form || !window.SLE) return;
+  if (!form || !window.SLE || !SLE.visit()) return;
 
   var pid = document.body.dataset.page;
   var saveBtn = document.getElementById('saveBtn');
@@ -200,7 +201,7 @@
     });
   }
 
-  /* ---------- 每道题的答案（进度、病例汇总共用） ---------- */
+  /* ---------- 每道题的答案（算进度用） ---------- */
   /* 未查的范围里只算一道题 */
   function isSkipHead(skipped, q) { return skipped === q || skipped.querySelector('[data-label]') === q; }
 
@@ -244,49 +245,62 @@
     return answered;
   }
 
-  function buildSummary() {
-    if (notChecked && notChecked.checked) return [{ label: '本页检查', value: '未查' }];
-    var rows = [];
-    form.querySelectorAll('[data-h],[data-label]').forEach(function (el) {
-      if (el.closest('[hidden]')) return;
-      if (el.hasAttribute('data-h')) {
-        var no = el.querySelector('[data-record-no]');
-        rows.push({ h: el.dataset.h + (no ? ' ' + no.textContent : '') });
-        return;
-      }
-      var value = answerOf(el);
-      if (value) rows.push({ label: el.dataset.label, value: value });
+  /* ---------- 保存 ---------- */
+  /* 不提交的控件：按条件收起的、整页未查的。系统受累选「无」时收起的各项已记为「无」，照常提交 */
+  function hiddenNames() {
+    var on = {}, off = {};
+    namedInputs().forEach(function (el) {
+      var sec = el.closest('.form-section');
+      var gated = el.closest('[hidden]') && sec && sec.querySelector('[data-gate]');
+      (el.disabled && !gated ? off : on)[el.name] = true;
     });
-    /* 去掉后面没有内容的小标题 */
-    return rows.filter(function (row, i) { return !row.h || (rows[i + 1] && !rows[i + 1].h); });
+    return Object.keys(off).filter(function (n) { return !on[n]; });
   }
 
-  /* ---------- 保存 ---------- */
   function persist(markSaved) {
     var recordIds = [];
     if (records) records.querySelectorAll('[data-record]').forEach(function (n) { recordIds.push(Number(n.dataset.recordId)); });
     var skipAll = !!(notChecked && notChecked.checked);
     stored = {
-      title: document.title,
       values: collectValues(),
+      hidden: hiddenNames(),
       recordIds: recordIds,
       notChecked: skipAll,
       answered: skipAll ? 1 : updateProgress(),
-      summary: buildSummary(),
       saved: markSaved || stored.saved
     };
     SLE.savePage(pid, stored);
   }
 
-  /* ---------- 上传预览（仅本地预览，未上传服务器） ---------- */
-  form.addEventListener('change', function (e) {
+  /* ---------- 图片上传 ---------- */
+  var uploading = 0;
+
+  function showImage(box) {
+    var url = box.querySelector('input[type=hidden]').value;
+    var preview = box.querySelector('.preview');
+    preview.hidden = !url;
+    if (!url) return;
+    preview.querySelector('img').src = url;
+    if (preview.querySelector('button')) return;
+    var del = document.createElement('button');
+    del.type = 'button';
+    del.className = 'preview-del';
+    del.textContent = '删除图片';
+    del.addEventListener('click', function () {
+      box.querySelector('input[type=hidden]').value = '';
+      showImage(box);
+      persist(false);
+    });
+    preview.appendChild(del);
+  }
+
+  form.addEventListener('change', async function (e) {
     var input = e.target;
     if (input.type !== 'file') return;
     var box = input.closest('.upload');
-    var preview = box.querySelector('.preview');
     var error = box.querySelector('.error');
+    var label = box.querySelector('.upload-box span');
     var file = input.files && input.files[0];
-    preview.hidden = true;
     error.hidden = true;
     if (!file) return;
     var okType = /^image\/(jpeg|png|gif)$/.test(file.type);
@@ -296,9 +310,61 @@
       input.value = '';
       return;
     }
-    preview.querySelector('img').src = URL.createObjectURL(file);
-    preview.hidden = false;
+    uploading++;
+    input.disabled = true;
+    label.textContent = '正在上传…';
+    try {
+      box.querySelector('input[type=hidden]').value = await SleApi.upload(file);
+      showImage(box);
+      persist(false);
+    } catch (err) {
+      error.textContent = err.message;
+      error.hidden = false;
+    }
+    uploading--;
+    input.disabled = false;
+    input.value = '';
+    label.textContent = '点击上传图片';
   });
+
+  /* ---------- 药名联想 ---------- */
+  var drugList = document.createElement('ul'), drugTimer, drugAsk = 0;
+  drugList.className = 'drug-list';
+  drugList.hidden = true;
+
+  function closeDrugs() { clearTimeout(drugTimer); drugAsk++; drugList.hidden = true; }
+
+  form.addEventListener('input', function (e) {
+    var input = e.target;
+    if (!input.hasAttribute('data-drug')) return;
+    closeDrugs();
+    var kw = input.value.trim();
+    if (!kw) return;
+    drugTimer = setTimeout(async function () {
+      var ask = ++drugAsk, names;
+      try { names = await SleApi.drugs(input.dataset.drug, kw); } catch (err) { return; } /* 联想失败不影响手工填写 */
+      if (ask !== drugAsk || !names.length || document.activeElement !== input) return;
+      drugList.innerHTML = '';
+      names.slice(0, 20).forEach(function (n) {
+        var li = document.createElement('li');
+        li.textContent = n;
+        drugList.appendChild(li);
+      });
+      drugList.target = input;
+      input.insertAdjacentElement('afterend', drugList);
+      drugList.hidden = false;
+    }, 300);
+  });
+  /* 用 mousedown：赶在输入框失去焦点之前 */
+  drugList.addEventListener('mousedown', function (e) {
+    e.preventDefault();
+    if (e.target.tagName !== 'LI') return;
+    drugList.target.value = e.target.textContent;
+    closeDrugs();
+    refresh();
+    persist(false);
+  });
+  form.addEventListener('focusout', function (e) { if (e.target.hasAttribute('data-drug')) closeDrugs(); });
 
   form.addEventListener('input', function (e) {
     if (e.target.type === 'range') e.target.classList.remove('untouched');
@@ -318,16 +384,32 @@
   form.addEventListener('submit', function (e) { e.preventDefault(); });
 
   if (saveBtn) {
-    saveBtn.addEventListener('click', function () {
+    saveBtn.addEventListener('click', async function () {
+      if (uploading) { SLE.toast('图片正在上传，请稍候'); return; }
+      var label = saveBtn.textContent, wasSaved = stored.saved;
       persist(true);
-      SLE.toast('已保存');
-      var next = saveBtn.dataset.next;
-      if (next) setTimeout(function () { location.href = next; }, 350);
+      saveBtn.disabled = true;
+      saveBtn.textContent = '正在保存…';
+      try {
+        await SLE.submit(SLE.moduleOf(pid).key);
+        SLE.toast('已保存');
+        var next = saveBtn.dataset.next;
+        if (next) setTimeout(function () { location.href = next; }, 350);
+        else { saveBtn.disabled = false; saveBtn.textContent = label; }
+      } catch (e) {
+        /* 没有提交成功：内容仍在本页，恢复为未保存状态，可再点一次 */
+        stored.saved = wasSaved;
+        persist(false);
+        saveBtn.disabled = false;
+        saveBtn.textContent = label;
+        SLE.toast(e.message, 3500);
+      }
     });
   }
 
   restoreValues(stored.values || {});
   inferGates();
   if (notChecked) notChecked.checked = !!stored.notChecked;
+  form.querySelectorAll('.upload').forEach(showImage);
   refresh();
 })();
