@@ -6,7 +6,8 @@
    - [data-show-when="字段名=值1|值2"]  满足条件才显示；[data-hide-when] 相反
    - [data-gate]                       系统受累总开关：选「无」时本组各项一并记为「无」并收起
    - #notChecked                       「未查」开关，勾选后本页其余项目置灰
-   - [data-skip]                       单项「未查」（在标题右侧）：选中后该项其余内容置灰且不保存，再点一次取消
+   - [data-skip]                       单项「未查」（在标题右侧）：选中后该项其余内容置灰且不保存，再点一次取消；
+                                       该项已填数值/文字（或勾选多选项）时按钮自动隐藏
    - #recordTpl / #records / #addRecord 多条记录（模板里的 __IDX__ 会替换为序号）
    - #saveBtn[data-next]               保存后跳转的地址 */
 (function () {
@@ -117,7 +118,25 @@
     return valueOf(rule.slice(0, eq)).some(function (v) { return wanted.indexOf(v) > -1; });
   }
 
+  /* 单项「未查」管的范围：检验项目、单道题或整个分组 */
+  function skipBox(el) { return el.closest('.item,.question,.form-section'); }
+
+  function updateSkips() {
+    form.querySelectorAll('[data-skip]').forEach(function (el) {
+      var box = skipBox(el), badge = el.closest('.badge-toggle');
+      var filled = Array.prototype.some.call(box.querySelectorAll('input,textarea'), function (i) {
+        if (i.type === 'radio') return false;
+        return i.type === 'checkbox' ? i.checked : i.value.trim() !== '';
+      });
+      el.wasOn = el.checked;
+      badge.classList.toggle('is-checked', el.checked);
+      badge.classList.toggle('is-filled', filled && !el.checked);
+      box.classList.toggle('is-skipped', el.checked);
+    });
+  }
+
   function refresh() {
+    updateSkips();
     form.querySelectorAll('[data-show-when],[data-hide-when]').forEach(function (el) {
       el.hidden = el.dataset.showWhen ? !matches(el.dataset.showWhen) : matches(el.dataset.hideWhen);
     });
@@ -127,11 +146,6 @@
       var tip = document.getElementById('notCheckedTip');
       if (tip) tip.hidden = !skipAll;
     }
-    form.querySelectorAll('[data-skip]').forEach(function (el) {
-      el.wasOn = el.checked;
-      el.closest('.badge-toggle').classList.toggle('is-checked', el.checked);
-      el.closest('.form-section').classList.toggle('is-skipped', el.checked);
-    });
     form.querySelectorAll('input,textarea,select').forEach(function (el) {
       if (el === notChecked) return;
       /* 单项未查时，阴性/阳性仍可直接改选 */
@@ -187,9 +201,12 @@
   }
 
   /* ---------- 每道题的答案（进度、病例汇总共用） ---------- */
+  /* 未查的范围里只算一道题 */
+  function isSkipHead(skipped, q) { return skipped === q || skipped.querySelector('[data-label]') === q; }
+
   function answerOf(q) {
     var skipped = q.closest('.is-skipped');
-    if (skipped) return skipped.querySelector('[data-label]') === q ? '未查' : '';
+    if (skipped) return isSkipHead(skipped, q) ? '未查' : '';
     var typed = [], chosen = [];
     q.querySelectorAll('input,textarea,select').forEach(function (el) {
       if (el.disabled || el.type === 'file') return;
@@ -206,7 +223,7 @@
   function activeQuestions() {
     return Array.prototype.filter.call(form.querySelectorAll('[data-label]'), function (q) {
       var skipped = q.closest('.is-skipped');
-      if (skipped && skipped.querySelector('[data-label]') !== q) return false;
+      if (skipped && !isSkipHead(skipped, q)) return false;
       return !q.closest('[hidden]') && !q.hasAttribute('data-auto') && !q.hasAttribute('data-upload');
     });
   }
