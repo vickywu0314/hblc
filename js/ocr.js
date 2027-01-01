@@ -98,7 +98,14 @@
         g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
         g.imageSmoothingQuality = 'high';
         g.drawImage(img, 0, 0, c.width, c.height);
-        c.toBlob(function (blob) { if (blob) resolve(blob); else reject(new Error('IMAGE')); }, 'image/jpeg', 0.9);
+        /* 画质不能压太低：0.9 时小数点会丢（4.26 读成 426）；只有文件过大才降 */
+        (function save(quality) {
+          c.toBlob(function (blob) {
+            if (!blob) reject(new Error('IMAGE'));
+            else if (blob.size > 6 * 1024 * 1024 && quality > 0.9) save(0.9);
+            else resolve(blob);
+          }, 'image/jpeg', quality);
+        })(0.96);
       };
       img.src = url;
     });
