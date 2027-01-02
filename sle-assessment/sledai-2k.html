@@ -38,13 +38,13 @@
       <fieldset class="question" data-label="发热"><legend>发热</legend><p class="hint">&gt;38℃，排除感染原因</p><div class="choices inline"><label><input type="radio" name="p11_f022" value="无">无</label><label><input type="radio" name="p11_f022" value="有">有</label></div></fieldset>
       <fieldset class="question" data-label="血小板降低"><legend>血小板降低</legend><p class="hint">＜100×10⁹/L，排除药物原因</p><div class="choices inline"><label><input type="radio" name="p11_f023" value="无">无</label><label><input type="radio" name="p11_f023" value="有">有</label></div></fieldset>
       <fieldset class="question" data-label="白细胞减少"><legend>白细胞减少</legend><p class="hint">＜3×10⁹/L，除外药物因素</p><div class="choices inline"><label><input type="radio" name="p11_f024" value="无">无</label><label><input type="radio" name="p11_f024" value="有">有</label></div></fieldset>
-      <div class="readonly" data-label="总分" data-auto><span class="q">总分</span><output>—</output><p class="hint">计分规则待医学确认后接入，暂不自动计算。</p></div>
-      <div class="readonly" data-label="疾病活动度评价" data-auto><span class="q">疾病活动度评价</span><output>—</output><p class="hint">计分规则待医学确认后接入，暂不自动计算。</p></div>
+      <div class="readonly" data-label="总分" data-auto><span class="q">总分</span><output data-score="sledai2k">—</output><p class="hint"></p></div>
+      <div class="readonly" data-label="疾病活动度评价" data-auto><span class="q">疾病活动度评价</span><output>—</output><p class="hint">分级标准待医学确认后接入，暂不自动评价。</p></div>
     </section>
     <div class="bottom-action"><button class="primary" type="button" id="saveBtn" data-next="index.html">保存</button></div>
   </form>
 </main>
 <div class="toast" id="toast"></div>
-<script src="../js/sle-fields.js"></script><script src="../js/sle-api.js"></script><script src="../js/sle-store.js"></script><script src="../js/sle-form.js"></script>
+<script src="../js/sle-fields.js"></script><script src="../js/sle-api.js"></script><script src="../js/sle-rules.js"></script><script src="../js/sle-store.js"></script><script src="../js/sle-form.js"></script>
 </body>
 </html>

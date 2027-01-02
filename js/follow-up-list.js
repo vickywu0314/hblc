@@ -32,7 +32,7 @@
     box.querySelector('.visit-open').addEventListener('click', function () {
       if (busy || !SLE.confirmLeave()) return;
       run('正在加载…', async function () {
-        await SLE.openVisit(patient, v.caseId, baseline);
+        await SLE.openVisit(patient, v.caseId, baseline, visits[visits.length - 1].date);
         location.href = './patient-detail.html';
       });
     });

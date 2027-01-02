@@ -255,7 +255,10 @@
     });
     var date = review.querySelector('.ocr-date').value, dateInput = form.querySelector('input[type=date]');
     if (date && dateInput) dateInput.value = date;
-    picks[labels[0]].it.input.dispatchEvent(new Event('input', { bubbles: true }));
+    /* 异常状态以报告为准，不让表单按通用参考范围重新判断 */
+    var filled = new Event('input', { bubbles: true });
+    filled.keepStatus = true;
+    picks[labels[0]].it.input.dispatchEvent(filled);
     close();
     SLE.toast('已填充 ' + labels.length + ' 项' + (skipped ? '，' + skipped + ' 项未确认未填充' : '，请检查后保存'));
   }

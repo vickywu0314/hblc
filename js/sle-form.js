@@ -10,6 +10,10 @@
    - #recordTpl / #records / #addRecord 多条记录（模板里的 __IDX__ 会替换为序号）
    - input[data-drug="0|1|2"]          药名联想：0 全部 / 1 西药 / 2 中成药
    - .upload 里的 input[type=hidden]    上传成功后的图片地址，随表单一起提交
+   - [data-score]                      量表总分，计分规则在 sle-rules.js
+   - input[data-exclusive]             与同组其他选项互斥，勾选后其他选项置灰
+   - <body data-default="无">           第一次打开时单选题默认选中的值
+   - 必填项、检验参考范围也在 sle-rules.js
    - #saveBtn[data-next]               保存（提交该模块到后端）成功后跳转的地址 */
 (function () {
   var form = document.getElementById('pageForm');
@@ -52,7 +56,7 @@
     document.getElementById('addRecord').addEventListener('click', function () {
       addRecord();
       refresh();
-      persist(false);
+      persist();
     });
     records.addEventListener('click', function (e) {
       var del = e.target.closest('[data-record-del]');
@@ -60,7 +64,7 @@
       del.closest('[data-record]').remove();
       renumberRecords();
       refresh();
-      persist(false);
+      persist();
     });
   }
 
@@ -138,8 +142,13 @@
 
   function refresh() {
     updateSkips();
+    form.querySelectorAll('[data-exclusive]').forEach(function (el) {
+      if (el.checked) others(el).forEach(function (o) { o.checked = false; });
+    });
     form.querySelectorAll('[data-show-when],[data-hide-when]').forEach(function (el) {
       el.hidden = el.dataset.showWhen ? !matches(el.dataset.showWhen) : matches(el.dataset.hideWhen);
+      /* 附属选项随主选项一起取消 */
+      if (el.hidden && el.classList.contains('sub')) el.querySelector('input').checked = false;
     });
     var skipAll = !!(notChecked && notChecked.checked);
     if (notChecked) {
@@ -152,10 +161,16 @@
       /* 单项未查时，阴性/阳性仍可直接改选 */
       el.disabled = !!el.closest('[hidden]') || skipAll || (el.type !== 'radio' && !!el.closest('.is-skipped'));
     });
+    form.querySelectorAll('[data-exclusive]').forEach(function (el) {
+      if (el.checked) others(el).forEach(function (o) { o.disabled = true; });
+    });
     form.querySelectorAll('.add-record,[data-record-del]').forEach(function (el) { el.disabled = skipAll; });
     computeBmi();
+    computeScores();
     updateRanges();
     updateProgress();
+    markRequired();
+    if (requiredBar && !requiredBar.hidden) showMissing(missingRequired());
   }
 
   /* ---------- 自动计算：BMI = 体重(kg) / 身高(m)² ---------- */
@@ -165,6 +180,119 @@
     var h = parseFloat((form.querySelector('[data-role="height"]') || {}).value);
     var w = parseFloat((form.querySelector('[data-role="weight"]') || {}).value);
     out.textContent = h > 0 && w > 0 ? (w / Math.pow(h / 100, 2)).toFixed(1) : '—';
+  }
+
+  /* 同名的其他选项 */
+  function others(el) {
+    return Array.prototype.filter.call(form.querySelectorAll('[name="' + el.name + '"]'), function (o) { return o !== el; });
+  }
+
+  /* ---------- 量表总分 ---------- */
+  function computeScores() {
+    form.querySelectorAll('[data-score]').forEach(function (out) {
+      var r = SLE_RULES.SCORES[out.dataset.score].calc(collectValues());
+      out.textContent = r.value === undefined ? '—' : r.value;
+      var hint = out.parentNode.querySelector('.hint');
+      hint.textContent = r.tip || '';
+      hint.hidden = !r.tip;
+    });
+  }
+
+  /* ---------- 检验参考范围：显示范围，手工填数值时自动选正常/异常（仍可改选） ---------- */
+  var basic = SLE.loadPage('p05'), gender = basic ? basic.values.p05_f004 : '';
+
+  function showRefs() {
+    form.querySelectorAll('.item .control').forEach(function (el) {
+      var text = SLE_RULES.rangeText(el.name);
+      if (!text) return;
+      var p = document.createElement('p'), female = SLE_RULES.bySex(el.name);
+      p.className = 'hint ref';
+      p.textContent = '参考范围' + (female ? '（女性）' : '') + '：' + text + (female && gender !== '女' ? '，请按报告单判断' : '');
+      el.closest('.item').querySelector('.title-row').insertAdjacentElement('afterend', p);
+    });
+  }
+
+  function autoJudge(el) {
+    if (!SLE_RULES.rangeText(el.name) || (SLE_RULES.bySex(el.name) && gender !== '女')) return;
+    var result = SLE_RULES.judge(el.name, el.value, gender);
+    var radios = Array.prototype.slice.call(el.closest('.item').querySelectorAll('input[type=radio]:not([data-skip])'));
+    /* 已选「异常但无意义」且数值仍异常时保留 */
+    if (result === '异常' && radios.some(function (r) { return r.checked && r.value === '异常但无意义'; })) return;
+    radios.forEach(function (r) { r.checked = r.value === result; });
+  }
+
+  /* ---------- 必填 ---------- */
+  var required = SLE_RULES.REQUIRED[pid] || {};
+  var requiredBar = null;
+
+  function questionOf(name) {
+    var el = form.querySelector('[name="' + name + '"]:not([data-skip])');
+    return el ? el.closest('[data-label]') : null;
+  }
+
+  function isAnswered(q) {
+    if (!q.classList.contains('item')) return !!answerOf(q);
+    return q.classList.contains('is-skipped') || q.querySelector('.control').value.trim() !== '';
+  }
+
+  function recordNodes() { return records ? Array.prototype.slice.call(records.querySelectorAll('[data-record]')) : []; }
+
+  function recordEmpty(node) {
+    return !Array.prototype.some.call(node.querySelectorAll('input,textarea'), function (el) {
+      return el.type === 'radio' ? el.checked : el.type !== 'file' && el.value.trim() !== '';
+    });
+  }
+
+  /* 当前条件下的必填题：[{ label, qs }]，qs 里有一题已填即可 */
+  function requiredGroups() {
+    var out = [];
+    function one(name) { var q = questionOf(name); if (q) out.push({ label: q.dataset.label, qs: [q] }); }
+    if (required.all) activeQuestions().forEach(function (q) { out.push({ label: q.dataset.label, qs: [q] }); });
+    (required.each || []).forEach(function (s) { one(pid + '_' + s); });
+    (required.any || []).forEach(function (g) {
+      out.push({ label: g[0], qs: g[1].map(function (s) { return questionOf(pid + '_' + s); }) });
+    });
+    (required.when || []).forEach(function (w) {
+      if (valueOf(pid + '_' + w[0]).indexOf(w[1]) > -1) w[2].forEach(function (s) { one(pid + '_' + s); });
+    });
+    if (required.record) recordNodes().forEach(function (node, i, all) {
+      if (recordEmpty(node) && !all.every(recordEmpty)) return; /* 多加的空白记录不提交，也不算漏填 */
+      required.record.forEach(function (s) { one(pid + '_' + s + '__' + node.dataset.recordId); });
+    });
+    return out;
+  }
+
+  function markRequired() {
+    form.querySelectorAll('.req').forEach(function (el) { el.classList.remove('req'); });
+    requiredGroups().forEach(function (g) { g.qs.forEach(function (q) { q.classList.add('req'); }); });
+  }
+
+  function missingRequired() {
+    /* 一条用药记录都没写：可能本次没有用药，单独提示，不算漏填 */
+    if (required.record && recordNodes().every(recordEmpty)) return { none: true, list: [] };
+    return { list: requiredGroups().filter(function (g) { return !g.qs.some(isAnswered); }) };
+  }
+
+  /* 漏填提示：可以回去补，也可以先保存（模块不会显示为已完成） */
+  function showMissing(miss) {
+    form.querySelectorAll('.is-missing').forEach(function (el) { el.classList.remove('is-missing'); });
+    var open = miss.none || miss.list.length;
+    if (!requiredBar) {
+      if (!open) return;
+      requiredBar = document.createElement('div');
+      requiredBar.className = 'required-bar';
+      requiredBar.innerHTML = '<p></p><button type="button"></button>';
+      requiredBar.querySelector('button').addEventListener('click', function () { save(!!requiredBar.none); });
+      saveBtn.parentNode.insertBefore(requiredBar, saveBtn);
+    }
+    requiredBar.hidden = !open;
+    requiredBar.none = miss.none;
+    if (!open) return;
+    miss.list.forEach(function (g) { g.qs.forEach(function (q) { q.classList.add('is-missing'); }); });
+    var labels = miss.list.slice(0, 3).map(function (g) { return g.label; }).join('、');
+    requiredBar.querySelector('p').textContent = miss.none ? '还没有填写用药记录。如果本次没有用药，可以直接保存。' :
+      '还有 ' + miss.list.length + ' 项必填未填：' + labels + (miss.list.length > 3 ? ' 等' : '') + '。';
+    requiredBar.querySelector('button').textContent = miss.none ? '本次没有用药，直接保存' : '先保存，稍后补填';
   }
 
   /* ---------- 系统受累总开关 ---------- */
@@ -257,7 +385,8 @@
     return Object.keys(off).filter(function (n) { return !on[n]; });
   }
 
-  function persist(markSaved) {
+  /* saved：true / false 改为已完成 / 未完成，其他值保持原状态 */
+  function persist(saved) {
     var recordIds = [];
     if (records) records.querySelectorAll('[data-record]').forEach(function (n) { recordIds.push(Number(n.dataset.recordId)); });
     var skipAll = !!(notChecked && notChecked.checked);
@@ -267,7 +396,7 @@
       recordIds: recordIds,
       notChecked: skipAll,
       answered: skipAll ? 1 : updateProgress(),
-      saved: markSaved || stored.saved
+      saved: typeof saved === 'boolean' ? saved : stored.saved
     };
     SLE.savePage(pid, stored);
   }
@@ -289,7 +418,7 @@
     del.addEventListener('click', function () {
       box.querySelector('input[type=hidden]').value = '';
       showImage(box);
-      persist(false);
+      persist();
     });
     preview.appendChild(del);
   }
@@ -316,7 +445,7 @@
     try {
       box.querySelector('input[type=hidden]').value = await SleApi.upload(file);
       showImage(box);
-      persist(false);
+      persist();
     } catch (err) {
       error.textContent = err.message;
       error.hidden = false;
@@ -362,7 +491,7 @@
     drugList.target.value = e.target.textContent;
     closeDrugs();
     refresh();
-    persist(false);
+    persist();
   });
   form.addEventListener('focusout', function (e) { if (e.target.hasAttribute('data-drug')) closeDrugs(); });
 
@@ -370,45 +499,62 @@
     if (e.target.type === 'range') e.target.classList.remove('untouched');
     var gate = e.target.closest('[data-gate]');
     if (gate) applyGate(gate, e.target.value);
+    if (!e.keepStatus && e.target.closest('.item') && e.target.classList.contains('control')) autoJudge(e.target);
     refresh();
-    persist(false);
+    persist();
   });
-  form.addEventListener('change', function () { refresh(); persist(false); });
+  form.addEventListener('change', function () { refresh(); persist(); });
   form.addEventListener('click', function (e) {
     var el = e.target;
     if (!el.hasAttribute('data-skip') || !el.wasOn) return;
     el.checked = false;
     refresh();
-    persist(false);
+    persist();
   });
   form.addEventListener('submit', function (e) { e.preventDefault(); });
 
+  async function save(complete) {
+    if (uploading) { SLE.toast('图片正在上传，请稍候'); return; }
+    var label = saveBtn.textContent, wasSaved = stored.saved;
+    var bar = requiredBar && requiredBar.querySelector('button');
+    persist(complete);
+    saveBtn.disabled = true;
+    if (bar) bar.disabled = true;
+    saveBtn.textContent = '正在保存…';
+    try {
+      await SLE.submit(SLE.moduleOf(pid).key);
+      SLE.toast('已保存');
+      var next = saveBtn.dataset.next;
+      if (next) { setTimeout(function () { location.href = next; }, 350); return; }
+    } catch (e) {
+      /* 没有提交成功：内容仍在本页，恢复原来的完成状态，可再点一次 */
+      persist(!!wasSaved);
+      SLE.toast(e.message, 3500);
+    }
+    saveBtn.disabled = false;
+    if (bar) bar.disabled = false;
+    saveBtn.textContent = label;
+  }
+
   if (saveBtn) {
-    saveBtn.addEventListener('click', async function () {
-      if (uploading) { SLE.toast('图片正在上传，请稍候'); return; }
-      var label = saveBtn.textContent, wasSaved = stored.saved;
-      persist(true);
-      saveBtn.disabled = true;
-      saveBtn.textContent = '正在保存…';
-      try {
-        await SLE.submit(SLE.moduleOf(pid).key);
-        SLE.toast('已保存');
-        var next = saveBtn.dataset.next;
-        if (next) setTimeout(function () { location.href = next; }, 350);
-        else { saveBtn.disabled = false; saveBtn.textContent = label; }
-      } catch (e) {
-        /* 没有提交成功：内容仍在本页，恢复为未保存状态，可再点一次 */
-        stored.saved = wasSaved;
-        persist(false);
-        saveBtn.disabled = false;
-        saveBtn.textContent = label;
-        SLE.toast(e.message, 3500);
+    saveBtn.addEventListener('click', function () {
+      var miss = missingRequired();
+      if (!miss.none && !miss.list.length) { save(true); return; }
+      showMissing(miss);
+      if (miss.none) requiredBar.scrollIntoView({ block: 'center' });
+      else {
+        miss.list[0].qs[0].scrollIntoView({ block: 'center' });
+        SLE.toast('还有 ' + miss.list.length + ' 项必填未填', 2500);
       }
     });
   }
 
   restoreValues(stored.values || {});
   inferGates();
+  if (document.body.dataset.default && !SLE.loadPage(pid)) {
+    form.querySelectorAll('input[type=radio][value="' + document.body.dataset.default + '"]').forEach(function (el) { el.checked = true; });
+  }
+  showRefs();
   if (notChecked) notChecked.checked = !!stored.notChecked;
   form.querySelectorAll('.upload').forEach(showImage);
   refresh();

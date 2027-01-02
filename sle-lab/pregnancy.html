@@ -16,7 +16,7 @@
   <form id="pageForm" autocomplete="off" novalidate>
     <section class="form-section">
       <label class="field" data-label="样本采集日期"><span class="q">样本采集日期</span><input class="control" type="date" name="p51_f001"></label>
-      <fieldset class="question" data-label="试验类型"><legend><span class="title-row"><span>试验类型</span><label class="badge-toggle"><input type="radio" data-skip name="p51_skip" value="未查">未查</label></span></legend><div class="choices"><label><input type="checkbox" name="p51_f002" value="尿妊娠，妊娠试验结果">尿妊娠，妊娠试验结果</label><label><input type="checkbox" name="p51_f002" value="血妊娠（人绒毛膜促性腺激素，HCG）">血妊娠（人绒毛膜促性腺激素，HCG）</label><label><input type="checkbox" name="p51_f002" value="不适用">不适用</label></div></fieldset>
+      <fieldset class="question" data-label="试验类型"><legend><span class="title-row"><span>试验类型</span><label class="badge-toggle"><input type="radio" data-skip name="p51_skip" value="未查">未查</label></span></legend><div class="choices"><label><input type="checkbox" name="p51_f002" value="尿妊娠，妊娠试验结果">尿妊娠，妊娠试验结果</label><label><input type="checkbox" name="p51_f002" value="血妊娠（人绒毛膜促性腺激素，HCG）">血妊娠（人绒毛膜促性腺激素，HCG）</label><label><input type="checkbox" name="p51_f002" value="不适用" data-exclusive>不适用</label></div></fieldset>
       <fieldset class="question" data-label="尿妊娠试验结果" data-show-when="p51_f002=尿妊娠，妊娠试验结果"><legend>尿妊娠试验结果</legend><div class="choices inline"><label><input type="radio" name="p51_f003" value="阴性">阴性</label><label><input type="radio" name="p51_f003" value="阳性">阳性</label></div></fieldset>
       <div class="field" data-label="血妊娠检查值" data-show-when="p51_f002=血妊娠（人绒毛膜促性腺激素，HCG）"><span class="q">血妊娠检查值</span><div class="value"><input class="control" type="number" step="any" inputmode="decimal" name="p51_f004" aria-label="血妊娠检查值" data-unit="mIU/mL"><span class="unit">mIU/mL</span></div></div>
       <fieldset class="question" data-label="血妊娠试验结果" data-show-when="p51_f002=血妊娠（人绒毛膜促性腺激素，HCG）"><legend>血妊娠试验结果</legend><div class="choices inline"><label><input type="radio" name="p51_f005" value="阴性">阴性</label><label><input type="radio" name="p51_f005" value="阳性">阳性</label></div></fieldset>
@@ -25,6 +25,6 @@
   </form>
 </main>
 <div class="toast" id="toast"></div>
-<script src="../js/sle-fields.js"></script><script src="../js/sle-api.js"></script><script src="../js/sle-store.js"></script><script src="../js/sle-form.js"></script>
+<script src="../js/sle-fields.js"></script><script src="../js/sle-api.js"></script><script src="../js/sle-rules.js"></script><script src="../js/sle-store.js"></script><script src="../js/sle-form.js"></script>
 </body>
 </html>

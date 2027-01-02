@@ -124,3 +124,14 @@ legend .title-row{margin:0}
 .drug-list{list-style:none;margin:6px 0 0;padding:0;max-height:220px;overflow-y:auto;border:1px solid #dde3ea;border-radius:8px;background:#fff}
 .drug-list li{padding:11px 12px;font-size:15px;border-bottom:1px solid #f0f2f5}
 .drug-list li:last-child{border-bottom:0}
+
+/* 必填、参考范围、附属选项 */
+.req>.q::after,.req>legend::after,.item.req h3::after{content:" *";color:#d93025}
+.req>legend:has(.title-row)::after{content:none}
+.is-missing{outline:1px solid #f0a19a;outline-offset:6px;border-radius:4px}
+.item.is-missing{outline-offset:0}
+.hint.ref{margin:-4px 0 8px}
+.choices .sub{padding-left:28px;font-size:14px;color:#555}
+.required-bar{margin:0 0 12px;padding:12px;border-radius:8px;background:#fff6f5;font-size:13px;line-height:1.6;color:#a3261d}
+.required-bar p{margin:0 0 10px}
+.required-bar button{width:100%;min-height:40px;border:1px solid #168bdd;border-radius:4px;background:#fff;color:#168bdd}

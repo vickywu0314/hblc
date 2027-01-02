@@ -1,9 +1,11 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffffff"><title>录入开始</title><link rel="stylesheet" href="./css/common.css"><style>.detail-main{padding-bottom:92px!important}.mname,.mdesc{display:block}.mdesc{line-height:1.5}[data-part=jy]{border-bottom:0;padding-bottom:10px}.ocr-entry{display:flex;align-items:center;gap:10px;margin:0 14px 14px;padding:11px 12px;border-radius:10px;background:linear-gradient(90deg,#dff1ee,#f1f9f7);color:#0f766e;text-decoration:none}.ocr-entry svg{width:26px;height:26px;flex:none}.ocr-text{flex:1;min-width:0}.ocr-text b,.ocr-text small{display:block}.ocr-text b{font-size:13px}.ocr-text small{margin-top:3px;font-size:11px;line-height:1.5;color:#5f8a85}.ocr-go{flex:none;padding:8px 13px;border-radius:999px;background:#0f766e;color:#fff;font-size:12px;font-weight:650}.ocr-entry+.module{border-top:1px solid #eef1f5}</style></head><body data-need-visit>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffffff"><title>录入开始</title><link rel="stylesheet" href="./css/common.css"><style>.detail-main{padding-bottom:92px!important}[hidden]{display:none!important}.visit-date-card{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px}.visit-date-card label{font-size:14px;font-weight:600}.visit-date-card input{min-height:38px;padding:6px 10px;border:1px solid #d4d7dc;border-radius:8px;background:#fff;font:inherit;font-size:14px}.mname,.mdesc{display:block}.mdesc{line-height:1.5}[data-part=jy]{border-bottom:0;padding-bottom:10px}.ocr-entry{display:flex;align-items:center;gap:10px;margin:0 14px 14px;padding:11px 12px;border-radius:10px;background:linear-gradient(90deg,#dff1ee,#f1f9f7);color:#0f766e;text-decoration:none}.ocr-entry svg{width:26px;height:26px;flex:none}.ocr-text{flex:1;min-width:0}.ocr-text b,.ocr-text small{display:block}.ocr-text b{font-size:13px}.ocr-text small{margin-top:3px;font-size:11px;line-height:1.5;color:#5f8a85}.ocr-go{flex:none;padding:8px 13px;border-radius:999px;background:#0f766e;color:#fff;font-size:12px;font-weight:650}.ocr-entry+.module{border-top:1px solid #eef1f5}</style></head><body data-need-visit>
 <!-- 对应原型 P04「主页」（录入开始）。App WebView 页面，不设置 H5 顶部导航。
      data-part 对应 js/sle-store.js 里 MODULES 的 key。 -->
 <main class="detail-main">
 <section class="card patient-card"><div class="avatar" id="avatar">患</div><div class="pbody"><div class="pname" id="pname">患者</div><div class="pid" id="pid"></div></div></section>
 <section class="card progress-card"><div class="progress-top"><div class="progress-title">资料完成度</div><div class="progress-num" id="progressNum">0 / 11</div></div><div class="bar"><i id="progressBar" style="width:0"></i></div></section>
+
+<section class="card visit-date-card" id="visitDateCard" hidden><label for="visitDate">访视日期</label><input type="date" id="visitDate"></section>
 
 <div class="group"><div class="group-title">一般资料</div><div class="module-card">
 
@@ -122,4 +124,4 @@
 </div></div>
 </main>
 <div class="bottom"><button class="primary" id="viewCase">查看随诊病例</button></div><div class="toast" id="toast"></div>
-<script src="./js/sle-fields.js"></script><script src="./js/sle-api.js"></script><script src="./js/sle-store.js"></script><script src="./js/patient-detail.js"></script></body></html>
+<script src="./js/sle-fields.js"></script><script src="./js/sle-api.js"></script><script src="./js/sle-rules.js"></script><script src="./js/sle-store.js"></script><script src="./js/patient-detail.js"></script></body></html>

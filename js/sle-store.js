@@ -6,11 +6,12 @@
   var FIELDS = window.SLE_FIELDS;
 
   /* 主页的 11 个模块。pages 为该模块包含的原型页面 ID（对应 docs/prototype/screens.json）。
+     baseOnly = 只在初次（基线）录入。
      rule: all = 全部页面保存后算完成；any = 任意一页保存即算完成（辨证施治按实际证型填写）。 */
   var MODULES = [
-    { key: 'jbxx', name: '基本信息', pages: ['p05', 'p06'], rule: 'all' },
-    { key: 'jwbs', name: '既往病史及合并症', pages: ['p07', 'p08'], rule: 'all' },
-    { key: 'zls', name: 'SLE治疗史', pages: ['p09'], rule: 'all' },
+    { key: 'jbxx', name: '基本信息', pages: ['p05', 'p06'], rule: 'all', baseOnly: true },
+    { key: 'jwbs', name: '既往病史及合并症', pages: ['p07', 'p08'], rule: 'all', baseOnly: true },
+    { key: 'zls', name: 'SLE治疗史', pages: ['p09'], rule: 'all', baseOnly: true },
     { key: 'zhpg', name: 'SLE疾病综合评估', pages: ['p11', 'p12', 'p13', 'p14', 'p15', 'p16', 'p17', 'p18', 'p19', 'p20', 'p21', 'p22', 'p23', 'p24', 'p25'], rule: 'all' },
     { key: 'zysm', name: '中医舌脉', pages: ['p26'], rule: 'all' },
     { key: 'bzsz', name: '中医辨证施治', pages: ['p28', 'p29', 'p30', 'p31', 'p32', 'p33', 'p34', 'p35', 'p36'], rule: 'any' },
@@ -128,6 +129,8 @@
       if (F.box) {
         var same = m.pages.filter(function (p) { return FIELDS[p].box === F.box; });
         target.finish = pagesState(same, 'all', c) === 'done';
+        var score = SLE_RULES.SCORES[F.box];
+        if (score && score.page === pid) target.totalScore = score.calc(page.values).value || '';
       }
     });
     if (out.drugs) out.drugs = out.drugs.filter(hasValue);
@@ -204,17 +207,19 @@
     }
     begin({
       caseId: null, patientId: Number(patient.patientId), name: name, idCard: idCard, researchNo: researchNo,
-      visitDate: today(), baseline: !visits.length, known: visits.map(function (v) { return v.caseId; })
+      visitDate: today(), baseline: !visits.length, known: visits.map(function (v) { return v.caseId; }),
+      baseDate: visits.length ? visits[visits.length - 1].date : ''
     }, carry);
   }
 
-  async function openVisit(patient, caseId, baseline) {
+  /* baseDate = 基线访问的日期：随访日期不能早于它（记录按日期排序，最早的一条算基线） */
+  async function openVisit(patient, caseId, baseline, baseDate) {
     var d = await SleApi.detail(patient.patientId, caseId, PARTS);
     var j = d.jbxx || {};
     var ok = write({
       visit: {
         caseId: Number(caseId), patientId: Number(patient.patientId), name: d.name || j.name || patient.name, idCard: d.idCard || j.idCard || '',
-        researchNo: d.researchNo || '', visitDate: String(d.visitDate || '').slice(0, 10) || today(), baseline: baseline, known: []
+        researchNo: d.researchNo || '', visitDate: String(d.visitDate || '').slice(0, 10) || today(), baseline: baseline, baseDate: baseDate || '', known: []
       },
       pages: readDetail(d)
     });
@@ -268,10 +273,26 @@
         if (ids.researchNo) x.visit.researchNo = ids.researchNo;
         delete x.visit.pending;
       });
-      if (part === 'jbxx') { clean('jbxx'); return; }
+      clean('jbxx');
+      if (part === 'jbxx') return;
     }
     await post(part, buildModule(part, c));
     clean(part);
+  }
+
+  /* 随访不显示「纳入标准」页，访视日期在录入主页改。已有记录时立即提交 */
+  async function setVisitDate(date) {
+    var before = loadCase();
+    update(function (c) {
+      var p = c.pages.p06 || (c.pages.p06 = { values: {}, hidden: [], recordIds: [], answered: 0, saved: false });
+      if (!p.values.p06_f007) p.answered++;
+      p.values.p06_f007 = date;
+      p.dirty = true;
+      c.visit.visitDate = date;
+    });
+    if (before.visit.caseId == null) return false;
+    try { await submit('jbxx'); } catch (e) { write(before); throw e; }
+    return true;
   }
 
   function clean(part) {
@@ -332,6 +353,8 @@
     startVisit: startVisit,
     openVisit: openVisit,
     submit: submit,
+    setVisitDate: setVisitDate,
+    today: today,
     pageState: pageState,
     pagesState: pagesState,
     toast: toast

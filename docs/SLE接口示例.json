@@ -152,8 +152,8 @@
   },
   "zls": {
     "historyStatus": "有",
-    "onsetDate": "2026-05-06",
-    "firstDiagnosisDate": "2026-05-06",
+    "onsetDate": "2026-05",
+    "firstDiagnosisDate": "2026-05",
     "chiefComplaint": "测试文字",
     "previousDrugTherapy": "有",
     "drugs": [
@@ -184,11 +184,12 @@
     ],
     "familyRelation": "测试文字",
     "familyStatus": "测试文字",
-    "familyDiagnosisDate": "2026-05-06",
+    "familyDiagnosisDate": "2026-05",
     "finish": true
   },
   "zhpg": {
     "sledai2k": {
+      "totalScore": "103",
       "assessDate": "2026-05-06",
       "seizure": "有",
       "psychosis": "有",
@@ -216,6 +217,7 @@
       "finish": true
     },
     "sleDas": {
+      "totalScore": "116.08",
       "swollenJointCount": "12",
       "mucocutaneousVasculitis": "是",
       "vasculitisOrChilblain": "是",
@@ -261,6 +263,7 @@
       "finish": true
     },
     "sdi": {
+      "totalScore": "40",
       "assessDate": "2026-05-06",
       "ocular": [
         "任何白内障病史",

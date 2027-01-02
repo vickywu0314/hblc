@@ -16,8 +16,8 @@
     <section class="form-section">
       <h2 class="sec-title" data-h="SLE治疗史">SLE治疗史</h2>
       <fieldset class="question" data-label="病史情况"><legend>病史情况</legend><div class="choices inline"><label><input type="radio" name="p09_f002" value="无">无</label><label><input type="radio" name="p09_f002" value="未知">未知</label><label><input type="radio" name="p09_f002" value="有">有</label></div></fieldset>
-      <label class="field" data-label="首发时间"><span class="q">首发时间</span><input class="control" type="date" name="p09_f003"></label>
-      <label class="field" data-label="首次诊断日期"><span class="q">首次诊断日期</span><input class="control" type="date" name="p09_f004"></label>
+      <label class="field" data-label="首发时间"><span class="q">首发时间（年/月）</span><input class="control" type="month" placeholder="例如 2026-05" name="p09_f003"></label>
+      <label class="field" data-label="首次诊断日期"><span class="q">首次诊断日期（年/月）</span><input class="control" type="month" placeholder="例如 2026-05" name="p09_f004"></label>
       <label class="field" data-label="主诉"><span class="q">主诉</span><textarea class="control" name="p09_f005" rows="3"></textarea></label>
     </section>
     <section class="form-section">
@@ -55,12 +55,12 @@
       <h2 class="sec-title" data-h="SLE家族史">SLE家族史</h2>
       <label class="field" data-label="与患者关系"><span class="q">与患者关系</span><input class="control" type="text" name="p09_f030"></label>
       <label class="field" data-label="现状"><span class="q">现状</span><input class="control" type="text" name="p09_f031"></label>
-      <label class="field" data-label="确诊时间"><span class="q">确诊时间</span><input class="control" type="date" name="p09_f032"></label>
+      <label class="field" data-label="确诊时间"><span class="q">确诊时间（年/月）</span><input class="control" type="month" placeholder="例如 2026-05" name="p09_f032"></label>
     </section>
     <div class="bottom-action"><button class="primary" type="button" id="saveBtn" data-next="../patient-detail.html">保存</button></div>
   </form>
 </main>
 <div class="toast" id="toast"></div>
-<script src="../js/sle-fields.js"></script><script src="../js/sle-api.js"></script><script src="../js/sle-store.js"></script><script src="../js/sle-form.js"></script>
+<script src="../js/sle-fields.js"></script><script src="../js/sle-api.js"></script><script src="../js/sle-rules.js"></script><script src="../js/sle-store.js"></script><script src="../js/sle-form.js"></script>
 </body>
 </html>

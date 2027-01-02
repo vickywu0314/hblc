@@ -6,6 +6,7 @@
   var data = SLE.loadCase();
   var body = document.getElementById('cvBody');
   var shown = 0;
+  var JUDGE = { 1: '正常', 2: '异常无临床意义', 3: '异常有临床意义', 4: '未查' };
 
   document.getElementById('cvName').textContent = visit.name;
   document.getElementById('cvMeta').textContent = [visit.researchNo, visit.baseline ? '基线访问' : '随诊', visit.visitDate].filter(Boolean).join(' · ');
@@ -29,6 +30,7 @@
       /* 系统受累总开关选「无」：本组各项都是「无」，不再逐条列出 */
       if (/Involved$/.test(row[1]) && v === '无') closed = true;
       if (/ImageUrl$/.test(row[1])) { out.push({ label: row[2].replace('上传', ''), value: v, image: true }); return; }
+      if (pid === 'p43' && JUDGE[v] && /Result$/.test(row[1])) v = JUDGE[v];
       if (row[3]) v += ' ' + row[3];
       /* 检验项目：判定在前、数值在后，合成一行 */
       if (last && last.label === row[2] && last.key === row[1] + 'Result') { last.value = v + '（' + last.value + '）'; last = null; return; }
@@ -39,6 +41,11 @@
         if (h > 0 && w > 0) out.push({ label: 'BMI', value: (w / Math.pow(h / 100, 2)).toFixed(1) });
       }
     });
+    var score = SLE_RULES.SCORES[SLE_FIELDS[pid].box];
+    if (score && score.page === pid) {
+      var total = score.calc(page.values).value;
+      if (total !== undefined) out.push({ label: '总分', value: total });
+    }
     return out.filter(function (r, i) { return !r.h || (out[i + 1] && !out[i + 1].h); });
   }
 

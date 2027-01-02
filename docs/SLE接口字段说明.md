@@ -211,13 +211,13 @@
 | 字段 | 含义 | 类型 | 取值 / 单位 |
 |---|---|---|---|
 | `historyStatus` | 病史情况 | string，单选 | 无 / 未知 / 有 |
-| `onsetDate` | 首发时间 | string，日期 | YYYY-MM-DD |
-| `firstDiagnosisDate` | 首次诊断日期 | string，日期 | YYYY-MM-DD |
+| `onsetDate` | 首发时间 | string，年月 | YYYY-MM（旧数据可能带日） |
+| `firstDiagnosisDate` | 首次诊断日期 | string，年月 | YYYY-MM（旧数据可能带日） |
 | `chiefComplaint` | 主诉 | string，多行文本 |  |
 | `previousDrugTherapy` | 既往药物治疗 | string，单选 | 无 / 有 |
 | `familyRelation` | 与患者关系 | string，文本 |  |
 | `familyStatus` | 现状 | string，文本 |  |
-| `familyDiagnosisDate` | 确诊时间 | string，日期 | YYYY-MM-DD |
+| `familyDiagnosisDate` | 确诊时间 | string，年月 | YYYY-MM（旧数据可能带日） |
 
 `zls.drugs`：对象数组，既往药物，页面最多 3 条，空记录不提交。
 
@@ -237,6 +237,7 @@
 
 | 字段 | 含义 | 类型 | 取值 / 单位 |
 |---|---|---|---|
+| `totalScore` | 总分 | string，数字 | 前端自动计算；未填完为 `""` |
 | `assessDate` | 评估日期 | string，日期 | YYYY-MM-DD |
 | `seizure` | 新发癫痫 | string，单选 | 无 / 有 |
 | `psychosis` | 精神病 | string，单选 | 无 / 有 |
@@ -266,6 +267,7 @@
 
 | 字段 | 含义 | 类型 | 取值 / 单位 |
 |---|---|---|---|
+| `totalScore` | SLE-DAS 结果 | string，数字 | 前端自动计算，两位小数；未填完为 `""` |
 | `swollenJointCount` | 1. 28个关节中肿胀关节数量 SJC，范围0–28 | string，数字 | 个 |
 | `mucocutaneousVasculitis` | 2. 皮肤黏膜血管炎 | string，单选 | 是 / 否 |
 | `vasculitisOrChilblain` | 3. 皮肤黏膜血管炎或冻疮样狼疮 | string，单选 | 是 / 否 |
@@ -317,17 +319,18 @@
 
 | 字段 | 含义 | 类型 | 取值 / 单位 |
 |---|---|---|---|
+| `totalScore` | 总分 | string，数字 | 前端自动计算；未评估为 `""` |
 | `assessDate` | 评估日期 | string，日期 | YYYY-MM-DD |
 | `ocular` | 眼 | string[]，多选 | 任何白内障病史 / 视网膜病变或视神经萎缩 |
-| `neuropsychiatric` | 神经精神系统 | string[]，多选 | 认知损害或严重精神病 / 癫痫样症状需要治疗6个月以上 / 颅神经或外周神经病（除外视神经） / 横贯性脊髓炎 / 脑血管意外病史 |
-| `peripheralVascular` | 外周血管 | string[]，多选 | 跛行持续6个月 / 较小组织丧失 / 明显组织丧失（如手指或肢体） / 静脉血栓伴肿胀、溃疡或静脉瘀滞 |
-| `gastrointestinal` | 消化系统 | string[]，多选 | 十二指肠以下肠、脾、肝或胆囊梗死 / 肠系膜功能不全 / 慢性腹膜炎 / 上消化道狭窄或手术病史 / 胆囊梗死或切除病史 |
+| `neuropsychiatric` | 神经精神系统 | string[]，多选 | 认知损害或严重精神病 / 癫痫样症状需要治疗6个月以上 / 颅神经或外周神经病（除外视神经） / 横贯性脊髓炎 / 脑血管意外病史 / 脑血管意外病史（多于1次） |
+| `peripheralVascular` | 外周血管 | string[]，多选 | 跛行持续6个月 / 较小组织丧失 / 明显组织丧失（如手指或肢体） / 明显组织丧失（如手指或肢体）（多于1处） / 静脉血栓伴肿胀、溃疡或静脉瘀滞 |
+| `gastrointestinal` | 消化系统 | string[]，多选 | 十二指肠以下肠、脾、肝或胆囊梗死 / 肠系膜功能不全 / 慢性腹膜炎 / 上消化道狭窄或手术病史 / 胆囊梗死或切除病史 / 胆囊梗死或切除病史（多于1处） |
 | `renal` | 肾脏 | string[]，多选 | 肾小球滤过率<50% / 尿蛋白≥3.5g/24hr / 终末期肾脏病 |
 | `pulmonary` | 肺部 | string[]，多选 | 肺动脉高压 / 肺纤维化 / 缩减肺 / 胸膜纤维化 / 肺梗死 |
-| `musculoskeletal` | 骨骼肌肉系统 | string[]，多选 | 肌肉萎缩或无力 / 致畸性或浸蚀性关节炎 / 骨质疏松伴有骨折或椎骨压缩 / 无血管性坏死 / 骨髓炎 |
+| `musculoskeletal` | 骨骼肌肉系统 | string[]，多选 | 肌肉萎缩或无力 / 致畸性或浸蚀性关节炎 / 骨质疏松伴有骨折或椎骨压缩 / 无血管性坏死 / 无血管性坏死（多于1次） / 骨髓炎 |
 | `skin` | 皮肤 | string[]，多选 | 慢性瘢痕样脱发 / 广泛粘膜瘢痕形成 / 皮肤溃疡持续6个月 |
-| `cardiovascular` | 心血管系统 | string[]，多选 | 心绞痛或冠状动脉搭桥术后 / 心肌梗死病史 / 心肌病 / 胸膜病变 / 心包炎持续6个月或心包切除术后 |
-| `other` | 其他 | string[]，多选 | 性腺早衰 / 糖尿病 / 恶性肿瘤 |
+| `cardiovascular` | 心血管系统 | string[]，多选 | 心绞痛或冠状动脉搭桥术后 / 心肌梗死病史 / 心肌梗死病史（多于1次） / 心肌病 / 胸膜病变 / 心包炎持续6个月或心包切除术后 |
+| `other` | 其他 | string[]，多选 | 性腺早衰 / 糖尿病 / 恶性肿瘤 / 恶性肿瘤（多于1处） |
 
 #### `zhpg.sf36` SF-36（9 页合成一个对象）
 
