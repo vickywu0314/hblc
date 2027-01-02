@@ -1,11 +1,9 @@
 /* 查看随诊病例：按模块列出当前记录已录入的内容，题目和顺序取自 sle-fields.js。
-   「导出病历」暂用浏览器打印（可另存为 PDF），正式的导出格式与 App 接口待定。 */
+   「导出病历」与纤维肌痛 H5 一致：前端生成 PDF，见 case-export.js。 */
 (function () {
   var visit = SLE.visit();
   if (!visit) return;
-  var data = SLE.loadCase();
-  var body = document.getElementById('cvBody');
-  var shown = 0;
+  var data;
   var JUDGE = { 1: '正常', 2: '异常无临床意义', 3: '异常有临床意义', 4: '未查' };
 
   document.getElementById('cvName').textContent = visit.name;
@@ -62,30 +60,38 @@
     return out;
   }
 
-  SLE.MODULES.forEach(function (m) {
-    var sec = el('section', 'card cv-sec'), lastTitle = m.name, any = false;
-    sec.appendChild(el('h2', '', m.name));
-    m.pages.forEach(function (pid) {
-      var rows = pageRows(pid), title = SLE_FIELDS[pid].title;
-      if (!rows.length) return;
-      any = true;
-      if (title !== lastTitle) sec.appendChild(el('div', 'cv-sub', title));
-      lastTitle = title;
-      rows.forEach(function (row) {
-        if (row.h) { sec.appendChild(el('div', 'cv-sub', row.h)); return; }
-        var line = el('div', 'cv-row');
-        line.appendChild(el('span', 'k', row.label));
-        var v = line.appendChild(el('span', 'v', row.image ? undefined : row.value));
-        if (row.image) { var img = v.appendChild(el('img')); img.src = row.value; img.alt = row.label; }
-        sec.appendChild(line);
+  /* 把一条病例渲染到 target，返回有内容的模块数；查看页和导出病历共用 */
+  function render(source, target) {
+    var shown = 0;
+    data = source;
+    SLE.MODULES.forEach(function (m) {
+      /* 随访里的基本信息是从上一次带入的，不在随访病历里重复列出 */
+      if (m.key === 'jbxx' && !source.visit.baseline) return;
+      var sec = el('section', 'card cv-sec'), lastTitle = m.name, any = false;
+      sec.appendChild(el('h2', '', m.name));
+      m.pages.forEach(function (pid) {
+        var rows = pageRows(pid), title = SLE_FIELDS[pid].title;
+        if (!rows.length) return;
+        if (pid === 'p05' && rows[0].h) rows.splice(1, 0, { label: '姓名', value: source.visit.name }, { label: '身份证号', value: source.visit.idCard || '—' });
+        any = true;
+        if (title !== lastTitle) sec.appendChild(el('div', 'cv-sub', title));
+        lastTitle = title;
+        rows.forEach(function (row) {
+          if (row.h) { sec.appendChild(el('div', 'cv-sub', row.h)); return; }
+          var line = el('div', 'cv-row');
+          line.appendChild(el('span', 'k', row.label));
+          var v = line.appendChild(el('span', 'v', row.image ? undefined : row.value));
+          if (row.image) { var img = v.appendChild(el('img')); img.src = row.value; img.alt = row.label; }
+          sec.appendChild(line);
+        });
       });
+      if (any) { target.appendChild(sec); shown++; }
     });
-    if (any) { body.appendChild(sec); shown++; }
-  });
+    return shown;
+  }
+  window.SleCaseView = { render: render };
 
-  document.getElementById('cvEmpty').hidden = shown > 0;
-  document.getElementById('exportBtn').addEventListener('click', function () {
-    if (!shown) { SLE.toast('暂无可导出的资料'); return; }
-    window.print();
-  });
+  document.getElementById('cvEmpty').hidden = render(SLE.loadCase(), document.getElementById('cvBody')) > 0;
+  /* 生成 PDF → 保存 → 全屏预览，见 case-export.js */
+  document.getElementById('exportBtn').addEventListener('click', function () { SleCaseExport.run(this); });
 })();

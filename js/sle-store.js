@@ -214,16 +214,20 @@
 
   /* baseDate = 基线访问的日期：随访日期不能早于它（记录按日期排序，最早的一条算基线） */
   async function openVisit(patient, caseId, baseline, baseDate) {
+    if (!write(await fetchVisit(patient, caseId, baseline, baseDate))) throw new Error('手机存储空间不足，请清理后重试');
+  }
+
+  /* 从后端取一条随访，整理成草稿结构（不写入草稿）；导出病历也用它 */
+  async function fetchVisit(patient, caseId, baseline, baseDate) {
     var d = await SleApi.detail(patient.patientId, caseId, PARTS);
     var j = d.jbxx || {};
-    var ok = write({
+    return {
       visit: {
-        caseId: Number(caseId), patientId: Number(patient.patientId), name: d.name || j.name || patient.name, idCard: d.idCard || j.idCard || '',
+        caseId: Number(caseId), patientId: Number(patient.patientId), name: d.name || j.name || patient.name, idCard: d.idCard || j.idCard || patient.idCard || '',
         researchNo: d.researchNo || '', visitDate: String(d.visitDate || '').slice(0, 10) || today(), baseline: baseline, baseDate: baseDate || '', known: []
       },
       pages: readDetail(d)
-    });
-    if (!ok) throw new Error('手机存储空间不足，请清理后重试');
+    };
   }
 
   function update(fn) { var c = loadCase(); fn(c); write(c); return c; }
@@ -352,6 +356,7 @@
     startPatient: startPatient,
     startVisit: startVisit,
     openVisit: openVisit,
+    fetchVisit: fetchVisit,
     submit: submit,
     setVisitDate: setVisitDate,
     today: today,
